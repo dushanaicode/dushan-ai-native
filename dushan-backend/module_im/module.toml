@@ -1,0 +1,12 @@
+name = "im"
+package = "module_im"
+scan_roots = ["definitions.constants", "config", "dal", "service", "framework", "spi", "job", "controller.internal"]
+definitions = []
+routers = ["router:routers"]
+requires = ["framework", "system", "infra", "member"]
+required_message_keys = ["im.config.invalid"]
+
+[[resource_roots]]
+path = "definitions/i18n"
+scope = "im"
+required = true

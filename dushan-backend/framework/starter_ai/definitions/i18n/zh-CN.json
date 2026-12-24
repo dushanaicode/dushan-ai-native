@@ -1,0 +1,22 @@
+{
+  "starter_ai.error.protocol_unavailable": "模型协议未注册",
+  "starter_ai.error.destination_denied": "模型地址不符合出站策略",
+  "starter_ai.error.upstream_failed": "暂时连不上模型服务，请稍后再试；一直出现时，请管理员检查接口地址",
+  "starter_ai.error.upstream_denied": "模型服务拒绝了密钥，请管理员检查供应商的密钥和权限",
+  "starter_ai.error.upstream_limited": "模型服务余额不足或请求太频繁，请稍后再试；一直出现时，请管理员检查供应商账户",
+  "starter_ai.error.upstream_rejected": "模型服务不接受这次请求，请管理员检查接口地址和模型名称",
+  "starter_ai.error.unread_target": "还没查到要修改的这条记录，员工看不出改的是谁。请先查找并调用“{0}”查到它，再提交。",
+  "starter_ai.error.unread_list": "{0}没有完整读到，整组提交会删掉没读到的几项。不需要改的字段不要传；要改时先查这条记录的详情，还是读不全，就请员工到对应页面修改。",
+  "starter_ai.error.unread_clear": "没有读到{0}原来的内容，不能清空。不需要改的字段不要传；确实要清空时，先查询这条记录。",
+  "starter_ai.error.invalid_stream": "模型响应不完整或格式错误",
+  "starter_ai.error.timeout": "请求超过时限",
+  "starter_ai.error.limit_reached": "本次对话已达到调用上限",
+  "starter_ai.error.context_too_large": "输入过长，请缩小查询范围",
+  "starter_ai.error.invalid_tool_call": "工具或参数无效",
+  "starter_ai.error.tool_failed": "原接口调用失败",
+  "starter_ai.error.result_too_large": "结果过大，请缩小查询范围",
+  "starter_ai.error.engine_unavailable": "引擎未就绪",
+  "starter_ai.error.unverified_value": "{0}的内容不是员工提供的，也没有查到，请先问员工。",
+  "starter_ai.error.no_changes": "提交内容和现有内容完全相同，不会有任何改动；如果没有对应的字段，请直接告诉员工这里改不了。",
+  "starter_ai.error.registration_conflict": "组件注册冲突"
+}

@@ -1,0 +1,321 @@
+{
+  "member": {
+    "user": {
+      "not_exists": "Member user does not exist",
+      "mobile_not_exists": "Mobile number is not registered",
+      "mobile_used": "Failed to update mobile: mobile [{}] is already in use",
+      "email_used": "Failed to update email: email [{}] is already in use",
+      "point_not_enough": "Insufficient member point balance",
+      "point_account_not_exists": "Member point account does not exist",
+      "point_frozen_not_enough": "Insufficient frozen member points",
+      "avatar_invalid": "Avatar must be an image uploaded to this system, please upload again",
+      "mobile_deletion_pending": "Cancel the pending account deletion before changing this member’s mobile number.",
+      "query_limit": "You can look up at most {} member IDs at a time.",
+      "groups_missing": "These member groups no longer exist: {}.",
+      "tags_missing": "These member tags no longer exist: {}.",
+      "levels_missing": "These member levels no longer exist: {}.",
+      "group_missing": "Member group {} no longer exists.",
+      "level_missing": "Member level {} no longer exists.",
+      "old_mobile_code_required": "Enter the verification code sent to your old mobile number."
+    },
+    "auth": {
+      "login_bad_credentials": "Login failed: incorrect mobile number or password",
+      "login_user_disabled": "Login failed: member account is disabled",
+      "login_captcha_code_error": "Captcha verification failed",
+      "login_locked": "Account is temporarily locked, please try again in {} minute(s)",
+      "social_user_not_found": "Login failed: unable to resolve social login identity",
+      "mobile_used": "Mobile number is already bound to another member",
+      "sms_scene_not_allowed": "SMS scene is not allowed on this endpoint",
+      "reset_code_invalid": "The verification code is invalid or expired",
+      "terminal_invalid": "The terminal request header is missing or invalid"
+    },
+    "address": {
+      "not_exists": "Member shipping address does not exist",
+      "multiple_defaults": "Member {} has more than one default shipping address.",
+      "default_conflict": "Could not set a unique default shipping address for member {}."
+    },
+    "tag": {
+      "not_exists": "Member tag does not exist",
+      "name_exists": "Member tag name already exists",
+      "has_user": "Member tag is assigned to members and cannot be deleted"
+    },
+    "point_record": {
+      "biz_not_support": "Member point record business type is not supported",
+      "balance_out_of_range": "The points balance or total points earned would exceed the allowed range.",
+      "spent_out_of_range": "The total points spent would exceed the allowed range.",
+      "deduction_mismatch": "Could not deduct {} points. Available point batches could not cover the remaining {} points.",
+      "balance_mismatch": "Available point batches total {} points, but the account balance is {}.",
+      "expiration_mismatch": "The {} points due to expire exceed the account balance of {}.",
+      "expired_out_of_range": "The total expired points would exceed the allowed range.",
+      "expiration_conflict": "The points balance changed before the expired points could be deducted.",
+      "duplicate_reference": "Multiple points records were found for source {} and reference {}.",
+      "reference_conflict": "Source {} and reference {} already belong to member {} with action {} and a change of {} points. The request specifies member {}, action {} and a change of {} points.",
+      "adjustment_conflict": "Multiple points adjustments were found for reference {}.",
+      "adjustment_reused": "Adjustment reference {} belongs to another member. Use a different reference."
+    },
+    "sign_in_config": {
+      "not_exists": "Sign-in rule does not exist",
+      "exists": "Sign-in rule already exists"
+    },
+    "sign_in_record": {
+      "today_exists": "Already signed in today"
+    },
+    "level": {
+      "not_exists": "Member level does not exist",
+      "name_exists": "Member level name [{}] is already in use",
+      "value_exists": "Member level value [{}] is already used by [{}]",
+      "experience_min": "Upgrade experience must be greater than the previous level [{}]'s required experience [{}]",
+      "experience_max": "Upgrade experience must be less than the next level [{}]'s required experience [{}]",
+      "has_user": "Member level is assigned to members and cannot be deleted",
+      "invalid_icon": "Choose a public image uploaded to this system for the level icon.",
+      "invalid_background": "Choose a public image uploaded to this system for the level background.",
+      "disabled": "This level is disabled. Enable it before assigning it to a member.",
+      "threshold_conflict": "The XP thresholds conflict for level {} ({} XP) and level {} ({} XP)."
+    },
+    "level_record": {
+      "not_exists": "Member level record does not exist"
+    },
+    "experience": {
+      "biz_not_support": "Member experience business type is not supported",
+      "reference_conflict": "XP source {} and reference {} already have a change of {} XP. The requested change was {} XP.",
+      "total_out_of_range": "The member’s total XP would exceed the allowed range."
+    },
+    "experience_record": {
+      "not_exists": "Member experience record does not exist"
+    },
+    "group": {
+      "not_exists": "Member group does not exist",
+      "has_user": "Member group is assigned to members and cannot be deleted",
+      "name_exists": "Member group name already exists",
+      "disabled": "This group is disabled. Enable it before assigning members."
+    },
+    "profile_index": {
+      "not_exists": "Profile index definition does not exist",
+      "code_exists": "Profile index code already exists",
+      "id_not_allowed": "Omit the ID when creating a profile metric.",
+      "id_required": "Provide the ID of the profile metric to update."
+    },
+    "identity": {
+      "type_not_support": "Identity type is not supported",
+      "already_bound": "Identity credential is already bound to another member",
+      "not_exists": "Identity credential does not exist",
+      "user_mismatch": "Identity credential does not belong to current member",
+      "missing_local_identity": "The linked social account has no matching local identity."
+    },
+    "segment": {
+      "not_exists": "Member segment does not exist",
+      "name_exists": "Member segment name already exists",
+      "rule_invalid": "Member segment rule is invalid",
+      "id_not_allowed": "Omit the ID when creating a member segment.",
+      "id_required": "Provide the ID of the member segment to update."
+    },
+    "config": {
+      "conflict": "Member settings have changed. Refresh the page and try again.",
+      "days_overflow": "The expiration period in days results in a date outside the supported range.",
+      "months_overflow": "The expiration period in months results in a date outside the supported range.",
+      "days_positive": "The expiration period in days must be a positive whole number.",
+      "expiration_overflow": "The points expiration date is outside the supported range.",
+      "months_positive": "The expiration period in months must be a positive whole number.",
+      "unsupported_policy": "Unsupported points expiration policy: {}."
+    }
+  },
+  "menu": {
+    "group": {
+      "/member": "Member Management"
+    },
+    "page": {
+      "MemberUser": "Members",
+      "MemberGroup": "Groups",
+      "MemberTag": "Tags",
+      "MemberLevel": "Levels",
+      "MemberLevelRecord": "Level History",
+      "MemberExperienceRecord": "Experience History",
+      "MemberConfig": "Member Settings",
+      "MemberPointRecord": "Points History",
+      "MemberSignInConfig": "Check-in Rules",
+      "MemberSignInRecord": "Check-in History",
+      "MemberProfileIndex": "Profile Metrics",
+      "MemberSegment": "Segments"
+    },
+    "action": {
+      "member:user:query": "View Members",
+      "member:user:update": "Edit Members",
+      "member:user:update-level": "Adjust Level",
+      "member:user:update-point": "Adjust Points",
+      "member:group:query": "View Groups",
+      "member:group:create": "Create Groups",
+      "member:group:update": "Edit Groups",
+      "member:group:delete": "Delete Groups",
+      "member:tag:query": "View Tags",
+      "member:tag:create": "Create Tags",
+      "member:tag:update": "Edit Tags",
+      "member:tag:delete": "Delete Tags",
+      "member:level:query": "View Levels",
+      "member:level:create": "Create Levels",
+      "member:level:update": "Edit Levels",
+      "member:level:delete": "Delete Levels",
+      "member:level-record:query": "View Level History",
+      "member:experience-record:query": "View Experience History",
+      "member:config:query": "View Settings",
+      "member:config:save": "Save Settings",
+      "member:point-record:query": "View Points History",
+      "member:sign-in-config:query": "View Check-in Rules",
+      "member:sign-in-config:create": "Create Check-in Rules",
+      "member:sign-in-config:update": "Edit Check-in Rules",
+      "member:sign-in-config:delete": "Delete Check-in Rules",
+      "member:sign-in-record:query": "View Check-in History",
+      "member:profile-index:query": "View Metrics",
+      "member:profile-index:create": "Create Metrics",
+      "member:profile-index:update": "Edit Metrics",
+      "member:profile-index:delete": "Delete Metrics",
+      "member:segment:query": "View Segments",
+      "member:segment:create": "Create Segments",
+      "member:segment:update": "Edit Segments",
+      "member:segment:delete": "Delete Segments"
+    }
+  },
+  "dict_type": {
+    "member_experience_biz_type": "Experience Sources",
+    "member_point_biz_type": "Points Sources",
+    "member_point_action": "Points Transactions",
+    "member_point_expire_type": "Points Expiration",
+    "member_identity_type": "Member Sign-in Methods",
+    "member_profile_index_category": "Profile Metric Categories",
+    "member_profile_index_data_type": "Profile Metric Data Types",
+    "terminal": "Client Types"
+  },
+  "dict_label": {
+    "member_experience_biz_type": {
+      "0": "Admin adjustment",
+      "1": "Referral reward",
+      "4": "Check-in reward",
+      "5": "Prize draw reward",
+      "11": "Order reward",
+      "12": "Order refund"
+    },
+    "member_point_biz_type": {
+      "1": "Check-in",
+      "2": "Admin adjustment",
+      "11": "Points redeemed on order",
+      "12": "Redeemed points returned",
+      "13": "Order reward",
+      "14": "Order reward reversed",
+      "21": "Points expired"
+    },
+    "member_point_action": {
+      "1": "Earn",
+      "2": "Deduct",
+      "3": "Expire",
+      "4": "Freeze",
+      "5": "Unfreeze"
+    },
+    "member_point_expire_type": {
+      "0": "Never",
+      "1": "After a fixed number of days",
+      "2": "After a fixed number of months",
+      "3": "At year-end"
+    },
+    "member_identity_type": {
+      "1": "Phone number",
+      "2": "Email",
+      "3": "Username",
+      "4": "WeChat",
+      "5": "Social account"
+    },
+    "member_profile_index_category": {
+      "basic": "Basic attributes",
+      "behavior": "Behavior",
+      "asset": "Assets",
+      "custom": "Custom metrics"
+    },
+    "member_profile_index_data_type": {
+      "string": "Text",
+      "number": "Number",
+      "boolean": "Boolean",
+      "date": "Date",
+      "array": "Array"
+    },
+    "terminal": {
+      "0": "Unknown",
+      "10": "WeChat Mini Program",
+      "11": "WeChat Official Account",
+      "20": "Mobile web",
+      "31": "Mobile app",
+      "40": "Desktop"
+    }
+  },
+  "validation": {
+    "member": {
+      "config_original_mismatch": "The changed fields must match the fields in the original member settings.",
+      "expiry_pair": "Submit the points expiration policy and its value together.",
+      "expiry_policy": "Select a valid points expiration policy.",
+      "integer_required": "Enter a whole number instead of a Boolean value.",
+      "expiry_days": "Set the expiration period to between 1 and 36,500 days.",
+      "expiry_months": "Set the expiration period to between 1 and 1,200 months.",
+      "expiry_zero": "Set the expiration period to 0 when points never expire or expire at year-end.",
+      "group_name_required": "Enter a group name.",
+      "invalid_status": "Select a valid status.",
+      "experience_source": "Select a valid XP source.",
+      "business_type_boolean": "Use a business type code instead of a Boolean value.",
+      "status_boolean": "Use a status code instead of a Boolean value.",
+      "level_name_required": "Enter a level name.",
+      "point_source": "Select a valid points source.",
+      "point_action": "Select a valid points action.",
+      "enum_boolean": "Select a valid option instead of a Boolean value.",
+      "metric_category": "Select a valid metric category.",
+      "data_type": "Select a valid data type.",
+      "metric_code_required": "Enter a metric code.",
+      "metric_name_required": "Enter a metric name.",
+      "source_type_required": "Enter a data source type.",
+      "segment_name_required": "Enter a segment name.",
+      "check_in_reward": "Award at least one point or one XP for checking in.",
+      "check_in_days_boolean": "Enter the number of check-in days as a whole number.",
+      "check_in_range": "The check-in start date must be on or before the end date.",
+      "tag_name_required": "Enter a tag name.",
+      "duplicate_members": "Remove duplicate member IDs.",
+      "duplicate_tags": "Remove duplicate tag IDs.",
+      "tag_action": "Select a valid tag action.",
+      "adjustment_id_required": "Enter a reference for the points adjustment.",
+      "reason_required": "Enter a reason for the change.",
+      "zero_points": "The points adjustment must be greater or less than zero.",
+      "invalid_mobile": "Enter a valid mobile number.",
+      "invalid_email": "Enter a valid email address.",
+      "invalid_gender": "Select a valid gender.",
+      "update_required": "Provide at least one field to update.",
+      "status_required": "Select a status.",
+      "nickname_required": "Enter a member nickname.",
+      "null_tags": "Member tags cannot be null. Omit the field to keep the current tags or send an empty array to clear them.",
+      "recipient_required": "Enter the recipient’s name.",
+      "mobile_required": "Enter a mobile number.",
+      "address_required": "Enter a street address.",
+      "captcha_required": "Complete the verification.",
+      "password_required": "Enter a password.",
+      "client_required": "Enter a client ID.",
+      "password_length": "The password must be between 1 and 72 bytes in UTF-8.",
+      "invalid_social_type": "Select a valid social platform.",
+      "authorization_code_required": "Enter an authorization code.",
+      "authorization_state_required": "Provide the authorization state.",
+      "social_binding_pair": "Provide both the authorization code and state to link a social account.",
+      "sms_scene_required": "Select a purpose for the text message.",
+      "invalid_sms_scene": "Select a supported purpose for the text message.",
+      "member_sms_scene": "Signed-in members can request a code here only to change their mobile number, change their password, or delete their account.",
+      "sms_code_required": "Enter the verification code sent by text message.",
+      "public_sms_scene": "You can request a code here only to sign in or reset your password.",
+      "public_validation_scene": "You can verify a code here only to sign in or reset your password.",
+      "social_type_range": "Select a supported social platform.",
+      "redirect_required": "Enter a redirect URL.",
+      "social_type_required": "Select a social platform.",
+      "unsupported_social_type": "Choose one of the supported social platforms.",
+      "state_required": "Provide the state parameter.",
+      "signature_url_required": "Enter the URL to sign.",
+      "signature_url_invalid": "Enter a valid URL to sign.",
+      "openid_required": "Provide the social account’s OpenID.",
+      "new_password_required": "Enter a new password.",
+      "code_required": "Enter the verification code sent to your mobile number.",
+      "code_length": "The verification code must be 4 to 6 digits long.",
+      "code_digits": "The verification code must contain only digits.",
+      "old_code_length": "The code sent to your old mobile number must be 4 to 6 digits long.",
+      "old_code_digits": "The code sent to your old mobile number must contain only digits."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# 地区和 XDB 资源按原始字节校验 SHA-256。
+framework/starter_ip/resources/** -text
+
+# SQL 建表与初始数据保留原始字节。
+sql/*/system/*.sql -text
+sql/*/infra/*.sql -text
+sql/*/member/*.sql -text
+sql/*/crm/*.sql -text
+sql/*/im/*.sql -text
+sql/*/pay/*.sql -text
+sql/*/product/*.sql -text
+sql/*/trade/*.sql -text
+sql/*/ai/*.sql -text

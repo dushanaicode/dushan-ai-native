@@ -1,0 +1,39 @@
+{
+  "trade": {
+    "error": {
+      "not_found": "Trade record not found or unavailable.",
+      "version_conflict": "The record changed. Refresh and try again.",
+      "key_conflict": "This request key was used with different details.",
+      "result_unknown": "The outcome is unknown. Check the original record first.",
+      "order_state_invalid": "The order does not allow this action in its current state.",
+      "product_unavailable": "The product changed or there is insufficient stock. Check the item again.",
+      "claim_conflict": "Check the assigned employee and handover details.",
+      "refund_active": "Fulfillment and receipt confirmation are on hold during a refund request.",
+      "refund_window_closed": "The self-service refund period has ended. Contact support.",
+      "refund_state_invalid": "This action is unavailable for the current refund status.",
+      "evidence_required": "Record proof of return inspection or access revocation first.",
+      "fact_mismatch": "Trade and payment records do not match. Reconcile the original records.",
+      "review_required": "Payment review is required. Check the original order first."
+    }
+  },
+  "menu": {
+    "group": {
+      "/trade": "Store"
+    },
+    "page": {
+      "TradeOrder": "Store orders",
+      "TradeRefund": "Refund review"
+    },
+    "action": {
+      "trade:order:query": "View",
+      "trade:order:claim": "Claim",
+      "trade:order:release": "Release",
+      "trade:order:ship": "Record shipment",
+      "trade:order:complete": "Record activation",
+      "trade:order:cancel": "Cancel order",
+      "trade:order:handover": "Take over",
+      "trade:refund:query": "View",
+      "trade:refund:review": "Review"
+    }
+  }
+}

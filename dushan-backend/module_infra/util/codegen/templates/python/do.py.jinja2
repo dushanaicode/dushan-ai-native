@@ -1,0 +1,64 @@
+from datetime import date, datetime, time
+from decimal import Decimal
+
+from sqlalchemy import (
+    BINARY,
+    CHAR,
+    JSON,
+    NCHAR,
+    NVARCHAR,
+    TIMESTAMP,
+    VARBINARY,
+    BigInteger,
+    Boolean,
+    Computed,
+    Date,
+    DateTime,
+    Double,
+    Float,
+    Integer,
+    LargeBinary,
+    Numeric,
+    SmallInteger,
+    String,
+    Text,
+    Time,
+    Unicode,
+    UnicodeText,
+)
+from sqlalchemy.dialects import mysql
+from sqlalchemy.orm import Mapped, mapped_column
+
+from framework.starter_data_permission.public import public_data
+from framework.starter_database.public import BaseDO
+
+
+@public_data()
+class {{ class_name }}DO(BaseDO):
+    {{ (class_comment) | pyrepr }}
+
+    __tablename__ = {{ table_name | pyrepr }}
+    __table_args__ = (
+        {
+            **BaseDO.__table_args__,
+            "comment": {{ class_comment | pyrepr }},
+        },
+    )
+
+    {% for column in normal_columns %}
+    {% if column.field_name not in ['creator', 'create_time', 'updater', 'update_time', 'deleted'] %}
+    {{ column.field_name }}: Mapped[{{ column | storage_type }}{{ ' | None' if column.nullable or column.computed_expression else '' }}] = mapped_column(
+        {{ column.column_name | pyrepr }},
+        {{ column | computed_type }},
+        {% if column.computed_expression %}
+        Computed(
+            {{ column.computed_expression | pyrepr }},
+            persisted={{ column.computed_persisted }},
+        ),
+        {% else %}
+        nullable={{ column.nullable }},
+        {% endif %}
+        comment={{ column.column_comment | pyrepr }},
+    )
+    {% endif %}
+    {% endfor %}

@@ -1,0 +1,55 @@
+[project]
+name = "dushan-backend"
+version = "0.1.0"
+description = "dushan-ai-native 后端启动骨架"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dynamic = ["dependencies"]
+
+[tool.poetry.dependencies]
+# 依赖只在最上层声明一次：本文件放启动必需的库，framework 放组件额外需要的库，
+# 业务模块只放自身特有的库；可单独关闭的并行业务模块之间允许重复。
+framework = { path = "./framework", develop = true }
+module-system = { path = "./module_system", develop = true }
+module-infra = { path = "./module_infra", develop = true }
+module-ai = { path = "./module_ai", develop = true }
+module-crm = { path = "./module_crm", develop = true }
+module-im = { path = "./module_im", develop = true }
+module-member = { path = "./module_member", develop = true }
+module-pay = { path = "./module_pay", develop = true }
+module-product = { path = "./module_product", develop = true }
+module-trade = { path = "./module_trade", develop = true }
+
+[tool.poetry.group.core.dependencies]
+# 启动必需，framework 与各模块共用，下游不再重复声明。
+fastapi = "==0.137.1"
+pydantic = "==2.13.4"
+loguru = "==0.7.3"
+uvicorn = { extras = ["standard"], version = "==0.49.0" }
+granian = "==2.7.6"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.database-domestic]
+optional = true
+
+[tool.poetry.group.database-domestic.dependencies]
+# 国产专用驱动按组选择，默认 MySQL/PG 安装不强制引入厂商二进制。
+framework = { path = "./framework", develop = true, extras = ["opengauss", "dameng"] }
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["Temp"]
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "framework", "fixtures", "module_system", "module_infra", "module_member", "module_ai", "module_crm", "module_im", "module_pay", "module_product", "module_trade", "server"]
+
+[tool.ruff.lint.per-file-ignores]
+# 启动入口必须先禁用字节码写入，再导入项目模块；保留此执行顺序。
+"app.py" = ["E402"]

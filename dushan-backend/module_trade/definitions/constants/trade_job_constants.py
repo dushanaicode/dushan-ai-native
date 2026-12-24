@@ -1,0 +1,6 @@
+PAY_TIMEOUT_MINUTES = 15
+RECONCILE_INTERVAL_MINUTES = 1
+SCAN_BATCH_SIZE = 50
+
+ORDER_RECONCILE = "trade.order.reconcile"
+ORDER_RECEIVE = "trade.order.receive"

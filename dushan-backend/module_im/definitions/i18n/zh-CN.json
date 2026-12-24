@@ -1,0 +1,37 @@
+{
+  "im": {
+    "conversation": {
+      "peer_unavailable": "无法与该员工发起单聊",
+      "unavailable": "会话不可用"
+    },
+    "message": {
+      "request_id_conflict": "该请求编号已用于其他内容"
+    },
+    "config": {
+      "conflict": "IM 配置已更新，请核对最新配置后重新保存",
+      "invalid": "IM 接待配置缺失或无效"
+    },
+    "service": {
+      "state_conflict": "接待状态已变化，请刷新",
+      "not_head": "当前方式不允许领取或该会员已非队首",
+      "agent_unavailable": "客服不可用或接待名额已满",
+      "lease_expired": "在岗状态已失效，请重新上线"
+    }
+  },
+  "menu": {
+    "group": {
+      "/im": "协作"
+    },
+    "page": {
+      "ImChat": "消息",
+      "ImConfig": "IM 配置",
+      "ImService": "客服工作台"
+    },
+    "action": {
+      "im:chat:use": "使用消息",
+      "im:config:query": "查看 IM 配置",
+      "im:config:save": "保存 IM 配置",
+      "im:service:serve": "接待会员"
+    }
+  }
+}

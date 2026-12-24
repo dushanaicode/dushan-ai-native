@@ -1,0 +1,23 @@
+# 产品配置：随程序一起编译，装好就生效，会员不用再填。打包前在这里改。
+# 格式和状态目录里的 config.toml 一样，能写的项见 docs/settings.md。
+# 优先级：这里 → 状态目录的 config.toml → DESKBASE__ 环境变量 → --set，后面的覆盖前面的。
+
+[server]
+# 后端地址：填到服务根，不带 /app-api。正式地址必须用 https，只有本机可以用 http。
+url = "http://127.0.0.1:48080"
+
+# 只给开发者看的模块，会员用不到。开发时要看演示和排查页，运行 pnpm preset full。
+[modules.demo]
+enabled = false
+
+[modules.devtools]
+enabled = false
+
+[modules.files]
+enabled = false
+
+# 后端没启用的功能也在这里关掉，会员就看不到入口。例如没开支付：
+# [modules.trade]
+# enabled = false
+# [modules.pay]
+# enabled = false

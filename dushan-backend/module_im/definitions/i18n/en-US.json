@@ -1,0 +1,37 @@
+{
+  "im": {
+    "conversation": {
+      "peer_unavailable": "You cannot start a chat with this employee",
+      "unavailable": "This conversation is unavailable"
+    },
+    "message": {
+      "request_id_conflict": "This request ID was used for a different message"
+    },
+    "config": {
+      "conflict": "IM settings have changed. Review the latest settings before saving again.",
+      "invalid": "IM service settings are missing or invalid."
+    },
+    "service": {
+      "state_conflict": "Service state changed. Refresh the workbench.",
+      "not_head": "Claiming is disabled or the request is no longer first in line.",
+      "agent_unavailable": "Agent unavailable or at capacity.",
+      "lease_expired": "Your shift has expired. Go online again."
+    }
+  },
+  "menu": {
+    "group": {
+      "/im": "Collaboration"
+    },
+    "page": {
+      "ImChat": "Messages",
+      "ImConfig": "IM Settings",
+      "ImService": "Service desk"
+    },
+    "action": {
+      "im:chat:use": "Use Messages",
+      "im:config:query": "View IM Settings",
+      "im:config:save": "Save IM Settings",
+      "im:service:serve": "Serve members"
+    }
+  }
+}

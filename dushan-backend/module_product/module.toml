@@ -1,0 +1,12 @@
+name = "product"
+package = "module_product"
+scan_roots = ["definitions.constants", "dal", "api", "service", "spi.workload"]
+definitions = []
+routers = ["router:routers"]
+requires = ["framework", "system", "infra"]
+required_message_keys = []
+
+[[resource_roots]]
+path = "definitions/i18n"
+scope = "product"
+required = true

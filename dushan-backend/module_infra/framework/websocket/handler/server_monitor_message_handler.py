@@ -1,0 +1,40 @@
+from framework.starter_di.public import (
+    Inject,
+)
+from framework.starter_security.public import (
+    SecurityContext,
+    SecurityRealm,
+)
+from framework.starter_web.public import (
+    RoutePolicy,
+)
+from framework.starter_websocket.public import (
+    HandlerDefinition,
+    socket_handler,
+)
+from module_infra.framework.websocket.handler.system_message_handler_base import (
+    SystemMessageHandlerBase,
+)
+from module_infra.framework.websocket.infra_socket_request import InfraSocketRequest
+from module_infra.service.server.server_service import ServerService
+
+
+@socket_handler(
+    HandlerDefinition(
+        audience="infra",
+        type="get-server-monitor-data",
+        payload=InfraSocketRequest,
+        policy=RoutePolicy(
+            permissions=("infra:server:list",),
+            realm=SecurityRealm.ACCOUNT,
+            roles=("super_admin",),
+        ),
+    )
+)
+class ServerMonitorMessageHandler(SystemMessageHandlerBase):
+    service: ServerService = Inject()
+    security: SecurityContext = Inject()
+    response_type = "get-server-monitor-data-response"
+
+    async def process_message(self):
+        return (await self.service.get_server_list()).model_dump(mode="json", by_alias=True)

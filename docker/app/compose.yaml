@@ -1,0 +1,68 @@
+name: dushan-native-app
+include:
+  - ../db/mysql/compose.yaml
+  - ../redis/compose.yaml
+services:
+  backend:
+    image: dushan-native-backend:local
+    build:
+      context: ../../dushan-backend
+    init: true
+    restart: unless-stopped
+    env_file:
+      - ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/ai.env
+    environment:
+      NATIVE_IM_WS_MODE:
+      SERVER_ENV: ${NATIVE_APP_ENV:-prod}
+    volumes:
+      - type: bind
+        source: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/application
+        target: /config
+        read_only: true
+        bind: { create_host_path: false }
+      - backend-files:/app/Temp/files
+    depends_on:
+      mysql: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          CMD,
+          python,
+          -c,
+          'import urllib.request; urllib.request.urlopen("http://127.0.0.1:48080/health", timeout=3)',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    logging:
+      driver: local
+      options: { max-size: 10m, max-file: "3" }
+  frontend:
+    image: dushan-native-frontend:local
+    build:
+      context: ../..
+      dockerfile: dushan-frontend/scripts/deploy/Dockerfile
+      args:
+        VITE_WEBSOCKET_ENABLED: "true"
+        VITE_APP_QR_LOGIN_ORIGIN: ${NATIVE_PUBLIC_ORIGIN:-}
+        # 构建前设置 VITE_DOC_SITE_URL 为文档站 HTTP(S) 地址（可含子路径），留空隐藏说明链接，修改后需重建前端。
+        VITE_DOC_SITE_URL: ${VITE_DOC_SITE_URL:-}
+    restart: unless-stopped
+    environment:
+      NATIVE_IM_WS_MODE: direct
+      API_UPSTREAM: http://backend:48080
+    ports: ["127.0.0.1:${NATIVE_HTTP_PORT:-18080}:8080"]
+    depends_on:
+      backend: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    logging:
+      driver: local
+      options: { max-size: 10m, max-file: "3" }
+volumes:
+  backend-files:

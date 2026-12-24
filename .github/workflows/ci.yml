@@ -1,0 +1,632 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+      deskbase: ${{ steps.filter.outputs.deskbase }}
+      mall: ${{ steps.filter.outputs.mall }}
+    steps:
+      - name: Checkout repository history for path filtering
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed paths
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          token: ''
+          filters: |
+            backend:
+              - 'dushan-backend/**'
+              - 'dushan-frontend/scripts/deploy/**'
+              - 'dushan-test/conftest.py'
+              - 'dushan-test/pytest.ini'
+              - 'dushan-test/requirements.txt'
+              - 'dushan-test/fixtures/**'
+              - 'dushan-test/server/**'
+              - 'dushan-test/framework/**'
+              - 'dushan-test/module_system/**'
+              - 'dushan-test/module_infra/**'
+              - 'dushan-test/module_member/**'
+              - 'dushan-test/module_crm/**'
+              - 'dushan-test/module_im/**'
+              - 'dushan-test/module_pay/**'
+              - 'dushan-test/module_product/**'
+              - 'dushan-test/module_trade/**'
+              - 'dushan-test/module_ai/**'
+              - 'dushan-test/deployment/**'
+              - 'dushan-test/tools/**'
+              - 'docker/**'
+              - '.github/workflows/ci.yml'
+              - '.github/workflows/secret-scan.yml'
+              - '.github/workflows/gitee-sync.yml'
+              - '.gitleaks.toml'
+              - 'THIRD-PARTY-NOTICES'
+            frontend:
+              - 'dushan-frontend/**'
+              - 'dushan-test/frontend/**'
+              - 'LICENSE'
+              - 'THIRD-PARTY-NOTICES'
+              - '.github/workflows/ci.yml'
+            mall:
+              - 'dushan-mall/**'
+              - 'dushan-backend/framework/starter_ip/resources/area.csv'
+              - 'dushan-test/module_trade/contracts/**'
+              - 'dushan-test/module_pay/contracts/**'
+              - 'dushan-test/module_product/controller/test_product_contract.py'
+              - 'LICENSE'
+              - 'THIRD-PARTY-NOTICES'
+              - '.github/workflows/ci.yml'
+            deskbase:
+              - 'dushan-deskbase/**'
+              - 'LICENSE'
+              - 'THIRD-PARTY-NOTICES'
+              - '.github/workflows/ci.yml'
+
+  license-metadata:
+    name: License and metadata check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Verify repository license files and package metadata
+        id: verify-license-metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          EXPECTED_LICENSE = "MIT"
+          SKIP_DIRS = frozenset({".git", "node_modules", ".venv", "target", "dist", "Temp", "vendor"})
+
+          root = Path.cwd().resolve()
+          root_license = root / "LICENSE"
+          root_notices = root / "THIRD-PARTY-NOTICES"
+          forbidden_frontend_license = root / "dushan-frontend" / "LICENSE"
+
+          errors: list[str] = []
+
+          if root_license.is_symlink() or not root_license.is_file():
+              errors.append("Missing required repository root LICENSE file")
+          elif root_license.stat().st_size == 0:
+              errors.append("Repository root LICENSE file must not be empty")
+
+          if root_notices.is_symlink() or not root_notices.is_file():
+              errors.append("Missing required repository root THIRD-PARTY-NOTICES file")
+          elif root_notices.stat().st_size == 0:
+              errors.append("Repository root THIRD-PARTY-NOTICES file must not be empty")
+
+          if forbidden_frontend_license.exists() or forbidden_frontend_license.is_symlink():
+              errors.append("dushan-frontend/LICENSE must not exist")
+
+          package_json_files: list[Path] = []
+          pyproject_files: list[Path] = []
+          cargo_files: list[Path] = []
+
+          for current_dir, dirnames, filenames in os.walk(root):
+              dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+              current_path = Path(current_dir)
+              for filename in sorted(filenames):
+                  if filename == "package.json":
+                      package_json_files.append(current_path / filename)
+                  elif filename == "pyproject.toml":
+                      pyproject_files.append(current_path / filename)
+                  elif filename == "Cargo.toml":
+                      cargo_files.append(current_path / filename)
+
+          if not package_json_files:
+              errors.append("No non-vendor package.json manifests found")
+          if not pyproject_files:
+              errors.append("No non-vendor pyproject.toml manifests found")
+          if not cargo_files:
+              errors.append("No non-vendor Cargo.toml manifests found")
+
+          for manifest in package_json_files:
+              rel = manifest.relative_to(root).as_posix()
+              try:
+                  data = json.loads(manifest.read_text(encoding="utf-8"))
+              except (OSError, json.JSONDecodeError) as exc:
+                  errors.append(f"{rel}: failed to parse JSON ({exc})")
+                  continue
+              if not isinstance(data, dict):
+                  errors.append(f"{rel}: root JSON value must be an object")
+                  continue
+              if "license" not in data:
+                  errors.append(f"{rel}: missing required license field ({EXPECTED_LICENSE!r})")
+                  continue
+              actual_license = data["license"]
+              if not isinstance(actual_license, str) or actual_license != EXPECTED_LICENSE:
+                  errors.append(
+                      f"{rel}: license must be {EXPECTED_LICENSE!r}, got {actual_license!r}"
+                  )
+
+          for manifest in pyproject_files:
+              rel = manifest.relative_to(root).as_posix()
+              try:
+                  data = tomllib.loads(manifest.read_text(encoding="utf-8"))
+              except (OSError, tomllib.TOMLDecodeError) as exc:
+                  errors.append(f"{rel}: failed to parse TOML ({exc})")
+                  continue
+              if "project" not in data or not isinstance(data["project"], dict):
+                  errors.append(f"{rel}: missing [project] table")
+                  continue
+              project = data["project"]
+              if "license" not in project:
+                  errors.append(
+                      f"{rel}: [project].license missing (expected {EXPECTED_LICENSE!r})"
+                  )
+              elif project["license"] != EXPECTED_LICENSE:
+                  errors.append(
+                      f"{rel}: [project].license must be {EXPECTED_LICENSE!r}, "
+                      f"got {project['license']!r}"
+                  )
+              if "tool" in data and isinstance(data["tool"], dict):
+                  tool = data["tool"]
+                  if "poetry" in tool and isinstance(tool["poetry"], dict):
+                      poetry = tool["poetry"]
+                      if "license" in poetry and poetry["license"] != EXPECTED_LICENSE:
+                          errors.append(
+                              f"{rel}: [tool.poetry].license must not override with {poetry['license']!r}"
+                          )
+
+          valid_workspace_dirs: set[Path] = set()
+          parsed_cargo: list[tuple[Path, str, dict]] = []
+
+          for manifest in cargo_files:
+              rel = manifest.relative_to(root).as_posix()
+              try:
+                  data = tomllib.loads(manifest.read_text(encoding="utf-8"))
+              except (OSError, tomllib.TOMLDecodeError) as exc:
+                  errors.append(f"{rel}: failed to parse TOML ({exc})")
+                  continue
+              parsed_cargo.append((manifest, rel, data))
+              if "workspace" in data and isinstance(data["workspace"], dict):
+                  ws = data["workspace"]
+                  if "package" in ws and isinstance(ws["package"], dict):
+                      ws_pkg = ws["package"]
+                      if "license-file" in ws_pkg:
+                          errors.append(f"{rel}: [workspace.package] must not declare license-file")
+                      elif "license" not in ws_pkg or ws_pkg["license"] != EXPECTED_LICENSE:
+                          errors.append(f"{rel}: [workspace.package].license must be {EXPECTED_LICENSE!r}")
+                      else:
+                          valid_workspace_dirs.add(manifest.parent.resolve())
+
+          for manifest, rel, data in parsed_cargo:
+              if "license" in data:
+                  errors.append(f"{rel}: unexpected top-level license key ({data['license']!r})")
+              has_ws_pkg = (
+                  "workspace" in data
+                  and isinstance(data["workspace"], dict)
+                  and "package" in data["workspace"]
+                  and isinstance(data["workspace"]["package"], dict)
+              )
+              if "package" not in data:
+                  if not has_ws_pkg:
+                      errors.append(f"{rel}: Cargo.toml must declare [package] or [workspace.package]")
+                  continue
+              pkg = data["package"]
+              if not isinstance(pkg, dict):
+                  errors.append(f"{rel}: [package] must be a table")
+                  continue
+              if "license-file" in pkg:
+                  errors.append(f"{rel}: [package] must not declare license-file")
+              if "license" not in pkg or pkg["license"] != {"workspace": True}:
+                  errors.append(f"{rel}: [package].license.workspace must be true")
+              else:
+                  ancestors = set(manifest.parent.resolve().parents) | {manifest.parent.resolve()}
+                  if not (ancestors & valid_workspace_dirs):
+                      errors.append(f"{rel}: no enclosing workspace with license = {EXPECTED_LICENSE!r}")
+
+          if errors:
+              for message in errors:
+                  print(f"::error::{message}", file=sys.stderr)
+              sys.exit(1)
+
+          print(
+              f"License and metadata check passed: {len(package_json_files)} package.json, "
+              f"{len(pyproject_files)} pyproject.toml, {len(cargo_files)} Cargo.toml verified."
+          )
+          PY
+
+  secret-scan:
+    name: Secret scan
+    uses: ./.github/workflows/secret-scan.yml
+
+  backend-lint:
+    name: Backend lint and format
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: dushan-test/requirements.txt
+
+      - name: Install lint tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHON_BIN="$(command -v python)"
+          uv venv "$RUNNER_TEMP/ruff-venv" --python "$PYTHON_BIN"
+          uv pip install --python "$RUNNER_TEMP/ruff-venv/bin/python" -r dushan-test/requirements.txt
+
+      - name: Run Ruff lint and format checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PWD/Temp/ci-backend-lint/ruff"
+          (
+            cd dushan-backend
+            "$RUNNER_TEMP/ruff-venv/bin/ruff" check --cache-dir "$PWD/../Temp/ci-backend-lint/ruff" .
+            "$RUNNER_TEMP/ruff-venv/bin/ruff" format --check --cache-dir "$PWD/../Temp/ci-backend-lint/ruff" .
+          )
+
+  backend:
+    name: Backend tests (${{ matrix.suite }})
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - server
+          - framework
+          - module_system
+          - module_infra
+          - module_member
+          - module_crm
+          - module_im
+          - module_pay
+          - module_product
+          - module_trade
+          - module_ai
+          - deployment
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            dushan-backend/poetry.lock
+            dushan-test/requirements.txt
+
+      - name: Install backend locked dependencies and test tools
+        shell: bash
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PWD/Temp/ci-backend/${SUITE}"
+          export TEMP="$PWD/Temp/ci-backend/${SUITE}"
+          export TMP="$TEMP"
+          export TMPDIR="$TEMP"
+          export PYTHONDONTWRITEBYTECODE=1
+          export PYTHONUTF8=1
+          export PYTHONIOENCODING=utf-8
+          export POETRY_VIRTUALENVS_IN_PROJECT=true
+          export POETRY_KEYRING_ENABLED=false
+          export POETRY_NO_INTERACTION=1
+          export POETRY_CACHE_DIR="$RUNNER_TEMP/poetry-cache"
+
+          PYTHON_BIN="$(command -v python)"
+          uv venv "$RUNNER_TEMP/poetry-venv" --python "$PYTHON_BIN"
+          # Version matches dushan-backend/poetry.lock generator header (Poetry 2.5.1).
+          uv pip install --python "$RUNNER_TEMP/poetry-venv/bin/python" poetry==2.5.1
+          (
+            cd dushan-backend
+            "$RUNNER_TEMP/poetry-venv/bin/poetry" env use "$PYTHON_BIN"
+            "$RUNNER_TEMP/poetry-venv/bin/poetry" check --lock
+            "$RUNNER_TEMP/poetry-venv/bin/poetry" install --only main,core,database-domestic --no-root --no-interaction
+          )
+          uv pip install --python dushan-backend/.venv/bin/python -r dushan-test/requirements.txt
+
+      - name: Run offline pytest shard (no MySQL or Redis required)
+        id: run-pytest-shard
+        working-directory: dushan-test
+        shell: bash
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+          REPO_ROOT="$(cd .. && pwd)"
+          TEST_TMP="${REPO_ROOT}/Temp/ci-tests/${SUITE}"
+          mkdir -p "$TEST_TMP"
+          export TEMP="$TEST_TMP"
+          export TMP="$TEST_TMP"
+          export TMPDIR="$TEST_TMP"
+          export PYTHONDONTWRITEBYTECODE=1
+          export PYTHONUTF8=1
+          export PYTHONIOENCODING=utf-8
+          export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+
+          # Without DUSHAN_SYSTEM_RESOURCES / DUSHAN_*_REDIS / DUSHAN_DATABASE_TEST_URLS,
+          # external-service integration fixtures skip by contract while all unit, SQLite,
+          # assembly, and deployment tests in the selected testpaths shard execute.
+          ../dushan-backend/.venv/bin/python -B -m pytest \
+            -p pytest_asyncio.plugin \
+            -c pytest.ini \
+            -m "not smoke" \
+            "$SUITE" \
+            --basetemp "${TEST_TMP}/fixtures" \
+            -o "cache_dir=${TEST_TMP}/cache"
+
+  frontend:
+    name: Frontend checks and build
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.33.4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: dushan-frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: dushan-frontend
+        shell: bash
+        run: pnpm install --frozen-lockfile
+
+      - name: Run frontend checks and unit tests
+        env:
+          TURBO_CONCURRENCY: '2'
+        working-directory: dushan-frontend
+        shell: bash
+        run: pnpm run check
+
+      - name: Build web-ele production bundle
+        working-directory: dushan-frontend
+        shell: bash
+        run: pnpm run build:ele
+
+  deskbase:
+    name: DeskBase checks and unit tests
+    needs: changes
+    if: needs.changes.outputs.deskbase == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.16.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: dushan-deskbase/pnpm-lock.yaml
+
+      - name: Install Rust toolchain declared in rust-toolchain.toml
+        working-directory: dushan-deskbase
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $content = Get-Content -LiteralPath 'rust-toolchain.toml' -Raw
+          $channelMatch = [regex]::Match($content, '(?m)^\s*channel\s*=\s*"([^"]+)"')
+          if (-not $channelMatch.Success) {
+            throw 'rust-toolchain.toml is missing channel declaration'
+          }
+          $channel = $channelMatch.Groups[1].Value
+          $rustupArgs = @('toolchain', 'install', '--no-self-update', $channel)
+          $componentsMatch = [regex]::Match($content, '(?m)^\s*components\s*=\s*\[([^\]]*)\]')
+          if ($componentsMatch.Success) {
+            foreach ($item in [regex]::Matches($componentsMatch.Groups[1].Value, '"([^"]+)"')) {
+              $rustupArgs += @('--component', $item.Groups[1].Value)
+            }
+          }
+          & rustup @rustupArgs
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          rustup show active-toolchain
+          rustc --version
+          cargo --version
+
+      - name: Install dependencies
+        working-directory: dushan-deskbase
+        shell: pwsh
+        run: pnpm install --frozen-lockfile
+
+      - name: Run DeskBase checks
+        working-directory: dushan-deskbase
+        shell: pwsh
+        run: pnpm run check
+
+      - name: Run DeskBase unit tests
+        working-directory: dushan-deskbase
+        shell: pwsh
+        run: pnpm run test
+
+  mall:
+    name: Mall checks and builds
+    needs: changes
+    if: needs.changes.outputs.mall == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.33.4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: dushan-mall/pnpm-lock.yaml
+
+      - name: Check types, run tests and compile both targets
+        working-directory: dushan-mall
+        env:
+          VITE_API_ORIGIN: https://mall.invalid
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run typecheck
+          pnpm run test
+          pnpm run build:h5
+          pnpm run build:mp-weixin
+
+  ci-gate:
+    name: CI Gate
+    needs:
+      - changes
+      - license-metadata
+      - secret-scan
+      - backend-lint
+      - backend
+      - frontend
+      - deskbase
+      - mall
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify required and triggered jobs succeeded
+        id: evaluate-gate
+        shell: bash
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          LICENSE_RESULT: ${{ needs.license-metadata.result }}
+          SECRET_SCAN_RESULT: ${{ needs.secret-scan.result }}
+          BACKEND_NEEDED: ${{ needs.changes.outputs.backend }}
+          BACKEND_LINT_RESULT: ${{ needs.backend-lint.result }}
+          BACKEND_RESULT: ${{ needs.backend.result }}
+          FRONTEND_NEEDED: ${{ needs.changes.outputs.frontend }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          MALL_NEEDED: ${{ needs.changes.outputs.mall }}
+          MALL_RESULT: ${{ needs.mall.result }}
+          DESKBASE_NEEDED: ${{ needs.changes.outputs.deskbase }}
+          DESKBASE_RESULT: ${{ needs.deskbase.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+
+          require_mandatory() {
+            local job_name="$1"
+            local job_result="$2"
+            if [[ "$job_result" != "success" ]]; then
+              echo "::error::Mandatory job '${job_name}' did not succeed (result=${job_result})" >&2
+              failed=1
+            fi
+          }
+
+          require_filtered() {
+            local job_name="$1"
+            local job_needed="$2"
+            local job_result="$3"
+            case "$job_needed" in
+              true)
+                if [[ "$job_result" != "success" ]]; then
+                  echo "::error::Triggered job '${job_name}' did not succeed (result=${job_result})" >&2
+                  failed=1
+                fi
+                ;;
+              false)
+                if [[ "$job_result" != "skipped" && "$job_result" != "success" ]]; then
+                  echo "::error::Untriggered job '${job_name}' ended in invalid state (result=${job_result})" >&2
+                  failed=1
+                fi
+                ;;
+              *)
+                echo "::error::Path filter output for '${job_name}' is invalid (needed=${job_needed})" >&2
+                failed=1
+                ;;
+            esac
+          }
+
+          require_mandatory "changes" "$CHANGES_RESULT"
+          require_mandatory "license-metadata" "$LICENSE_RESULT"
+          require_mandatory "secret-scan" "$SECRET_SCAN_RESULT"
+          require_filtered "backend-lint" "$BACKEND_NEEDED" "$BACKEND_LINT_RESULT"
+          require_filtered "backend" "$BACKEND_NEEDED" "$BACKEND_RESULT"
+          require_filtered "frontend" "$FRONTEND_NEEDED" "$FRONTEND_RESULT"
+          require_filtered "mall" "$MALL_NEEDED" "$MALL_RESULT"
+          require_filtered "deskbase" "$DESKBASE_NEEDED" "$DESKBASE_RESULT"
+
+          if [[ "$failed" -ne 0 ]]; then
+            exit 1
+          fi
+          echo "CI gate passed."

@@ -1,0 +1,15 @@
+[project]
+name = "module-member"
+version = "0.1.0"
+description = "dushan-ai-native 会员中心模块：会员认证、档案、成长与运营"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = []
+
+[tool.poetry]
+packages = [{ include = "module_member", from = ".." }]
+exclude = ["**/Temp/**", "**/.docs/**", "**/.venv/**", "pyproject.toml"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

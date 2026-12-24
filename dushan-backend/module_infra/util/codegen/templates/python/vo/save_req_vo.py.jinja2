@@ -1,0 +1,23 @@
+from datetime import date, datetime, time
+from decimal import Decimal
+from typing import Annotated
+
+from pydantic import Field
+
+from framework.common.contracts import SnowflakeIdInput, SnowflakeReferenceInput
+from framework.common.schemas import BaseRequestVO
+
+
+class {{ class_name }}SaveReqVO(BaseRequestVO):
+    id: SnowflakeIdInput | None = None
+{% for column in writable_columns %}
+{% if column.field_name not in ['id','creator','create_time','updater','update_time','deleted'] %}
+    {{ column.field_name }}: Annotated[
+        {{ column | request_type }}{{ ' | None' if column.nullable else '' }},
+        Field(
+            {{ 'None' if column.nullable else '...' }},
+            description={{ column.column_comment | pyrepr }},
+        ),
+    ]
+{% endif %}
+{% endfor %}

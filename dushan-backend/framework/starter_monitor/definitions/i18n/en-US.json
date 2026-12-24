@@ -1,0 +1,4 @@
+{
+  "monitor.init_failed": "Trace initialization failed",
+  "monitor.shutdown_failed": "Trace shutdown failed"
+}

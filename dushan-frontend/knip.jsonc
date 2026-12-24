@@ -1,0 +1,47 @@
+{
+  "$schema": "https://unpkg.com/knip/schema.json",
+  // Iconify 构建插件按图标集合名动态读取 JSON 数据，不存在普通源码 import。
+  "ignoreDependencies": ["@iconify/json"],
+  "ignore": ["**/dist/**", "**/Temp/**", "public/**"],
+  "workspaces": {
+    ".": {
+      "entry": ["oxlint.config.ts"],
+      // 根配置复用共享 Oxlint 配置。其插件由配置包的 require.resolve 静态引用负责；
+      // Knip 的 Oxlint 插件会把已解析的 node_modules 路径再次归为根依赖。
+      "oxlint": false
+    },
+    "apps/backend-mock": {
+      // Nitro 的 tsconfig 继承运行期生成的 .nitro/types/tsconfig.json，干净检出时尚不存在，
+      // 在此声明 Nitro 内置的根目录别名 ~/* 以解析 api/middleware 对 utils 的引用。
+      "paths": {
+        "~/*": ["./*"]
+      }
+    },
+    "docs": {
+      // VitePress 支持目录式配置 .vitepress/config/index.mts；构建脚本预加载 dayjs-loader.mjs；
+      // Markdown 中的 DemoPreview 组件由自定义插件动态引入 src/demos/**/index.vue。
+      "entry": [
+        ".vitepress/config/index.mts",
+        ".vitepress/build/dayjs-loader.mjs",
+        "src/demos/**/index.vue"
+      ]
+    },
+    "internal/*": {
+      "entry": ["src/index.ts", "scripts/*.mjs"]
+    },
+    "internal/lint-configs/*": {
+      "entry": ["src/index.ts", "index.mjs", "index.d.ts"]
+    },
+    "internal/lint-configs/commitlint-config": {
+      "entry": ["index.mjs", "index.d.ts"],
+      "commitlint": { "config": ["index.mjs"] }
+    },
+    "internal/lint-configs/stylelint-config": {
+      "entry": ["index.mjs"],
+      "stylelint": { "config": ["index.mjs"] }
+    },
+    "scripts/*": {
+      "entry": ["src/index.ts"]
+    }
+  }
+}

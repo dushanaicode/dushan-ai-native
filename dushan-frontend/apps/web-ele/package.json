@@ -1,0 +1,58 @@
+{
+  "name": "@vben/web-ele",
+  "version": "5.7.0",
+  "private": true,
+  "homepage": "https://github.com/dushanaicode/dushan-ai-native",
+  "bugs": "https://github.com/dushanaicode/dushan-ai-native/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dushanaicode/dushan-ai-native.git",
+    "directory": "dushan-frontend/apps/web-ele"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "DUSHAN",
+    "url": "https://github.com/dushanaicode"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "pnpm vite build --mode production",
+    "build:analyze": "pnpm vite build --mode analyze",
+    "dev": "pnpm vite --mode development",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit --skipLibCheck"
+  },
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "dependencies": {
+    "@form-create/designer": "catalog:",
+    "@form-create/element-ui": "catalog:",
+    "@vben/access": "workspace:*",
+    "@vben/common-ui": "workspace:*",
+    "@vben/constants": "workspace:*",
+    "@vben/hooks": "workspace:*",
+    "@vben/icons": "workspace:*",
+    "@vben/layouts": "workspace:*",
+    "@vben/locales": "workspace:*",
+    "@vben/plugins": "workspace:*",
+    "@vben/preferences": "workspace:*",
+    "@vben/request": "workspace:*",
+    "@vben/stores": "workspace:*",
+    "@vben/styles": "workspace:*",
+    "@vben/types": "workspace:*",
+    "@vben/utils": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "@vueuse/integrations": "catalog:",
+    "dayjs": "catalog:",
+    "element-plus": "catalog:",
+    "jsqr": "catalog:",
+    "pinia": "catalog:",
+    "qrcode": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  },
+  "devDependencies": {
+    "unplugin-element-plus": "catalog:"
+  }
+}

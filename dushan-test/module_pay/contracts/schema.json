@@ -1,0 +1,3577 @@
+{
+  "$defs": {
+    "Action": {
+      "enum": [
+        "QR",
+        "URL",
+        "MOCK",
+        "NONE"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "AttemptState": {
+      "enum": [
+        "PREPARED",
+        "SENDING",
+        "WAITING",
+        "CLOSING",
+        "UNKNOWN",
+        "PAID",
+        "CLOSED",
+        "FAILED"
+      ],
+      "title": "AttemptState",
+      "type": "string"
+    },
+    "Binding": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Channel Id",
+          "type": "integer"
+        },
+        "app_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "App Id",
+          "type": "integer"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "merchant_no": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Merchant No",
+          "type": "string"
+        },
+        "gateway_app_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Gateway App Id",
+          "type": "string"
+        },
+        "credential_ref": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+          "title": "Credential Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "app_id",
+        "product",
+        "merchant_no",
+        "gateway_app_id",
+        "credential_ref"
+      ],
+      "title": "Binding",
+      "type": "object"
+    },
+    "ChannelResult": {
+      "enum": [
+        "PROCESSING",
+        "SUCCESS",
+        "REJECTED",
+        "CLOSED",
+        "UNKNOWN"
+      ],
+      "title": "ChannelResult",
+      "type": "string"
+    },
+    "EventType": {
+      "enum": [
+        "PAID",
+        "REFUNDED"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "MockPayReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "attemptId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Attemptid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "attemptId"
+      ],
+      "title": "MockPayReqVO",
+      "type": "object"
+    },
+    "NoticeState": {
+      "enum": [
+        "PENDING",
+        "RUNNING",
+        "RETRY",
+        "UNKNOWN",
+        "DONE",
+        "DEAD"
+      ],
+      "title": "NoticeState",
+      "type": "string"
+    },
+    "NotifyRequest": {
+      "additionalProperties": false,
+      "description": "保留原始头部顺序和重复字段，内容不参与展示或诊断。",
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "kind": {
+          "enum": [
+            "PAYMENT",
+            "REFUND"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "headers": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "format": "binary",
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Headers",
+          "type": "array"
+        },
+        "body": {
+          "format": "binary",
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "binding",
+        "kind",
+        "headers",
+        "body"
+      ],
+      "title": "NotifyRequest",
+      "type": "object"
+    },
+    "OrderState": {
+      "enum": [
+        "OPEN",
+        "CLOSING",
+        "PAID",
+        "CLOSED",
+        "REFUNDING",
+        "REFUNDED"
+      ],
+      "title": "OrderState",
+      "type": "string"
+    },
+    "PayAppPageReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageSize": {
+          "minimum": 1,
+          "title": "Pagesize",
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "状态，参见 StatusEnum",
+          "title": "Status"
+        }
+      },
+      "required": [
+        "page",
+        "pageSize"
+      ],
+      "title": "PayAppPageReqVO",
+      "type": "object"
+    },
+    "PayAppRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "appCode": {
+          "enum": [
+            "DEMO",
+            "TRADE"
+          ],
+          "title": "Appcode",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "description": "状态，参见 StatusEnum",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Status",
+          "type": "integer"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "appCode",
+        "name",
+        "status",
+        "version"
+      ],
+      "title": "PayAppRespVO",
+      "type": "object"
+    },
+    "PayAppUpdateReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "name"
+      ],
+      "title": "PayAppUpdateReqVO",
+      "type": "object"
+    },
+    "PayAttemptRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "seqNo": {
+          "minimum": 1,
+          "title": "Seqno",
+          "type": "integer"
+        },
+        "channelId": {
+          "title": "Channelid",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "outTradeNo": {
+          "pattern": "^[A-Z0-9]{6,32}$",
+          "title": "Outtradeno",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/AttemptState"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "title": "Expiresat",
+          "type": "string"
+        },
+        "nextCheckAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nextcheckat"
+        },
+        "checkCount": {
+          "minimum": 0,
+          "title": "Checkcount",
+          "type": "integer"
+        },
+        "lastCode": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "KEY_CONFLICT",
+                "RESULT_UNKNOWN",
+                "APP_DISABLED",
+                "CHANNEL_UNAVAILABLE",
+                "BINDING_INVALID",
+                "ENVIRONMENT_DENIED",
+                "PRODUCT_ALREADY_BOUND",
+                "INVALID_AMOUNT",
+                "ORDER_EXPIRED",
+                "NOT_PAYABLE",
+                "ATTEMPT_ACTIVE",
+                "NOT_CANCELLABLE",
+                "REVIEW_REQUIRED",
+                "NOT_REFUNDABLE",
+                "REFUND_EXISTS",
+                "RETRY_DENIED",
+                "NOTICE_RETRY_DENIED",
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH",
+                "MEMBER_UNAVAILABLE",
+                "DEMO_CONFLICT",
+                "MOCK_MARK_DENIED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lastcode"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createTime": {
+          "format": "date-time",
+          "title": "Createtime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "seqNo",
+        "channelId",
+        "product",
+        "outTradeNo",
+        "state",
+        "expiresAt",
+        "nextCheckAt",
+        "checkCount",
+        "lastCode",
+        "version",
+        "createTime"
+      ],
+      "title": "PayAttemptRespVO",
+      "type": "object"
+    },
+    "PayChannelCreateReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Appid",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "credentialRef": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+          "title": "Credentialref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId",
+        "product",
+        "credentialRef"
+      ],
+      "title": "PayChannelCreateReqVO",
+      "type": "object"
+    },
+    "PayChannelPageReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageSize": {
+          "minimum": 1,
+          "title": "Pagesize",
+          "type": "integer"
+        },
+        "appId": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Appid"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Product"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "状态，参见 StatusEnum",
+          "title": "Status"
+        }
+      },
+      "required": [
+        "page",
+        "pageSize"
+      ],
+      "title": "PayChannelPageReqVO",
+      "type": "object"
+    },
+    "PayChannelPageRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PayChannelRespVO"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "availableProducts": {
+          "items": {
+            "$ref": "#/$defs/Product"
+          },
+          "title": "Availableproducts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "availableProducts"
+      ],
+      "title": "PayChannelPageRespVO",
+      "type": "object"
+    },
+    "PayChannelRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "appId": {
+          "title": "Appid",
+          "type": "string"
+        },
+        "appName": {
+          "title": "Appname",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "merchantMask": {
+          "title": "Merchantmask",
+          "type": "string"
+        },
+        "gatewayAppMask": {
+          "title": "Gatewayappmask",
+          "type": "string"
+        },
+        "bindingValid": {
+          "title": "Bindingvalid",
+          "type": "boolean"
+        },
+        "status": {
+          "description": "状态，参见 StatusEnum",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Status",
+          "type": "integer"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "appId",
+        "appName",
+        "product",
+        "merchantMask",
+        "gatewayAppMask",
+        "bindingValid",
+        "status",
+        "version"
+      ],
+      "title": "PayChannelRespVO",
+      "type": "object"
+    },
+    "PayChannelUpdateReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "credentialRef": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+          "title": "Credentialref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "credentialRef"
+      ],
+      "title": "PayChannelUpdateReqVO",
+      "type": "object"
+    },
+    "PayDemoOrderCreateReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "requestKey": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Requestkey",
+          "type": "string"
+        },
+        "memberId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Memberid",
+          "type": "string"
+        },
+        "title": {
+          "description": "演示订单标题",
+          "maxLength": 127,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requestKey",
+        "memberId",
+        "title",
+        "amountFen"
+      ],
+      "title": "PayDemoOrderCreateReqVO",
+      "type": "object"
+    },
+    "PayDemoOrderMockPayReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "attemptId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "orderVersion": {
+          "minimum": 1,
+          "title": "Orderversion",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "attemptId",
+        "orderVersion"
+      ],
+      "title": "PayDemoOrderMockPayReqVO",
+      "type": "object"
+    },
+    "PayDemoOrderPageReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageSize": {
+          "minimum": 1,
+          "title": "Pagesize",
+          "type": "integer"
+        },
+        "memberId": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memberid"
+        },
+        "payOrderId": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payorderid"
+        },
+        "paid": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paid"
+        },
+        "refunded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Refunded"
+        },
+        "createTime": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "format": "date-time",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Createtime"
+        }
+      },
+      "required": [
+        "page",
+        "pageSize"
+      ],
+      "title": "PayDemoOrderPageReqVO",
+      "type": "object"
+    },
+    "PayDemoOrderRefundReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "orderVersion": {
+          "minimum": 1,
+          "title": "Orderversion",
+          "type": "integer"
+        },
+        "bizRefundNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizrefundno",
+          "type": "string"
+        },
+        "reasonCode": {
+          "$ref": "#/$defs/RefundReason"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "orderVersion",
+        "bizRefundNo",
+        "reasonCode"
+      ],
+      "title": "PayDemoOrderRefundReqVO",
+      "type": "object"
+    },
+    "PayDemoOrderRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "memberId": {
+          "title": "Memberid",
+          "type": "string"
+        },
+        "memberNickname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Membernickname"
+        },
+        "title": {
+          "maxLength": 127,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "payOrderId": {
+          "title": "Payorderid",
+          "type": "string"
+        },
+        "paid": {
+          "title": "Paid",
+          "type": "boolean"
+        },
+        "refunded": {
+          "title": "Refunded",
+          "type": "boolean"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createTime": {
+          "format": "date-time",
+          "title": "Createtime",
+          "type": "string"
+        },
+        "orderState": {
+          "$ref": "#/$defs/OrderState"
+        },
+        "orderVersion": {
+          "minimum": 1,
+          "title": "Orderversion",
+          "type": "integer"
+        },
+        "attemptId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attemptid"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Product"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewRequired": {
+          "title": "Reviewrequired",
+          "type": "boolean"
+        },
+        "refundId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundid"
+        },
+        "canMockPay": {
+          "title": "Canmockpay",
+          "type": "boolean"
+        },
+        "canRefund": {
+          "title": "Canrefund",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "memberId",
+        "memberNickname",
+        "title",
+        "amountFen",
+        "payOrderId",
+        "paid",
+        "refunded",
+        "version",
+        "createTime",
+        "orderState",
+        "orderVersion",
+        "attemptId",
+        "product",
+        "reviewRequired",
+        "refundId",
+        "canMockPay",
+        "canRefund"
+      ],
+      "title": "PayDemoOrderRespVO",
+      "type": "object"
+    },
+    "PayEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "eventNo": {
+          "pattern": "^[A-Z0-9]{1,32}$",
+          "title": "Eventno",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/EventType"
+        },
+        "appCode": {
+          "enum": [
+            "DEMO",
+            "TRADE"
+          ],
+          "title": "Appcode",
+          "type": "string"
+        },
+        "bizNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizno",
+          "type": "string"
+        },
+        "orderId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Orderid",
+          "type": "string"
+        },
+        "memberId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Memberid",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "refundId": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundid"
+        },
+        "bizRefundNo": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9A-F]{32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bizrefundno"
+        }
+      },
+      "required": [
+        "eventNo",
+        "type",
+        "appCode",
+        "bizNo",
+        "orderId",
+        "memberId",
+        "amountFen",
+        "currency",
+        "occurredAt",
+        "refundId",
+        "bizRefundNo"
+      ],
+      "title": "PayEvent",
+      "type": "object"
+    },
+    "PayIdReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "PayIdReqVO",
+      "type": "object"
+    },
+    "PayNoticeDetailRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "eventNo": {
+          "pattern": "^[A-Z0-9]{1,32}$",
+          "title": "Eventno",
+          "type": "string"
+        },
+        "orderId": {
+          "title": "Orderid",
+          "type": "string"
+        },
+        "bizNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizno",
+          "type": "string"
+        },
+        "refundId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundid"
+        },
+        "eventType": {
+          "$ref": "#/$defs/EventType"
+        },
+        "state": {
+          "$ref": "#/$defs/NoticeState"
+        },
+        "attempts": {
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "nextAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nextat"
+        },
+        "lastCode": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "KEY_CONFLICT",
+                "RESULT_UNKNOWN",
+                "APP_DISABLED",
+                "CHANNEL_UNAVAILABLE",
+                "BINDING_INVALID",
+                "ENVIRONMENT_DENIED",
+                "PRODUCT_ALREADY_BOUND",
+                "INVALID_AMOUNT",
+                "ORDER_EXPIRED",
+                "NOT_PAYABLE",
+                "ATTEMPT_ACTIVE",
+                "NOT_CANCELLABLE",
+                "REVIEW_REQUIRED",
+                "NOT_REFUNDABLE",
+                "REFUND_EXISTS",
+                "RETRY_DENIED",
+                "NOTICE_RETRY_DENIED",
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH",
+                "MEMBER_UNAVAILABLE",
+                "DEMO_CONFLICT",
+                "MOCK_MARK_DENIED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lastcode"
+        },
+        "doneAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Doneat"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createTime": {
+          "format": "date-time",
+          "title": "Createtime",
+          "type": "string"
+        },
+        "logs": {
+          "items": {
+            "$ref": "#/$defs/PayNoticeLogRespVO"
+          },
+          "title": "Logs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "eventNo",
+        "orderId",
+        "bizNo",
+        "refundId",
+        "eventType",
+        "state",
+        "attempts",
+        "nextAt",
+        "lastCode",
+        "doneAt",
+        "version",
+        "createTime",
+        "logs"
+      ],
+      "title": "PayNoticeDetailRespVO",
+      "type": "object"
+    },
+    "PayNoticeLogRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "attemptNo": {
+          "minimum": 1,
+          "title": "Attemptno",
+          "type": "integer"
+        },
+        "startedAt": {
+          "format": "date-time",
+          "title": "Startedat",
+          "type": "string"
+        },
+        "finishedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finishedat"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransactionOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resultCode": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "KEY_CONFLICT",
+                "RESULT_UNKNOWN",
+                "APP_DISABLED",
+                "CHANNEL_UNAVAILABLE",
+                "BINDING_INVALID",
+                "ENVIRONMENT_DENIED",
+                "PRODUCT_ALREADY_BOUND",
+                "INVALID_AMOUNT",
+                "ORDER_EXPIRED",
+                "NOT_PAYABLE",
+                "ATTEMPT_ACTIVE",
+                "NOT_CANCELLABLE",
+                "REVIEW_REQUIRED",
+                "NOT_REFUNDABLE",
+                "REFUND_EXISTS",
+                "RETRY_DENIED",
+                "NOTICE_RETRY_DENIED",
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH",
+                "MEMBER_UNAVAILABLE",
+                "DEMO_CONFLICT",
+                "MOCK_MARK_DENIED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resultcode"
+        }
+      },
+      "required": [
+        "id",
+        "attemptNo",
+        "startedAt",
+        "finishedAt",
+        "outcome",
+        "resultCode"
+      ],
+      "title": "PayNoticeLogRespVO",
+      "type": "object"
+    },
+    "PayNoticePageReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageSize": {
+          "minimum": 1,
+          "title": "Pagesize",
+          "type": "integer"
+        },
+        "eventNo": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{1,32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eventno"
+        },
+        "bizNo": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9A-F]{32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bizno"
+        },
+        "eventType": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EventType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NoticeState"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "createTime": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "format": "date-time",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Createtime"
+        }
+      },
+      "required": [
+        "page",
+        "pageSize"
+      ],
+      "title": "PayNoticePageReqVO",
+      "type": "object"
+    },
+    "PayNoticeRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "eventNo": {
+          "pattern": "^[A-Z0-9]{1,32}$",
+          "title": "Eventno",
+          "type": "string"
+        },
+        "orderId": {
+          "title": "Orderid",
+          "type": "string"
+        },
+        "bizNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizno",
+          "type": "string"
+        },
+        "refundId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundid"
+        },
+        "eventType": {
+          "$ref": "#/$defs/EventType"
+        },
+        "state": {
+          "$ref": "#/$defs/NoticeState"
+        },
+        "attempts": {
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "nextAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nextat"
+        },
+        "lastCode": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "KEY_CONFLICT",
+                "RESULT_UNKNOWN",
+                "APP_DISABLED",
+                "CHANNEL_UNAVAILABLE",
+                "BINDING_INVALID",
+                "ENVIRONMENT_DENIED",
+                "PRODUCT_ALREADY_BOUND",
+                "INVALID_AMOUNT",
+                "ORDER_EXPIRED",
+                "NOT_PAYABLE",
+                "ATTEMPT_ACTIVE",
+                "NOT_CANCELLABLE",
+                "REVIEW_REQUIRED",
+                "NOT_REFUNDABLE",
+                "REFUND_EXISTS",
+                "RETRY_DENIED",
+                "NOTICE_RETRY_DENIED",
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH",
+                "MEMBER_UNAVAILABLE",
+                "DEMO_CONFLICT",
+                "MOCK_MARK_DENIED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lastcode"
+        },
+        "doneAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Doneat"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createTime": {
+          "format": "date-time",
+          "title": "Createtime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "eventNo",
+        "orderId",
+        "bizNo",
+        "refundId",
+        "eventType",
+        "state",
+        "attempts",
+        "nextAt",
+        "lastCode",
+        "doneAt",
+        "version",
+        "createTime"
+      ],
+      "title": "PayNoticeRespVO",
+      "type": "object"
+    },
+    "PayOrderDetailRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "appId": {
+          "title": "Appid",
+          "type": "string"
+        },
+        "appName": {
+          "title": "Appname",
+          "type": "string"
+        },
+        "bizNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizno",
+          "type": "string"
+        },
+        "memberId": {
+          "title": "Memberid",
+          "type": "string"
+        },
+        "memberNickname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Membernickname"
+        },
+        "subject": {
+          "maxLength": 127,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/OrderState"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "title": "Expiresat",
+          "type": "string"
+        },
+        "attemptCount": {
+          "minimum": 0,
+          "title": "Attemptcount",
+          "type": "integer"
+        },
+        "paidSeq": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paidseq"
+        },
+        "paidAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paidat"
+        },
+        "closedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Closedat"
+        },
+        "reviewRequired": {
+          "title": "Reviewrequired",
+          "type": "boolean"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createTime": {
+          "format": "date-time",
+          "title": "Createtime",
+          "type": "string"
+        },
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/PayAttemptRespVO"
+          },
+          "title": "Attempts",
+          "type": "array"
+        },
+        "receipts": {
+          "items": {
+            "$ref": "#/$defs/PayReceiptRespVO"
+          },
+          "title": "Receipts",
+          "type": "array"
+        },
+        "refund": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PayRefundSummaryRespVO"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewCode": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "KEY_CONFLICT",
+                "RESULT_UNKNOWN",
+                "APP_DISABLED",
+                "CHANNEL_UNAVAILABLE",
+                "BINDING_INVALID",
+                "ENVIRONMENT_DENIED",
+                "PRODUCT_ALREADY_BOUND",
+                "INVALID_AMOUNT",
+                "ORDER_EXPIRED",
+                "NOT_PAYABLE",
+                "ATTEMPT_ACTIVE",
+                "NOT_CANCELLABLE",
+                "REVIEW_REQUIRED",
+                "NOT_REFUNDABLE",
+                "REFUND_EXISTS",
+                "RETRY_DENIED",
+                "NOTICE_RETRY_DENIED",
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH",
+                "MEMBER_UNAVAILABLE",
+                "DEMO_CONFLICT",
+                "MOCK_MARK_DENIED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewcode"
+        }
+      },
+      "required": [
+        "id",
+        "appId",
+        "appName",
+        "bizNo",
+        "memberId",
+        "memberNickname",
+        "subject",
+        "amountFen",
+        "currency",
+        "state",
+        "expiresAt",
+        "attemptCount",
+        "paidSeq",
+        "paidAt",
+        "closedAt",
+        "reviewRequired",
+        "version",
+        "createTime",
+        "attempts",
+        "receipts",
+        "refund",
+        "reviewCode"
+      ],
+      "title": "PayOrderDetailRespVO",
+      "type": "object"
+    },
+    "PayOrderPageReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageSize": {
+          "minimum": 1,
+          "title": "Pagesize",
+          "type": "integer"
+        },
+        "appId": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Appid"
+        },
+        "bizNo": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9A-F]{32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bizno"
+        },
+        "outTradeNo": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{6,32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outtradeno"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrderState"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reviewRequired": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewrequired"
+        },
+        "createTime": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "format": "date-time",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Createtime"
+        }
+      },
+      "required": [
+        "page",
+        "pageSize"
+      ],
+      "title": "PayOrderPageReqVO",
+      "type": "object"
+    },
+    "PayOrderRespDTO": {
+      "additionalProperties": false,
+      "properties": {
+        "order_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Order Id",
+          "type": "integer"
+        },
+        "app_code": {
+          "enum": [
+            "DEMO",
+            "TRADE"
+          ],
+          "title": "App Code",
+          "type": "string"
+        },
+        "biz_no": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Biz No",
+          "type": "string"
+        },
+        "member_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Member Id",
+          "type": "integer"
+        },
+        "amount_fen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amount Fen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/OrderState"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "paid_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paid At"
+        },
+        "closed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Closed At"
+        },
+        "has_applied_receipt": {
+          "title": "Has Applied Receipt",
+          "type": "boolean"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "order_id",
+        "app_code",
+        "biz_no",
+        "member_id",
+        "amount_fen",
+        "currency",
+        "state",
+        "version",
+        "expires_at",
+        "paid_at",
+        "closed_at",
+        "has_applied_receipt",
+        "review_required"
+      ],
+      "title": "PayOrderRespDTO",
+      "type": "object"
+    },
+    "PayOrderRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 127,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/OrderState"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "title": "Expiresat",
+          "type": "string"
+        },
+        "paidAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paidat"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/Product"
+          },
+          "title": "Products",
+          "type": "array"
+        },
+        "attemptId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attemptid"
+        },
+        "attemptState": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttemptState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "product": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Product"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canSubmit": {
+          "title": "Cansubmit",
+          "type": "boolean"
+        },
+        "canClose": {
+          "title": "Canclose",
+          "type": "boolean"
+        },
+        "reviewRequired": {
+          "title": "Reviewrequired",
+          "type": "boolean"
+        },
+        "refundId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundid"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "amountFen",
+        "currency",
+        "state",
+        "expiresAt",
+        "paidAt",
+        "version",
+        "products",
+        "attemptId",
+        "attemptState",
+        "product",
+        "canSubmit",
+        "canClose",
+        "reviewRequired",
+        "refundId"
+      ],
+      "title": "PayOrderRespVO",
+      "type": "object"
+    },
+    "PayOrderSummaryRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "appId": {
+          "title": "Appid",
+          "type": "string"
+        },
+        "appName": {
+          "title": "Appname",
+          "type": "string"
+        },
+        "bizNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizno",
+          "type": "string"
+        },
+        "memberId": {
+          "title": "Memberid",
+          "type": "string"
+        },
+        "memberNickname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Membernickname"
+        },
+        "subject": {
+          "maxLength": 127,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/OrderState"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "title": "Expiresat",
+          "type": "string"
+        },
+        "attemptCount": {
+          "minimum": 0,
+          "title": "Attemptcount",
+          "type": "integer"
+        },
+        "paidSeq": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paidseq"
+        },
+        "paidAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paidat"
+        },
+        "closedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Closedat"
+        },
+        "reviewRequired": {
+          "title": "Reviewrequired",
+          "type": "boolean"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createTime": {
+          "format": "date-time",
+          "title": "Createtime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "appId",
+        "appName",
+        "bizNo",
+        "memberId",
+        "memberNickname",
+        "subject",
+        "amountFen",
+        "currency",
+        "state",
+        "expiresAt",
+        "attemptCount",
+        "paidSeq",
+        "paidAt",
+        "closedAt",
+        "reviewRequired",
+        "version",
+        "createTime"
+      ],
+      "title": "PayOrderSummaryRespVO",
+      "type": "object"
+    },
+    "PayPageReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageSize": {
+          "minimum": 1,
+          "title": "Pagesize",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "page",
+        "pageSize"
+      ],
+      "title": "PayPageReqVO",
+      "type": "object"
+    },
+    "PayPageRespVO_PayAppRespVO_": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PayAppRespVO"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PayPageRespVO[PayAppRespVO]",
+      "type": "object"
+    },
+    "PayPageRespVO_PayDemoOrderRespVO_": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PayDemoOrderRespVO"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PayPageRespVO[PayDemoOrderRespVO]",
+      "type": "object"
+    },
+    "PayPageRespVO_PayNoticeRespVO_": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PayNoticeRespVO"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PayPageRespVO[PayNoticeRespVO]",
+      "type": "object"
+    },
+    "PayPageRespVO_PayOrderRespVO_": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PayOrderRespVO"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PayPageRespVO[PayOrderRespVO]",
+      "type": "object"
+    },
+    "PayPageRespVO_PayOrderSummaryRespVO_": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PayOrderSummaryRespVO"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PayPageRespVO[PayOrderSummaryRespVO]",
+      "type": "object"
+    },
+    "PayPageRespVO_PayRefundDetailRespVO_": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PayRefundDetailRespVO"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PayPageRespVO[PayRefundDetailRespVO]",
+      "type": "object"
+    },
+    "PayReceiptRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "attemptId": {
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "tradeNo": {
+          "pattern": "^[A-Z0-9]{1,64}$",
+          "title": "Tradeno",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "paidAt": {
+          "format": "date-time",
+          "title": "Paidat",
+          "type": "string"
+        },
+        "disposition": {
+          "$ref": "#/$defs/ReceiptDisposition"
+        },
+        "reasonCode": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "KEY_CONFLICT",
+                "RESULT_UNKNOWN",
+                "APP_DISABLED",
+                "CHANNEL_UNAVAILABLE",
+                "BINDING_INVALID",
+                "ENVIRONMENT_DENIED",
+                "PRODUCT_ALREADY_BOUND",
+                "INVALID_AMOUNT",
+                "ORDER_EXPIRED",
+                "NOT_PAYABLE",
+                "ATTEMPT_ACTIVE",
+                "NOT_CANCELLABLE",
+                "REVIEW_REQUIRED",
+                "NOT_REFUNDABLE",
+                "REFUND_EXISTS",
+                "RETRY_DENIED",
+                "NOTICE_RETRY_DENIED",
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH",
+                "MEMBER_UNAVAILABLE",
+                "DEMO_CONFLICT",
+                "MOCK_MARK_DENIED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reasoncode"
+        }
+      },
+      "required": [
+        "id",
+        "attemptId",
+        "provider",
+        "tradeNo",
+        "amountFen",
+        "currency",
+        "paidAt",
+        "disposition",
+        "reasonCode"
+      ],
+      "title": "PayReceiptRespVO",
+      "type": "object"
+    },
+    "PayRefundCreateReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "orderId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Orderid",
+          "type": "string"
+        },
+        "bizRefundNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizrefundno",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "reasonCode": {
+          "$ref": "#/$defs/RefundReason"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "orderId",
+        "bizRefundNo",
+        "amountFen",
+        "reasonCode",
+        "version"
+      ],
+      "title": "PayRefundCreateReqVO",
+      "type": "object"
+    },
+    "PayRefundDetailRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "orderId": {
+          "title": "Orderid",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/RefundState"
+        },
+        "refundedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundedat"
+        },
+        "appName": {
+          "title": "Appname",
+          "type": "string"
+        },
+        "memberNickname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Membernickname"
+        },
+        "bizRefundNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizrefundno",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "appId": {
+          "title": "Appid",
+          "type": "string"
+        },
+        "memberId": {
+          "title": "Memberid",
+          "type": "string"
+        },
+        "receiptId": {
+          "title": "Receiptid",
+          "type": "string"
+        },
+        "outRefundNo": {
+          "pattern": "^[A-Z0-9]{1,32}$",
+          "title": "Outrefundno",
+          "type": "string"
+        },
+        "reasonCode": {
+          "$ref": "#/$defs/RefundReason"
+        },
+        "channelRefundNo": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{1,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Channelrefundno"
+        },
+        "nextCheckAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nextcheckat"
+        },
+        "checkCount": {
+          "minimum": 0,
+          "title": "Checkcount",
+          "type": "integer"
+        },
+        "lastCode": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "KEY_CONFLICT",
+                "RESULT_UNKNOWN",
+                "APP_DISABLED",
+                "CHANNEL_UNAVAILABLE",
+                "BINDING_INVALID",
+                "ENVIRONMENT_DENIED",
+                "PRODUCT_ALREADY_BOUND",
+                "INVALID_AMOUNT",
+                "ORDER_EXPIRED",
+                "NOT_PAYABLE",
+                "ATTEMPT_ACTIVE",
+                "NOT_CANCELLABLE",
+                "REVIEW_REQUIRED",
+                "NOT_REFUNDABLE",
+                "REFUND_EXISTS",
+                "RETRY_DENIED",
+                "NOTICE_RETRY_DENIED",
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH",
+                "MEMBER_UNAVAILABLE",
+                "DEMO_CONFLICT",
+                "MOCK_MARK_DENIED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lastcode"
+        },
+        "createTime": {
+          "format": "date-time",
+          "title": "Createtime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "amountFen",
+        "currency",
+        "state",
+        "refundedAt",
+        "appName",
+        "memberNickname",
+        "bizRefundNo",
+        "version",
+        "appId",
+        "memberId",
+        "receiptId",
+        "outRefundNo",
+        "reasonCode",
+        "channelRefundNo",
+        "nextCheckAt",
+        "checkCount",
+        "lastCode",
+        "createTime"
+      ],
+      "title": "PayRefundDetailRespVO",
+      "type": "object"
+    },
+    "PayRefundPageReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageSize": {
+          "minimum": 1,
+          "title": "Pagesize",
+          "type": "integer"
+        },
+        "orderId": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orderid"
+        },
+        "bizRefundNo": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9A-F]{32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bizrefundno"
+        },
+        "outRefundNo": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{1,32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outrefundno"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RefundState"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "createTime": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "format": "date-time",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Createtime"
+        }
+      },
+      "required": [
+        "page",
+        "pageSize"
+      ],
+      "title": "PayRefundPageReqVO",
+      "type": "object"
+    },
+    "PayRefundRespDTO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Id",
+          "type": "integer"
+        },
+        "order_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Order Id",
+          "type": "integer"
+        },
+        "biz_refund_no": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Biz Refund No",
+          "type": "string"
+        },
+        "amount_fen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amount Fen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "reason_code": {
+          "$ref": "#/$defs/RefundReason"
+        },
+        "state": {
+          "$ref": "#/$defs/RefundState"
+        },
+        "refunded_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refunded At"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "order_id",
+        "biz_refund_no",
+        "amount_fen",
+        "currency",
+        "reason_code",
+        "state",
+        "refunded_at",
+        "version"
+      ],
+      "title": "PayRefundRespDTO",
+      "type": "object"
+    },
+    "PayRefundRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "orderId": {
+          "title": "Orderid",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/RefundState"
+        },
+        "refundedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundedat"
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "amountFen",
+        "currency",
+        "state",
+        "refundedAt"
+      ],
+      "title": "PayRefundRespVO",
+      "type": "object"
+    },
+    "PayRefundSummaryRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "orderId": {
+          "title": "Orderid",
+          "type": "string"
+        },
+        "amountFen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amountfen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/RefundState"
+        },
+        "refundedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refundedat"
+        },
+        "appName": {
+          "title": "Appname",
+          "type": "string"
+        },
+        "memberNickname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Membernickname"
+        },
+        "bizRefundNo": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Bizrefundno",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "amountFen",
+        "currency",
+        "state",
+        "refundedAt",
+        "appName",
+        "memberNickname",
+        "bizRefundNo",
+        "version"
+      ],
+      "title": "PayRefundSummaryRespVO",
+      "type": "object"
+    },
+    "PayStatusReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "description": "状态，参见 StatusEnum 枚举类",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Status",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status"
+      ],
+      "title": "PayStatusReqVO",
+      "type": "object"
+    },
+    "PaySubmitReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "orderId": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Orderid",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "requestKey": {
+          "pattern": "^[0-9A-F]{32}$",
+          "title": "Requestkey",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "orderId",
+        "product",
+        "requestKey",
+        "version"
+      ],
+      "title": "PaySubmitReqVO",
+      "type": "object"
+    },
+    "PaySubmitRespVO": {
+      "additionalProperties": false,
+      "properties": {
+        "orderId": {
+          "title": "Orderid",
+          "type": "string"
+        },
+        "attemptId": {
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "state": {
+          "$ref": "#/$defs/OrderState"
+        },
+        "attemptState": {
+          "$ref": "#/$defs/AttemptState"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "title": "Expiresat",
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Payload"
+        }
+      },
+      "required": [
+        "orderId",
+        "attemptId",
+        "product",
+        "state",
+        "attemptState",
+        "version",
+        "expiresAt",
+        "action",
+        "payload"
+      ],
+      "title": "PaySubmitRespVO",
+      "type": "object"
+    },
+    "PayVersionReqVO": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "PayVersionReqVO",
+      "type": "object"
+    },
+    "PaymentAction": {
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "attempt_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Attempt Id",
+          "type": "integer"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Payload"
+        }
+      },
+      "required": [
+        "product",
+        "attempt_id",
+        "action",
+        "payload"
+      ],
+      "title": "PaymentAction",
+      "type": "object"
+    },
+    "PaymentFact": {
+      "additionalProperties": false,
+      "description": "未获证据的字段显式为空，禁止取请求值补成已核实。REJECTED 仅代表明确未生效。",
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "out_trade_no": {
+          "pattern": "^[A-Z0-9]{6,32}$",
+          "title": "Out Trade No",
+          "type": "string"
+        },
+        "trade_no": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{1,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trade No"
+        },
+        "amount_fen": {
+          "anyOf": [
+            {
+              "maximum": 9999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Amount Fen"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "const": "CNY",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency"
+        },
+        "occurred_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Occurred At"
+        },
+        "result": {
+          "$ref": "#/$defs/ChannelResult"
+        },
+        "verified": {
+          "items": {
+            "enum": [
+              "SIGNATURE",
+              "DECRYPTION",
+              "MERCHANT",
+              "APP",
+              "TRADE",
+              "AMOUNT",
+              "CURRENCY",
+              "REFUND",
+              "ORIGINAL_AMOUNT",
+              "MOCK"
+            ],
+            "type": "string"
+          },
+          "title": "Verified",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "enum": [
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failure"
+        }
+      },
+      "required": [
+        "binding",
+        "out_trade_no",
+        "trade_no",
+        "amount_fen",
+        "currency",
+        "occurred_at",
+        "result",
+        "verified",
+        "failure"
+      ],
+      "title": "PaymentFact",
+      "type": "object"
+    },
+    "PaymentRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "attempt_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Attempt Id",
+          "type": "integer"
+        },
+        "out_trade_no": {
+          "pattern": "^[A-Z0-9]{6,32}$",
+          "title": "Out Trade No",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 127,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "amount_fen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amount Fen",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "CNY",
+          "title": "Currency",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "binding",
+        "attempt_id",
+        "out_trade_no",
+        "subject",
+        "amount_fen",
+        "currency",
+        "expires_at"
+      ],
+      "title": "PaymentRequest",
+      "type": "object"
+    },
+    "Product": {
+      "enum": [
+        "WX_NATIVE",
+        "ALI_PC",
+        "MOCK"
+      ],
+      "title": "Product",
+      "type": "string"
+    },
+    "Provider": {
+      "enum": [
+        "WECHAT",
+        "ALIPAY",
+        "MOCK"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "ReceiptDisposition": {
+      "enum": [
+        "APPLIED",
+        "REVIEW"
+      ],
+      "title": "ReceiptDisposition",
+      "type": "string"
+    },
+    "RefundFact": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "out_trade_no": {
+          "pattern": "^[A-Z0-9]{6,32}$",
+          "title": "Out Trade No",
+          "type": "string"
+        },
+        "trade_no": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{1,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trade No"
+        },
+        "amount_fen": {
+          "anyOf": [
+            {
+              "maximum": 9999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Amount Fen"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "const": "CNY",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency"
+        },
+        "occurred_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Occurred At"
+        },
+        "result": {
+          "$ref": "#/$defs/ChannelResult"
+        },
+        "verified": {
+          "items": {
+            "enum": [
+              "SIGNATURE",
+              "DECRYPTION",
+              "MERCHANT",
+              "APP",
+              "TRADE",
+              "AMOUNT",
+              "CURRENCY",
+              "REFUND",
+              "ORIGINAL_AMOUNT",
+              "MOCK"
+            ],
+            "type": "string"
+          },
+          "title": "Verified",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "enum": [
+                "PROTOCOL_INVALID",
+                "PROVIDER_UNAVAILABLE",
+                "PROVIDER_REJECTED",
+                "FACT_MISMATCH"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failure"
+        },
+        "out_refund_no": {
+          "pattern": "^[A-Z0-9]{1,32}$",
+          "title": "Out Refund No",
+          "type": "string"
+        },
+        "original_amount_fen": {
+          "anyOf": [
+            {
+              "maximum": 9999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Amount Fen"
+        },
+        "channel_refund_no": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{1,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Channel Refund No"
+        }
+      },
+      "required": [
+        "binding",
+        "out_trade_no",
+        "trade_no",
+        "amount_fen",
+        "currency",
+        "occurred_at",
+        "result",
+        "verified",
+        "failure",
+        "out_refund_no",
+        "original_amount_fen",
+        "channel_refund_no"
+      ],
+      "title": "RefundFact",
+      "type": "object"
+    },
+    "RefundReason": {
+      "enum": [
+        "CUSTOMER_REQUEST",
+        "ORDER_ERROR"
+      ],
+      "title": "RefundReason",
+      "type": "string"
+    },
+    "RefundRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "payment": {
+          "$ref": "#/$defs/PaymentRequest"
+        },
+        "trade_no": {
+          "pattern": "^[A-Z0-9]{1,64}$",
+          "title": "Trade No",
+          "type": "string"
+        },
+        "out_refund_no": {
+          "pattern": "^[A-Z0-9]{1,32}$",
+          "title": "Out Refund No",
+          "type": "string"
+        },
+        "amount_fen": {
+          "maximum": 9999999999,
+          "minimum": 1,
+          "title": "Amount Fen",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "payment",
+        "trade_no",
+        "out_refund_no",
+        "amount_fen"
+      ],
+      "title": "RefundRequest",
+      "type": "object"
+    },
+    "RefundState": {
+      "enum": [
+        "PREPARED",
+        "SENDING",
+        "PROCESSING",
+        "UNKNOWN",
+        "SUCCESS",
+        "FAILED"
+      ],
+      "title": "RefundState",
+      "type": "string"
+    },
+    "SubmitResult": {
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "$ref": "#/$defs/PaymentFact"
+        },
+        "payment_action": {
+          "$ref": "#/$defs/PaymentAction"
+        }
+      },
+      "required": [
+        "fact",
+        "payment_action"
+      ],
+      "title": "SubmitResult",
+      "type": "object"
+    },
+    "TransactionOutcome": {
+      "description": "受管数据库事务终态；禁止将已提交或提交结果未知降级为可重试回滚。",
+      "enum": [
+        "not_executed",
+        "rolled_back",
+        "committed",
+        "unknown"
+      ],
+      "title": "TransactionOutcome",
+      "type": "string"
+    }
+  }
+}

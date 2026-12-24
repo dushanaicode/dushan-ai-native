@@ -1,0 +1,1175 @@
+[
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/order/page",
+    "permissions": [
+      "trade:order:query"
+    ],
+    "requestModel": "AdminOrderPageReqVO",
+    "responseModel": "AdminOrderPageRespVO",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+      "memberId": "810000000000000001",
+      "payOrderId": "830000000000000002",
+      "state": "TO_FULFILL",
+      "fulfillmentType": "EXPRESS",
+      "createTime": [
+        "2026-12-22T00:00:00",
+        "2026-12-25T23:59:59"
+      ]
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "820000000000000001",
+            "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+            "version": 2,
+            "payOrderId": "830000000000000002",
+            "amountFen": 2500,
+            "currency": "CNY",
+            "expiresAt": "2026-12-22T10:15:00",
+            "state": "TO_FULFILL",
+            "productName": "样品杯",
+            "specText": "颜色 / 青色",
+            "fulfillmentType": "EXPRESS",
+            "quantity": 2,
+            "unitPriceFen": 1250,
+            "createTime": "2026-12-22T10:00:00",
+            "payState": "PAID",
+            "reviewRequired": false,
+            "refundState": null,
+            "memberId": "810000000000000001",
+            "memberNickname": "渡山",
+            "claimedBy": null,
+            "claimedByName": null
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/order/get",
+    "permissions": [
+      "trade:order:query"
+    ],
+    "requestModel": "IdReqVO",
+    "responseModel": "AdminOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 8,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "REFUNDED",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "REFUNDED",
+        "reviewRequired": false,
+        "refundState": "SUCCESS",
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "claimedBy": "810000000000000002",
+        "claimedByName": "渡山助理",
+        "deliveryTarget": null,
+        "receiver": null,
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "shippedAt": "2026-12-22T10:30:00",
+        "autoReceiveAt": "2027-01-05T10:30:00",
+        "deliveryNote": null,
+        "completedAt": "2026-12-23T09:00:00",
+        "cancelledAt": null,
+        "paidAt": "2026-12-22T10:03:00",
+        "payVersion": 5,
+        "canCancel": false,
+        "spuId": "710000000000000001",
+        "skuId": "720000000000000001",
+        "claimedAt": "2026-12-22T10:10:00",
+        "deliveryRef": null,
+        "timeline": [
+          {
+            "orderVersion": 1,
+            "action": "CREATE",
+            "fromState": null,
+            "toState": "WAIT_PAY",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:00:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 2,
+            "action": "PAID",
+            "fromState": "WAIT_PAY",
+            "toState": "TO_FULFILL",
+            "actorType": "PAY_NOTICE",
+            "actorId": null,
+            "actorName": null,
+            "refundId": null,
+            "eventNo": "N0001",
+            "occurredAt": "2026-12-22T10:03:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 3,
+            "action": "CLAIM",
+            "fromState": "TO_FULFILL",
+            "toState": "FULFILLING",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:10:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 4,
+            "action": "SHIP",
+            "fromState": "FULFILLING",
+            "toState": "SHIPPED",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:30:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 5,
+            "action": "RECEIVE",
+            "fromState": "SHIPPED",
+            "toState": "COMPLETED",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "occurredAt": "2026-12-23T09:00:00",
+            "refundId": null,
+            "eventNo": null,
+            "reason": null
+          },
+          {
+            "orderVersion": 6,
+            "action": "APPLY",
+            "fromState": "COMPLETED",
+            "toState": "COMPLETED",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "occurredAt": "2026-12-24T09:05:00",
+            "refundId": "850000000000000001",
+            "eventNo": null,
+            "reason": null
+          },
+          {
+            "orderVersion": 7,
+            "action": "APPROVE",
+            "fromState": "COMPLETED",
+            "toState": "COMPLETED",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000003",
+            "actorName": "渡山运营",
+            "occurredAt": "2026-12-24T10:00:00",
+            "refundId": "850000000000000001",
+            "eventNo": null,
+            "reason": null
+          },
+          {
+            "orderVersion": 8,
+            "action": "REFUNDED",
+            "fromState": "COMPLETED",
+            "toState": "REFUNDED",
+            "actorType": "PAY_NOTICE",
+            "actorId": null,
+            "actorName": null,
+            "occurredAt": "2026-12-24T10:04:00",
+            "refundId": "850000000000000001",
+            "eventNo": "N0002",
+            "reason": null
+          }
+        ],
+        "canClaim": false,
+        "canRelease": false,
+        "canShip": false,
+        "canComplete": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/claim",
+    "permissions": [
+      "trade:order:query",
+      "trade:order:claim"
+    ],
+    "conditionalPermissions": {
+      "MANUAL": [
+        "trade:order:complete"
+      ],
+      "EXPRESS": [
+        "trade:order:ship"
+      ]
+    },
+    "requestModel": "OrderActionReqVO",
+    "responseModel": "AdminOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001",
+      "version": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 3,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "FULFILLING",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "PAID",
+        "reviewRequired": false,
+        "refundState": null,
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "claimedBy": "810000000000000002",
+        "claimedByName": "渡山助理",
+        "deliveryTarget": null,
+        "receiver": {
+          "name": "渡山一号",
+          "mobile": "00000000000",
+          "fullAddress": "示例省示例市示例区测试路一号（虚构）"
+        },
+        "carrier": null,
+        "trackingNo": null,
+        "shippedAt": null,
+        "autoReceiveAt": null,
+        "deliveryNote": null,
+        "completedAt": null,
+        "cancelledAt": null,
+        "paidAt": "2026-12-22T10:03:00",
+        "payVersion": 3,
+        "canCancel": false,
+        "spuId": "710000000000000001",
+        "skuId": "720000000000000001",
+        "claimedAt": "2026-12-22T10:10:00",
+        "deliveryRef": null,
+        "timeline": [
+          {
+            "orderVersion": 1,
+            "action": "CREATE",
+            "fromState": null,
+            "toState": "WAIT_PAY",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:00:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 2,
+            "action": "PAID",
+            "fromState": "WAIT_PAY",
+            "toState": "TO_FULFILL",
+            "actorType": "PAY_NOTICE",
+            "actorId": null,
+            "actorName": null,
+            "refundId": null,
+            "eventNo": "N0001",
+            "occurredAt": "2026-12-22T10:03:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 3,
+            "action": "CLAIM",
+            "fromState": "TO_FULFILL",
+            "toState": "FULFILLING",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:10:00",
+            "reason": null
+          }
+        ],
+        "canClaim": false,
+        "canRelease": false,
+        "canShip": true,
+        "canComplete": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/release",
+    "permissions": [
+      "trade:order:query",
+      "trade:order:release"
+    ],
+    "requestModel": "ReleaseOrderReqVO",
+    "responseModel": "AdminOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001",
+      "version": 3,
+      "reason": "本人已停止办理，确认未寄出"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 4,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "TO_FULFILL",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "PAID",
+        "reviewRequired": false,
+        "refundState": null,
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "claimedBy": null,
+        "claimedByName": null,
+        "deliveryTarget": null,
+        "receiver": null,
+        "carrier": null,
+        "trackingNo": null,
+        "shippedAt": null,
+        "autoReceiveAt": null,
+        "deliveryNote": null,
+        "completedAt": null,
+        "cancelledAt": null,
+        "paidAt": "2026-12-22T10:03:00",
+        "payVersion": 3,
+        "canCancel": false,
+        "spuId": "710000000000000001",
+        "skuId": "720000000000000001",
+        "claimedAt": null,
+        "deliveryRef": null,
+        "timeline": [
+          {
+            "orderVersion": 1,
+            "action": "CREATE",
+            "fromState": null,
+            "toState": "WAIT_PAY",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:00:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 2,
+            "action": "PAID",
+            "fromState": "WAIT_PAY",
+            "toState": "TO_FULFILL",
+            "actorType": "PAY_NOTICE",
+            "actorId": null,
+            "actorName": null,
+            "refundId": null,
+            "eventNo": "N0001",
+            "occurredAt": "2026-12-22T10:03:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 3,
+            "action": "CLAIM",
+            "fromState": "TO_FULFILL",
+            "toState": "FULFILLING",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:10:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 4,
+            "action": "RELEASE",
+            "fromState": "FULFILLING",
+            "toState": "TO_FULFILL",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:12:00",
+            "reason": "本人已停止办理，确认未寄出"
+          }
+        ],
+        "canClaim": true,
+        "canRelease": false,
+        "canShip": false,
+        "canComplete": false
+      },
+      "error": null
+    },
+    "conditionalPermissions": {
+      "handover": [
+        "trade:order:handover",
+        "trade:order:claim"
+      ],
+      "handoverExpress": [
+        "trade:order:ship"
+      ],
+      "handoverManual": [
+        "trade:order:complete"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/ship",
+    "permissions": [
+      "trade:order:query",
+      "trade:order:ship"
+    ],
+    "requestModel": "ShipOrderReqVO",
+    "responseModel": "AdminOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001",
+      "version": 3,
+      "carrier": "示例快递",
+      "trackingNo": "TESTBOX0001"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 4,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "SHIPPED",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "PAID",
+        "reviewRequired": false,
+        "refundState": null,
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "claimedBy": "810000000000000002",
+        "claimedByName": "渡山助理",
+        "deliveryTarget": null,
+        "receiver": null,
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "shippedAt": "2026-12-22T10:30:00",
+        "autoReceiveAt": "2027-01-05T10:30:00",
+        "deliveryNote": null,
+        "completedAt": null,
+        "cancelledAt": null,
+        "paidAt": "2026-12-22T10:03:00",
+        "payVersion": 3,
+        "canCancel": false,
+        "spuId": "710000000000000001",
+        "skuId": "720000000000000001",
+        "claimedAt": "2026-12-22T10:10:00",
+        "deliveryRef": null,
+        "timeline": [
+          {
+            "orderVersion": 1,
+            "action": "CREATE",
+            "fromState": null,
+            "toState": "WAIT_PAY",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:00:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 2,
+            "action": "PAID",
+            "fromState": "WAIT_PAY",
+            "toState": "TO_FULFILL",
+            "actorType": "PAY_NOTICE",
+            "actorId": null,
+            "actorName": null,
+            "refundId": null,
+            "eventNo": "N0001",
+            "occurredAt": "2026-12-22T10:03:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 3,
+            "action": "CLAIM",
+            "fromState": "TO_FULFILL",
+            "toState": "FULFILLING",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:10:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 4,
+            "action": "SHIP",
+            "fromState": "FULFILLING",
+            "toState": "SHIPPED",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:30:00",
+            "reason": null
+          }
+        ],
+        "canClaim": false,
+        "canRelease": false,
+        "canShip": false,
+        "canComplete": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/complete",
+    "permissions": [
+      "trade:order:query",
+      "trade:order:complete"
+    ],
+    "requestModel": "CompleteOrderReqVO",
+    "responseModel": "AdminOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000003",
+      "version": 3,
+      "deliveryRef": "ACCESS001",
+      "deliveryNote": "已为指定账号开通示例课程。"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000003",
+        "orderNo": "C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3",
+        "version": 4,
+        "payOrderId": "830000000000000004",
+        "amountFen": 9900,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "COMPLETED",
+        "productName": "示例课程",
+        "specText": null,
+        "fulfillmentType": "MANUAL",
+        "quantity": 1,
+        "unitPriceFen": 9900,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "PAID",
+        "reviewRequired": false,
+        "refundState": null,
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "claimedBy": "810000000000000002",
+        "claimedByName": "渡山助理",
+        "deliveryTarget": null,
+        "receiver": null,
+        "carrier": null,
+        "trackingNo": null,
+        "shippedAt": null,
+        "autoReceiveAt": null,
+        "deliveryNote": "已为指定账号开通示例课程。",
+        "completedAt": "2026-12-22T10:30:00",
+        "cancelledAt": null,
+        "paidAt": "2026-12-22T10:03:00",
+        "payVersion": 3,
+        "canCancel": false,
+        "spuId": "710000000000000002",
+        "skuId": "720000000000000002",
+        "claimedAt": "2026-12-22T10:10:00",
+        "deliveryRef": "ACCESS001",
+        "timeline": [
+          {
+            "orderVersion": 1,
+            "action": "CREATE",
+            "fromState": null,
+            "toState": "WAIT_PAY",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:00:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 2,
+            "action": "PAID",
+            "fromState": "WAIT_PAY",
+            "toState": "TO_FULFILL",
+            "actorType": "PAY_NOTICE",
+            "actorId": null,
+            "actorName": null,
+            "refundId": null,
+            "eventNo": "N0003",
+            "occurredAt": "2026-12-22T10:03:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 3,
+            "action": "CLAIM",
+            "fromState": "TO_FULFILL",
+            "toState": "FULFILLING",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:10:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 4,
+            "action": "COMPLETE",
+            "fromState": "FULFILLING",
+            "toState": "COMPLETED",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:30:00",
+            "reason": null
+          }
+        ],
+        "canClaim": false,
+        "canRelease": false,
+        "canShip": false,
+        "canComplete": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/cancel",
+    "permissions": [
+      "trade:order:query",
+      "trade:order:cancel",
+      "pay:order:query",
+      "pay:order:close"
+    ],
+    "requestModel": "CancelOrderReqVO",
+    "responseModel": "AdminOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001",
+      "version": 1,
+      "payVersion": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 2,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "CANCELLED",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "CLOSED",
+        "reviewRequired": false,
+        "refundState": null,
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "claimedBy": null,
+        "claimedByName": null,
+        "deliveryTarget": null,
+        "receiver": null,
+        "carrier": null,
+        "trackingNo": null,
+        "shippedAt": null,
+        "autoReceiveAt": null,
+        "deliveryNote": null,
+        "completedAt": null,
+        "cancelledAt": "2026-12-22T10:02:00",
+        "paidAt": null,
+        "payVersion": 2,
+        "canCancel": false,
+        "spuId": "710000000000000001",
+        "skuId": "720000000000000001",
+        "claimedAt": null,
+        "deliveryRef": null,
+        "timeline": [
+          {
+            "orderVersion": 1,
+            "action": "CREATE",
+            "fromState": null,
+            "toState": "WAIT_PAY",
+            "actorType": "MEMBER",
+            "actorId": "810000000000000001",
+            "actorName": "渡山",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:00:00",
+            "reason": null
+          },
+          {
+            "orderVersion": 2,
+            "action": "CANCEL",
+            "fromState": "WAIT_PAY",
+            "toState": "CANCELLED",
+            "actorType": "ADMIN",
+            "actorId": "810000000000000002",
+            "actorName": "渡山助理",
+            "refundId": null,
+            "eventNo": null,
+            "occurredAt": "2026-12-22T10:02:00",
+            "reason": null
+          }
+        ],
+        "canClaim": false,
+        "canRelease": false,
+        "canShip": false,
+        "canComplete": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/refund/page",
+    "permissions": [
+      "trade:order:query",
+      "trade:refund:query"
+    ],
+    "requestModel": "RefundPageReqVO",
+    "responseModel": "RefundPageRespVO",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+      "bizRefundNo": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+      "state": "REQUESTED",
+      "createTime": [
+        "2026-12-22T00:00:00",
+        "2026-12-25T23:59:59"
+      ]
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "850000000000000001",
+            "state": "REQUESTED",
+            "refundVersion": 1,
+            "orderVersion": 6,
+            "bizRefundNo": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+            "orderId": "820000000000000001",
+            "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+            "orderState": "COMPLETED",
+            "memberId": "810000000000000001",
+            "memberNickname": "渡山",
+            "amountFen": 2500,
+            "currency": "CNY",
+            "createTime": "2026-12-24T09:05:00",
+            "payState": "PAID",
+            "reviewRequired": false,
+            "payRefundState": null
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/refund/get",
+    "permissions": [
+      "trade:order:query",
+      "trade:refund:query"
+    ],
+    "requestModel": "IdReqVO",
+    "responseModel": "RefundDetailRespVO",
+    "request": {
+      "id": "850000000000000001"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "850000000000000001",
+        "state": "REQUESTED",
+        "refundVersion": 1,
+        "orderVersion": 6,
+        "bizRefundNo": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+        "orderId": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "orderState": "COMPLETED",
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "createTime": "2026-12-24T09:05:00",
+        "payState": "PAID",
+        "reviewRequired": false,
+        "payRefundState": null,
+        "reason": "整单已退回，申请退款",
+        "fulfillmentType": "EXPRESS",
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "deliveryRef": null,
+        "completedAt": "2026-12-23T09:00:00",
+        "payOrderId": "830000000000000002",
+        "payVersion": 3,
+        "paidAt": "2026-12-22T10:03:00",
+        "payRefundId": null,
+        "payRefundVersion": null,
+        "reviewerId": null,
+        "reviewedAt": null,
+        "reviewNote": null,
+        "evidenceRef": null,
+        "reasonCode": null,
+        "refundedAt": null,
+        "canApprove": true,
+        "canReject": true,
+        "canResume": false,
+        "canRetry": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/refund/review",
+    "permissions": [
+      "trade:order:query",
+      "trade:refund:query",
+      "trade:refund:review"
+    ],
+    "conditionalPermissions": {
+      "APPROVE": [
+        "pay:order:query",
+        "pay:refund:query",
+        "pay:refund:create"
+      ]
+    },
+    "requestModel": "ReviewRefundReqVO",
+    "responseModel": "RefundDetailRespVO",
+    "request": {
+      "id": "850000000000000001",
+      "refundVersion": 1,
+      "orderVersion": 6,
+      "decision": "APPROVE",
+      "payVersion": 3,
+      "reasonCode": "CUSTOMER_REQUEST",
+      "reviewNote": "已验收",
+      "evidenceRef": "RETURN001"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "850000000000000001",
+        "state": "APPROVED",
+        "refundVersion": 2,
+        "orderVersion": 7,
+        "bizRefundNo": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+        "orderId": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "orderState": "COMPLETED",
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "createTime": "2026-12-24T09:05:00",
+        "payState": "REFUNDING",
+        "reviewRequired": false,
+        "payRefundState": "PROCESSING",
+        "reason": "整单已退回，申请退款",
+        "fulfillmentType": "EXPRESS",
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "deliveryRef": null,
+        "completedAt": "2026-12-23T09:00:00",
+        "payOrderId": "830000000000000002",
+        "payVersion": 4,
+        "paidAt": "2026-12-22T10:03:00",
+        "payRefundId": "860000000000000001",
+        "payRefundVersion": 3,
+        "reviewerId": "810000000000000003",
+        "reviewedAt": "2026-12-24T10:00:00",
+        "reviewNote": "已验收",
+        "evidenceRef": "RETURN001",
+        "reasonCode": "CUSTOMER_REQUEST",
+        "refundedAt": null,
+        "canApprove": false,
+        "canReject": false,
+        "canResume": false,
+        "canRetry": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/refund/resume",
+    "permissions": [
+      "trade:order:query",
+      "trade:refund:query",
+      "trade:refund:review",
+      "pay:order:query",
+      "pay:refund:query",
+      "pay:refund:create"
+    ],
+    "requestModel": "ResumeRefundReqVO",
+    "responseModel": "RefundDetailRespVO",
+    "request": {
+      "id": "850000000000000001",
+      "orderVersion": 7,
+      "refundVersion": 2,
+      "payVersion": 4
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "850000000000000001",
+        "state": "APPROVED",
+        "refundVersion": 2,
+        "orderVersion": 7,
+        "bizRefundNo": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+        "orderId": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "orderState": "COMPLETED",
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "createTime": "2026-12-24T09:05:00",
+        "payState": "REFUNDING",
+        "reviewRequired": false,
+        "payRefundState": "PROCESSING",
+        "reason": "整单已退回，申请退款",
+        "fulfillmentType": "EXPRESS",
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "deliveryRef": null,
+        "completedAt": "2026-12-23T09:00:00",
+        "payOrderId": "830000000000000002",
+        "payVersion": 4,
+        "paidAt": "2026-12-22T10:03:00",
+        "payRefundId": "860000000000000001",
+        "payRefundVersion": 3,
+        "reviewerId": "810000000000000003",
+        "reviewedAt": "2026-12-24T10:00:00",
+        "reviewNote": "已验收",
+        "evidenceRef": "RETURN001",
+        "reasonCode": "CUSTOMER_REQUEST",
+        "refundedAt": null,
+        "canApprove": false,
+        "canReject": false,
+        "canResume": false,
+        "canRetry": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/refund/retry",
+    "permissions": [
+      "trade:order:query",
+      "trade:refund:query",
+      "trade:refund:review",
+      "pay:order:query",
+      "pay:refund:query",
+      "pay:refund:create",
+      "pay:refund:retry"
+    ],
+    "requestModel": "RetryRefundReqVO",
+    "responseModel": "RefundDetailRespVO",
+    "request": {
+      "id": "850000000000000001",
+      "orderVersion": 7,
+      "refundVersion": 2,
+      "payVersion": 5,
+      "payRefundVersion": 4
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "850000000000000001",
+        "state": "APPROVED",
+        "refundVersion": 2,
+        "orderVersion": 7,
+        "bizRefundNo": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+        "orderId": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "orderState": "COMPLETED",
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "createTime": "2026-12-24T09:05:00",
+        "payState": "REFUNDING",
+        "reviewRequired": false,
+        "payRefundState": "PROCESSING",
+        "reason": "整单已退回，申请退款",
+        "fulfillmentType": "EXPRESS",
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "deliveryRef": null,
+        "completedAt": "2026-12-23T09:00:00",
+        "payOrderId": "830000000000000002",
+        "payVersion": 6,
+        "paidAt": "2026-12-22T10:03:00",
+        "payRefundId": "860000000000000001",
+        "payRefundVersion": 6,
+        "reviewerId": "810000000000000003",
+        "reviewedAt": "2026-12-24T10:00:00",
+        "reviewNote": "已验收",
+        "evidenceRef": "RETURN001",
+        "reasonCode": "CUSTOMER_REQUEST",
+        "refundedAt": null,
+        "canApprove": false,
+        "canReject": false,
+        "canResume": false,
+        "canRetry": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/order/mock-pay",
+    "permissions": [
+      "pay:order:query",
+      "pay:order:mock-pay"
+    ],
+    "requestModel": "MockPayReqVO",
+    "responseModel": "PayOrderDetailRespVO",
+    "request": {
+      "id": "830000000000000002",
+      "attemptId": "840000000000000001",
+      "version": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "830000000000000002",
+        "appId": "10800000020001",
+        "appName": "商城 / Mall",
+        "bizNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "subject": "商城订单A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "state": "PAID",
+        "expiresAt": "2026-12-22T10:15:00",
+        "attemptCount": 1,
+        "paidSeq": 1,
+        "paidAt": "2026-12-22T10:03:00",
+        "closedAt": null,
+        "reviewRequired": false,
+        "version": 3,
+        "createTime": "2026-12-22T10:00:00",
+        "attempts": [
+          {
+            "id": "840000000000000001",
+            "seqNo": 1,
+            "channelId": "870000000000000001",
+            "product": "MOCK",
+            "outTradeNo": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+            "state": "PAID",
+            "expiresAt": "2026-12-22T10:15:00",
+            "nextCheckAt": null,
+            "checkCount": 1,
+            "lastCode": null,
+            "version": 4,
+            "createTime": "2026-12-22T10:01:00"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "880000000000000001",
+            "attemptId": "840000000000000001",
+            "provider": "MOCK",
+            "tradeNo": "M840000000000000001",
+            "amountFen": 2500,
+            "currency": "CNY",
+            "paidAt": "2026-12-22T10:03:00",
+            "disposition": "APPLIED",
+            "reasonCode": null
+          }
+        ],
+        "refund": null,
+        "reviewCode": null
+      },
+      "error": null
+    }
+  }
+]

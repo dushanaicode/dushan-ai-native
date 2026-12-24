@@ -1,0 +1,143 @@
+from fastapi import APIRouter, Depends, Query
+from starlette.responses import StreamingResponse
+
+from framework.common.contracts import SnowflakeIdStr
+from framework.common.exception import ServiceException
+from framework.common.page import PageResult
+from framework.common.schemas.request import IdListReqVO, IdReqVO
+from framework.starter_di.public import (
+    DiDependency,
+)
+from framework.starter_excel.public import (
+    ExcelWriter,
+)
+from framework.starter_security.public import (
+    SecurityRealm,
+)
+from framework.starter_web.public import (
+    FileResult,
+    Result,
+    RoutePolicy,
+)
+from module_infra.controller.admin.config.vo.data.config_data_export_req_vo import (
+    ConfigDataExportReqVO,
+)
+from module_infra.controller.admin.config.vo.data.config_data_key_req_vo import ConfigDataKeyReqVO
+from module_infra.controller.admin.config.vo.data.config_data_page_req_vo import ConfigDataPageReqVO
+from module_infra.controller.admin.config.vo.data.config_data_resp_vo import ConfigDataRespVO
+from module_infra.controller.admin.config.vo.data.config_data_save_req_vo import ConfigDataSaveReqVO
+from module_infra.definitions.constants.error_code_constants import ErrorCodeConstants
+from module_infra.service.config.config_data_service import ConfigDataService
+
+config_data_controller = APIRouter(prefix="/config", tags=["Infra - 参数配置管理"])
+
+
+class ConfigDataController:
+    @staticmethod
+    @config_data_controller.post("/create", summary="创建参数配置")
+    @RoutePolicy(permissions=("infra:config:create",), realm=SecurityRealm.ACCOUNT)
+    async def create_config(
+        create_req_vo: ConfigDataSaveReqVO,
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+    ) -> Result[SnowflakeIdStr]:
+        config_id = await config_data_service.create_config(create_req_vo)
+        return Result.success(data=config_id)
+
+    @staticmethod
+    @config_data_controller.put("/update", summary="修改参数配置")
+    @RoutePolicy(permissions=("infra:config:update",), realm=SecurityRealm.ACCOUNT)
+    async def update_config(
+        update_req_vo: ConfigDataSaveReqVO,
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+    ) -> Result[bool]:
+        await config_data_service.update_config(update_req_vo)
+        return Result.success(data=True)
+
+    @staticmethod
+    @config_data_controller.delete("/delete", summary="删除参数配置")
+    @RoutePolicy(permissions=("infra:config:delete",), realm=SecurityRealm.ACCOUNT)
+    async def delete_config(
+        req_vo: IdReqVO = Query(),
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+    ) -> Result[bool]:
+        await config_data_service.delete_config(req_vo.id)
+        return Result.success(data=True)
+
+    @staticmethod
+    @config_data_controller.delete("/delete-list", summary="批量删除参数配置")
+    @RoutePolicy(permissions=("infra:config:delete",), realm=SecurityRealm.ACCOUNT)
+    async def delete_config_batch(
+        req_vo: IdListReqVO = Query(),
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+    ) -> Result[int]:
+        deleted_count = await config_data_service.delete_config_batch(req_vo.ids)
+        return Result.success(data=deleted_count)
+
+    @staticmethod
+    @config_data_controller.get("/get", summary="获得参数配置")
+    @RoutePolicy(permissions=("infra:config:query",), realm=SecurityRealm.ACCOUNT)
+    async def get_config(
+        req_vo: IdReqVO = Query(),
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+    ) -> Result[ConfigDataRespVO]:
+        config_resp = await config_data_service.get_config_with_type_name(req_vo.id)
+        if config_resp is None:
+            raise ServiceException(ErrorCodeConstants.CONFIG_DATA_NOT_EXISTS)
+        return Result.success(data=config_resp)
+
+    @staticmethod
+    @config_data_controller.get(
+        "/get-value-by-key",
+        summary="根据参数键名查询参数值",
+        description="不可见的配置，不允许返回给前端",
+    )
+    @RoutePolicy(scopes=(), realm=SecurityRealm.ACCOUNT)
+    async def get_config_value_by_key(
+        req_vo: ConfigDataKeyReqVO = Query(),
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+    ) -> Result[str | None]:
+        config = await config_data_service.get_config_by_key(req_vo.key)
+        if config is None:
+            return Result.success(data=None)
+        if not config.visible:
+            raise ServiceException(ErrorCodeConstants.CONFIG_DATA_GET_VALUE_ERROR_IF_VISIBLE)
+        return Result.success(data=config.value)
+
+    @staticmethod
+    @config_data_controller.get("/page", summary="获取参数配置分页")
+    @RoutePolicy(permissions=("infra:config:query",), realm=SecurityRealm.ACCOUNT)
+    async def get_config_page(
+        page_req_vo: ConfigDataPageReqVO = Query(),
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+    ) -> Result[PageResult[ConfigDataRespVO]]:
+        page_result = await config_data_service.get_config_page_with_type_name(page_req_vo)
+        return Result.success(data=page_result)
+
+    @staticmethod
+    @config_data_controller.get("/export-fields", summary="获取参数配置可导出字段列表")
+    @RoutePolicy(permissions=("infra:config:export",), realm=SecurityRealm.ACCOUNT)
+    async def get_export_config_fields() -> Result[list[dict[str, str]]]:
+        export_fields = ExcelWriter.export_fields(ConfigDataRespVO)
+        return Result.success(data=export_fields)
+
+    @staticmethod
+    @config_data_controller.get(
+        "/export-excel", summary="导出参数配置", response_class=StreamingResponse
+    )
+    @RoutePolicy(permissions=("infra:config:export",), realm=SecurityRealm.ACCOUNT)
+    async def export_config(
+        page_req_vo: ConfigDataExportReqVO = Query(),
+        config_data_service: ConfigDataService = Depends(DiDependency(ConfigDataService)),
+        excel_writer: ExcelWriter = Depends(DiDependency(ExcelWriter)),
+        files: FileResult = Depends(DiDependency(FileResult)),
+    ) -> StreamingResponse:
+        excel_writer.prepare_export_query(page_req_vo)
+        excel_list = await config_data_service.get_config_list_with_type_name(page_req_vo)
+        filename = "参数配置"
+        file_data = await excel_writer.write(
+            "数据",
+            ConfigDataRespVO,
+            excel_list,
+            fields=page_req_vo.fields,
+        )
+        return files.excel_stream(file_data, file_name=f"{filename}.xlsx")

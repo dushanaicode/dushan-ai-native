@@ -1,0 +1,200 @@
+{
+  "payment": {
+    "binding": {
+      "channel_id": 61001,
+      "app_id": 10600000020001,
+      "product": "MOCK",
+      "merchant_no": "MOCK",
+      "gateway_app_id": "MOCK",
+      "credential_ref": "LOCAL_MOCK"
+    },
+    "attempt_id": 71001,
+    "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+    "subject": "课程报名",
+    "amount_fen": 12345,
+    "currency": "CNY",
+    "expires_at": "2026-12-20T11:15:00"
+  },
+  "refund": {
+    "payment": {
+      "binding": {
+        "channel_id": 61001,
+        "app_id": 10600000020001,
+        "product": "MOCK",
+        "merchant_no": "MOCK",
+        "gateway_app_id": "MOCK",
+        "credential_ref": "LOCAL_MOCK"
+      },
+      "attempt_id": 71001,
+      "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "subject": "课程报名",
+      "amount_fen": 12345,
+      "currency": "CNY",
+      "expires_at": "2026-12-20T11:15:00"
+    },
+    "trade_no": "M71001",
+    "out_refund_no": "R123456",
+    "amount_fen": 12345
+  },
+  "submit": {
+    "fact": {
+      "binding": {
+        "channel_id": 61001,
+        "app_id": 10600000020001,
+        "product": "MOCK",
+        "merchant_no": "MOCK",
+        "gateway_app_id": "MOCK",
+        "credential_ref": "LOCAL_MOCK"
+      },
+      "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "trade_no": null,
+      "amount_fen": null,
+      "currency": null,
+      "occurred_at": null,
+      "result": "PROCESSING",
+      "verified": [],
+      "failure": null
+    },
+    "payment_action": {
+      "product": "MOCK",
+      "attempt_id": 71001,
+      "action": "MOCK",
+      "payload": "mockpay:71001"
+    }
+  },
+  "paymentFacts": [
+    {
+      "binding": {
+        "channel_id": 61001,
+        "app_id": 10600000020001,
+        "product": "MOCK",
+        "merchant_no": "MOCK",
+        "gateway_app_id": "MOCK",
+        "credential_ref": "LOCAL_MOCK"
+      },
+      "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "trade_no": null,
+      "amount_fen": null,
+      "currency": null,
+      "occurred_at": null,
+      "result": "PROCESSING",
+      "verified": [],
+      "failure": null
+    },
+    {
+      "binding": {
+        "channel_id": 61001,
+        "app_id": 10600000020001,
+        "product": "MOCK",
+        "merchant_no": "MOCK",
+        "gateway_app_id": "MOCK",
+        "credential_ref": "LOCAL_MOCK"
+      },
+      "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "trade_no": "M71001",
+      "amount_fen": 12345,
+      "currency": "CNY",
+      "occurred_at": "2026-12-20T11:03:00",
+      "result": "SUCCESS",
+      "verified": [
+        "MOCK",
+        "TRADE",
+        "AMOUNT",
+        "CURRENCY"
+      ],
+      "failure": null
+    },
+    {
+      "binding": {
+        "channel_id": 61001,
+        "app_id": 10600000020001,
+        "product": "MOCK",
+        "merchant_no": "MOCK",
+        "gateway_app_id": "MOCK",
+        "credential_ref": "LOCAL_MOCK"
+      },
+      "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "trade_no": null,
+      "amount_fen": null,
+      "currency": null,
+      "occurred_at": null,
+      "result": "REJECTED",
+      "verified": [
+        "MOCK"
+      ],
+      "failure": "PROVIDER_REJECTED"
+    },
+    {
+      "binding": {
+        "channel_id": 61001,
+        "app_id": 10600000020001,
+        "product": "MOCK",
+        "merchant_no": "MOCK",
+        "gateway_app_id": "MOCK",
+        "credential_ref": "LOCAL_MOCK"
+      },
+      "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "trade_no": null,
+      "amount_fen": null,
+      "currency": null,
+      "occurred_at": null,
+      "result": "CLOSED",
+      "verified": [
+        "MOCK"
+      ],
+      "failure": null
+    },
+    {
+      "binding": {
+        "channel_id": 61001,
+        "app_id": 10600000020001,
+        "product": "MOCK",
+        "merchant_no": "MOCK",
+        "gateway_app_id": "MOCK",
+        "credential_ref": "LOCAL_MOCK"
+      },
+      "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "trade_no": null,
+      "amount_fen": null,
+      "currency": null,
+      "occurred_at": null,
+      "result": "UNKNOWN",
+      "verified": [],
+      "failure": "PROVIDER_UNAVAILABLE"
+    }
+  ],
+  "refundFact": {
+    "binding": {
+      "channel_id": 61001,
+      "app_id": 10600000020001,
+      "product": "MOCK",
+      "merchant_no": "MOCK",
+      "gateway_app_id": "MOCK",
+      "credential_ref": "LOCAL_MOCK"
+    },
+    "out_trade_no": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+    "trade_no": "M71001",
+    "amount_fen": 12345,
+    "currency": "CNY",
+    "occurred_at": "2026-12-20T11:04:00",
+    "result": "SUCCESS",
+    "verified": [
+      "MOCK",
+      "TRADE",
+      "AMOUNT",
+      "CURRENCY",
+      "REFUND",
+      "ORIGINAL_AMOUNT"
+    ],
+    "failure": null,
+    "out_refund_no": "R123456",
+    "channel_refund_no": null,
+    "original_amount_fen": 12345
+  },
+  "acceptance": [
+    "COMMITTED",
+    "DUPLICATE",
+    "REJECTED",
+    "UNKNOWN"
+  ]
+}

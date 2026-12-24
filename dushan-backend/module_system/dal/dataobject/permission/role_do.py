@@ -1,0 +1,44 @@
+from sqlalchemy import JSON, Integer, SmallInteger, String, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column
+
+from framework.common.enums import BuiltinTypeEnum, StatusEnum
+from framework.starter_data_permission.public import DataScope, public_data
+from framework.starter_database.public import BaseDO
+
+
+@public_data()
+class RoleDO(BaseDO):
+    __tablename__ = "system_role"
+    __table_args__ = (
+        UniqueConstraint("code", "active_key", name="uq_system_role_active_0"),
+        {**BaseDO.__table_args__, **{"comment": "角色信息表"}},
+    )
+
+    name: Mapped[str] = mapped_column(String(30), nullable=False, comment="角色名称")
+    code: Mapped[str] = mapped_column(String(100), nullable=False, comment="角色权限字符串")
+    sort: Mapped[int] = mapped_column(Integer, nullable=False, comment="显示顺序")
+    data_scope: Mapped[int] = mapped_column(
+        SmallInteger,
+        nullable=False,
+        default=DataScope.ALL.code,
+        comment="数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限 5：本人数据）",
+    )
+    data_scope_dept_ids: Mapped[list[int]] = mapped_column(
+        JSON, nullable=False, default=list, comment="数据范围(指定部门数组)"
+    )
+    builtin: Mapped[int] = mapped_column(
+        SmallInteger,
+        nullable=False,
+        default=BuiltinTypeEnum.CUSTOM.code,
+        comment="内置类型（1-内置 2-自定义）【BuiltinTypeEnum】",
+    )
+    status: Mapped[int] = mapped_column(
+        SmallInteger, default=StatusEnum.ENABLE.code, comment="开启状态（1-启用，0-禁用）"
+    )
+    remark: Mapped[str | None] = mapped_column(String(500), nullable=True, comment="备注")
+
+    active_key: Mapped[int | None] = mapped_column(
+        SmallInteger,
+        BaseDO.active_key_computed(),
+        comment="仅有效记录参与业务唯一约束",
+    )

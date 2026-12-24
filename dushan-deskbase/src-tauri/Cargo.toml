@@ -1,0 +1,79 @@
+[package]
+name = "dushan-deskbase"
+description = "Dushan DeskBase 桌面应用底座"
+default-run = "dushan-deskbase"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "dushan_deskbase_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+db-cli = []
+
+[[bin]]
+name = "dushan-deskbase-cli"
+path = "src/bin/dushan-deskbase-cli.rs"
+required-features = ["db-cli"]
+
+[build-dependencies]
+tauri-build.workspace = true
+serde_json.workspace = true
+
+[dependencies]
+base64.workspace = true
+secrecy.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-opener.workspace = true
+tauri-plugin-notification.workspace = true
+deskbase-backend.workspace = true
+deskbase-desktop.workspace = true
+deskbase-framework.workspace = true
+deskbase-module-account.workspace = true
+deskbase-module-announcement.workspace = true
+deskbase-module-customer-service.workspace = true
+deskbase-module-demo.workspace = true
+deskbase-module-devtools.workspace = true
+deskbase-module-files.workspace = true
+deskbase-module-inbox.workspace = true
+deskbase-module-notify.workspace = true
+deskbase-module-pay.workspace = true
+deskbase-module-trade.workspace = true
+deskbase-module-profile.workspace = true
+deskbase-module-server.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri = { workspace = true, features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut.workspace = true
+tauri-plugin-window-state.workspace = true
+tauri-plugin-single-instance.workspace = true
+tauri-plugin-updater.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-registry.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+smappservice-rs = "=0.1.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = "=0.18.5"
+tempfile.workspace = true
+
+[dev-dependencies]
+tauri = { workspace = true, features = ["test"] }
+tempfile.workspace = true
+deskbase-framework = { workspace = true, features = ["test-support"] }
+
+[lints]
+workspace = true

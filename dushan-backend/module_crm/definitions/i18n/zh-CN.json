@@ -1,0 +1,89 @@
+{
+  "crm": {
+    "customer_not_exists": "档案不存在",
+    "version_conflict": "档案已更新，请刷新后重试",
+    "already_converted": "该线索已转为客户",
+    "contact_not_exists": "该档案下不存在此联系人",
+    "customer_required": "请先将线索转为客户",
+    "entry_conflict": "登记单号已被另一笔款项使用",
+    "receivable_not_exists": "应收款不存在",
+    "state_conflict": "该笔应收款已关闭，不能更改结果",
+    "bpm": {
+      "rule_invalid": "审批规则缺失或无效，请检查审批设置",
+      "rule_changed": "审批规则已变更，请刷新后重新确认",
+      "participant_invalid": "审批或抄送人员不可用，请检查分组、权限和可见范围",
+      "self_approval": "发起人不能审批自己的申请",
+      "already_running": "该笔应收款正在审批中",
+      "request_conflict": "请求标识已绑定其他应收款或规则版本",
+      "request_used": "本次申请已结束，请查看原申请",
+      "not_visible": "审批记录不存在或不可见",
+      "task_closed": "任务已失效，请刷新待办",
+      "withdraw_denied": "申请已处理或已结束，无法撤回",
+      "receivable_changed": "应收款已变化，请核对原单",
+      "auth_changed": "授权已变化，请刷新权限",
+      "terminate_denied": "不满足终止失效申请的条件",
+      "submitted": "已提交审批",
+      "bpm_task_pending_title": "审批待办",
+      "bpm_task_pending_content": "有新的审批待办，请查看我的待办。",
+      "bpm_result_cc_title": "审批结果抄送",
+      "bpm_result_cc_content": "有新的审批结果，请查看抄送我的。",
+      "bpm_instance_result_title": "审批结果",
+      "bpm_instance_result_content": "请查看我发起的。"
+    }
+  },
+  "menu": {
+    "group": {
+      "/crm": "客户管理",
+      "/bpm": "审批"
+    },
+    "page": {
+      "CrmCustomer": "客户跟进",
+      "BpmTodo": "我的待办",
+      "BpmDone": "我已办",
+      "BpmMine": "我发起的",
+      "BpmCc": "抄送我的",
+      "BpmRule": "审批设置"
+    },
+    "action": {
+      "crm:customer:query": "档案查询",
+      "crm:customer:create": "新建线索",
+      "crm:customer:update": "编辑档案",
+      "crm:customer:convert": "转客户",
+      "crm:contact:create": "新增联系人",
+      "crm:contact:update": "编辑联系人",
+      "crm:follow-up:create": "新增跟进",
+      "crm:receivable:query": "应收查询",
+      "crm:receivable:create": "登记应收",
+      "crm:receivable:settle": "标记已收",
+      "crm:receivable:void": "作废应收",
+      "bpm:task:todo": "查询待办",
+      "bpm:task:handle": "办理审批",
+      "bpm:task:done": "查询已办",
+      "bpm:instance:query": "查询本人申请",
+      "bpm:instance:withdraw": "撤回申请",
+      "bpm:cc:query": "查询抄送",
+      "bpm:rule:query": "查询规则",
+      "bpm:rule:update": "保存规则",
+      "bpm:instance:terminate": "终止失效申请"
+    }
+  },
+  "dict_type": {
+    "bpm_instance_status": "审批状态",
+    "bpm_task_status": "审批任务状态"
+  },
+  "dict_label": {
+    "bpm_instance_status": {
+      "RUNNING": "审批中",
+      "APPROVED": "已通过",
+      "REJECTED": "已驳回",
+      "WITHDRAWN": "已撤回",
+      "TERMINATED": "已终止"
+    },
+    "bpm_task_status": {
+      "PENDING": "待处理",
+      "APPROVED": "已同意",
+      "REJECTED": "已驳回",
+      "CANCELLED": "已取消"
+    }
+  }
+}

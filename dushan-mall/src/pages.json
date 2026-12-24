@@ -1,0 +1,28 @@
+{
+  "easycom": { "custom": { "^wd-(.*)": "wot-design-uni/components/wd-$1/wd-$1.vue" } },
+  "pages": [
+    { "path": "pages/home", "style": { "enablePullDownRefresh": true } },
+    { "path": "pages/category" },
+    { "path": "pages/search" },
+    { "path": "pages/product" },
+    { "path": "pages/login" },
+    { "path": "pages/checkout" },
+    { "path": "pages/cashier" },
+    { "path": "pages/orders", "style": { "enablePullDownRefresh": true } },
+    { "path": "pages/order", "style": { "enablePullDownRefresh": true } },
+    { "path": "pages/me" },
+    { "path": "pages/addresses" }
+  ],
+  "globalStyle": {
+    "navigationBarTitleText": "渡山商城",
+    // #ifdef H5
+    "navigationStyle": "custom",
+    // #endif
+    // #ifdef MP-WEIXIN
+    "navigationBarBackgroundColor": "@background",
+    "navigationBarTextStyle": "@foreground",
+    "backgroundColor": "@background",
+    // #endif
+    "onReachBottomDistance": 120
+  }
+}

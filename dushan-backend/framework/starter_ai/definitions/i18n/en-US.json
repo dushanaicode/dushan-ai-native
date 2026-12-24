@@ -1,0 +1,22 @@
+{
+  "starter_ai.error.protocol_unavailable": "Model protocol is unavailable",
+  "starter_ai.error.destination_denied": "Model destination is not allowed",
+  "starter_ai.error.upstream_failed": "We can't reach the model service right now. Try again later. If this keeps happening, ask an administrator to check the service address.",
+  "starter_ai.error.upstream_denied": "The model service rejected the API key. Ask an administrator to check the provider’s key and permissions.",
+  "starter_ai.error.upstream_limited": "The model service is out of credit or receiving too many requests. Try again later. If the problem persists, ask an administrator to check the provider account.",
+  "starter_ai.error.upstream_rejected": "The model service rejected the request. Ask an administrator to check the endpoint URL and model name.",
+  "starter_ai.error.unread_target": "The record to change has not been looked up, so the employee cannot tell what it is. Find and call \"{0}\" first, then submit again.",
+  "starter_ai.error.unread_list": "The assistant didn't read all of {0}. Replacing the list would delete unseen items. Omit fields you don't need to change. To edit this list, look up the record details first. If the list is still incomplete, ask the employee to edit it on the corresponding page.",
+  "starter_ai.error.unread_clear": "The current values of {0} were not read, so they cannot be cleared. Omit fields you do not need to change. To clear a field, look up the record first.",
+  "starter_ai.error.invalid_stream": "Invalid or incomplete model stream",
+  "starter_ai.error.timeout": "Request timed out",
+  "starter_ai.error.limit_reached": "Turn limit reached",
+  "starter_ai.error.context_too_large": "Input is too large",
+  "starter_ai.error.invalid_tool_call": "Invalid tool or arguments",
+  "starter_ai.error.tool_failed": "Tool invocation failed",
+  "starter_ai.error.result_too_large": "Result is too large",
+  "starter_ai.error.engine_unavailable": "Engine is unavailable",
+  "starter_ai.error.unverified_value": "The employee did not provide the following fields, and no matching values were found: {0}. Ask the employee for them first.",
+  "starter_ai.error.no_changes": "All submitted values already match the record. Nothing will change. If the field is unavailable, tell the employee it cannot be changed here.",
+  "starter_ai.error.registration_conflict": "Component registration conflict"
+}

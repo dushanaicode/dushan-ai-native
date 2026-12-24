@@ -1,0 +1,283 @@
+[
+  {
+    "method": "POST",
+    "path": "/app-api/trade/order/create",
+    "permissions": [],
+    "requestModel": "CreateOrderReqVO",
+    "responseModel": "CreateOrderRespVO",
+    "request": {
+      "requestKey": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+      "spuId": "710000000000000001",
+      "skuId": "720000000000000001",
+      "spuVersion": 6,
+      "quantity": 2,
+      "expectedUnitPriceFen": 1250,
+      "fulfillmentType": "EXPRESS",
+      "deliveryTarget": null,
+      "receiver": {
+        "name": "测试收件人",
+        "mobile": "00000000000",
+        "fullAddress": "示例省示例市示例区测试路一号（虚构）"
+      }
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 1,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "WAIT_PAY"
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/app-api/trade/order/page",
+    "permissions": [],
+    "requestModel": "MemberOrderPageReqVO",
+    "responseModel": "MemberOrderPageRespVO",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+      "state": "WAIT_PAY"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "820000000000000001",
+            "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+            "version": 1,
+            "payOrderId": "830000000000000002",
+            "amountFen": 2500,
+            "currency": "CNY",
+            "expiresAt": "2026-12-22T10:15:00",
+            "state": "WAIT_PAY",
+            "productName": "样品杯",
+            "specText": "颜色 / 青色",
+            "fulfillmentType": "EXPRESS",
+            "quantity": 2,
+            "unitPriceFen": 1250,
+            "createTime": "2026-12-22T10:00:00",
+            "payState": "OPEN",
+            "reviewRequired": false,
+            "refundState": null
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/app-api/trade/order/get",
+    "permissions": [],
+    "requestModel": "IdReqVO",
+    "responseModel": "MemberOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 8,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "REFUNDED",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "REFUNDED",
+        "reviewRequired": false,
+        "refundState": "SUCCESS",
+        "deliveryTarget": null,
+        "receiver": {
+          "name": "测试收件人",
+          "mobile": "00000000000",
+          "fullAddress": "示例省示例市示例区测试路一号（虚构）"
+        },
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "shippedAt": "2026-12-22T10:30:00",
+        "autoReceiveAt": "2027-01-05T10:30:00",
+        "deliveryNote": null,
+        "completedAt": "2026-12-23T09:00:00",
+        "cancelledAt": null,
+        "paidAt": "2026-12-22T10:03:00",
+        "payVersion": 5,
+        "canCancel": false,
+        "refunds": [
+          {
+            "id": "850000000000000001",
+            "bizRefundNo": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+            "state": "SUCCESS",
+            "reason": "整单已退回，申请退款",
+            "amountFen": 2500,
+            "createTime": "2026-12-24T09:05:00",
+            "reviewedAt": "2026-12-24T10:00:00",
+            "reviewNote": null,
+            "payRefundState": "SUCCESS",
+            "refundedAt": "2026-12-24T10:04:00"
+          }
+        ],
+        "canPay": false,
+        "canReceive": false,
+        "canApplyRefund": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/app-api/trade/order/cancel",
+    "permissions": [],
+    "requestModel": "CancelOrderReqVO",
+    "responseModel": "MemberOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001",
+      "version": 1,
+      "payVersion": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 1,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "WAIT_PAY",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "CLOSING",
+        "reviewRequired": false,
+        "refundState": null,
+        "deliveryTarget": null,
+        "receiver": {
+          "name": "测试收件人",
+          "mobile": "00000000000",
+          "fullAddress": "示例省示例市示例区测试路一号（虚构）"
+        },
+        "carrier": null,
+        "trackingNo": null,
+        "shippedAt": null,
+        "autoReceiveAt": null,
+        "deliveryNote": null,
+        "completedAt": null,
+        "cancelledAt": null,
+        "paidAt": null,
+        "payVersion": 3,
+        "canCancel": false,
+        "refunds": [],
+        "canPay": false,
+        "canReceive": false,
+        "canApplyRefund": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/app-api/trade/order/receive",
+    "permissions": [],
+    "requestModel": "OrderActionReqVO",
+    "responseModel": "MemberOrderDetailRespVO",
+    "request": {
+      "id": "820000000000000001",
+      "version": 4
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "820000000000000001",
+        "orderNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "version": 5,
+        "payOrderId": "830000000000000002",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "expiresAt": "2026-12-22T10:15:00",
+        "state": "COMPLETED",
+        "productName": "样品杯",
+        "specText": "颜色 / 青色",
+        "fulfillmentType": "EXPRESS",
+        "quantity": 2,
+        "unitPriceFen": 1250,
+        "createTime": "2026-12-22T10:00:00",
+        "payState": "PAID",
+        "reviewRequired": false,
+        "refundState": null,
+        "deliveryTarget": null,
+        "receiver": {
+          "name": "测试收件人",
+          "mobile": "00000000000",
+          "fullAddress": "示例省示例市示例区测试路一号（虚构）"
+        },
+        "carrier": "示例快递",
+        "trackingNo": "TESTBOX0001",
+        "shippedAt": "2026-12-22T10:30:00",
+        "autoReceiveAt": "2027-01-05T10:30:00",
+        "deliveryNote": null,
+        "completedAt": "2026-12-23T09:00:00",
+        "cancelledAt": null,
+        "paidAt": "2026-12-22T10:03:00",
+        "payVersion": 3,
+        "canCancel": false,
+        "refunds": [],
+        "canPay": false,
+        "canReceive": false,
+        "canApplyRefund": true
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/app-api/trade/refund/apply",
+    "permissions": [],
+    "requestModel": "ApplyRefundReqVO",
+    "responseModel": "ApplyRefundRespVO",
+    "request": {
+      "orderId": "820000000000000001",
+      "version": 5,
+      "applyKey": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2",
+      "reason": "整单已退回，申请退款"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "850000000000000001",
+        "state": "REQUESTED",
+        "refundVersion": 1,
+        "orderVersion": 6
+      },
+      "error": null
+    }
+  }
+]

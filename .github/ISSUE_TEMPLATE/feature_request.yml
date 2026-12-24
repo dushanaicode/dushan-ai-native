@@ -1,0 +1,75 @@
+name: 功能建议（Feature Request）
+description: 提出新功能想法或现有能力的改进建议
+title: "[Feature]: "
+labels:
+  - "type:feature"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交前请注意：**
+        - **安全漏洞请勿发公开 Issue**：请通过仓库 Security 页的 **Report a vulnerability** 私密报告（仓库公开并开启该功能后可用），详见仓库根目录 `SECURITY.md`。
+        - **不要提交敏感材料**：请勿在描述中贴出真实密钥、访问令牌、私钥、个人信息、内网地址或内部业务敏感数据。
+        - 本项目采用单组织架构（一套部署对应一个组织），不接收恢复多租户模式的需求。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属模块
+      description: 请选择该建议主要涉及的子项目或区域
+      options:
+        - dushan-backend（后端）
+        - dushan-frontend（Web 管理端）
+        - dushan-deskbase（桌面客户端）
+        - docker（容器部署与初始化）
+        - dushan-test（测试工具链）
+        - 其他 / 文档与治理
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点
+      description: 请描述你遇到的问题或希望解决的真实使用场景
+      placeholder: "例如：当使用……时，目前无法……"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案
+      description: 描述你希望增加的能力、交互或接口行为
+      placeholder: "我希望能够……"
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已考虑的替代方案
+      description: 你目前是否采用了其他变通方式，或评估过其他设计方案？
+    validations:
+      required: false
+
+  - type: dropdown
+    id: willingness
+    attributes:
+      label: 是否愿意在方案对齐后提交 PR？
+      options:
+        - 愿意
+        - 视情况而定
+        - 仅提建议
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我确认本建议不涉及安全漏洞，且不含密钥、令牌、个人信息或内网地址。
+          required: true
+        - label: 我已搜索既有 Issue 与 Discussions 确认非重复提议，并同意遵守行为准则（CODE_OF_CONDUCT.md）。
+          required: true

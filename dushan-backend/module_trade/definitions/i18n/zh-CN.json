@@ -1,0 +1,39 @@
+{
+  "trade": {
+    "error": {
+      "not_found": "交易记录不存在或不可见",
+      "version_conflict": "记录已更新，请刷新后重试",
+      "key_conflict": "同一请求键对应的内容不一致",
+      "result_unknown": "处理结果未明，请先查询原单",
+      "order_state_invalid": "当前订单状态不允许此操作",
+      "product_unavailable": "商品已变更或可售库存不足，请重新确认",
+      "claim_conflict": "请核对履约领取人及交接记录",
+      "refund_active": "售后处理中，暂时不能履约或确认收货",
+      "refund_window_closed": "已超过自助退款期限，请联系客服",
+      "refund_state_invalid": "当前售后状态不允许此操作",
+      "evidence_required": "请先登记退回验收或撤权凭据",
+      "fact_mismatch": "交易与支付记录不一致，请核账",
+      "review_required": "资金记录待复核，请先核实原单"
+    }
+  },
+  "menu": {
+    "group": {
+      "/trade": "商城交易"
+    },
+    "page": {
+      "TradeOrder": "订单",
+      "TradeRefund": "退款审核"
+    },
+    "action": {
+      "trade:order:query": "查询",
+      "trade:order:claim": "领取",
+      "trade:order:release": "解除领取",
+      "trade:order:ship": "发货",
+      "trade:order:complete": "登记开通",
+      "trade:order:cancel": "取消",
+      "trade:order:handover": "订单交接",
+      "trade:refund:query": "查询",
+      "trade:refund:review": "审核"
+    }
+  }
+}

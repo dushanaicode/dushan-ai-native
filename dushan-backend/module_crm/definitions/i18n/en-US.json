@@ -1,0 +1,89 @@
+{
+  "crm": {
+    "customer_not_exists": "Record not found",
+    "version_conflict": "Record changed. Refresh and try again.",
+    "already_converted": "This lead has already been converted.",
+    "contact_not_exists": "Contact not found for this record.",
+    "customer_required": "Convert the lead before recording a receivable.",
+    "entry_conflict": "Entry number already used for a different receivable.",
+    "receivable_not_exists": "Receivable not found.",
+    "state_conflict": "This receivable has already been closed.",
+    "bpm": {
+      "rule_invalid": "Approval rule missing or invalid. Check approval settings.",
+      "rule_changed": "The rule has changed. Refresh and confirm again.",
+      "participant_invalid": "Check approval and copy groups, permissions and visibility.",
+      "self_approval": "You cannot approve your own request.",
+      "already_running": "An approval is already in progress for this receivable.",
+      "request_conflict": "This request ID belongs to another receivable or rule version.",
+      "request_used": "This request has ended. Check the original application.",
+      "not_visible": "Approval record unavailable.",
+      "task_closed": "This task is closed. Refresh your inbox.",
+      "withdraw_denied": "This request can no longer be withdrawn.",
+      "receivable_changed": "The receivable has changed. Check the original record.",
+      "auth_changed": "Authorization has changed. Refresh your permissions.",
+      "terminate_denied": "The request does not qualify for termination.",
+      "submitted": "Submitted for approval",
+      "bpm_task_pending_title": "Pending approval",
+      "bpm_task_pending_content": "You have a new approval task. See My pending tasks.",
+      "bpm_result_cc_title": "Approval result copied to you",
+      "bpm_result_cc_content": "A new approval result is available. See Copied to me.",
+      "bpm_instance_result_title": "Approval result",
+      "bpm_instance_result_content": "See My requests."
+    }
+  },
+  "menu": {
+    "group": {
+      "/crm": "Customers",
+      "/bpm": "Approvals"
+    },
+    "page": {
+      "CrmCustomer": "Customer Follow-up",
+      "BpmTodo": "My pending tasks",
+      "BpmDone": "My completed tasks",
+      "BpmMine": "My requests",
+      "BpmCc": "Copied to me",
+      "BpmRule": "Approval settings"
+    },
+    "action": {
+      "crm:customer:query": "View Customer Records",
+      "crm:customer:create": "Create Lead",
+      "crm:customer:update": "Edit Customer Record",
+      "crm:customer:convert": "Convert to Customer",
+      "crm:contact:create": "Add Contact",
+      "crm:contact:update": "Edit Contact",
+      "crm:follow-up:create": "Log Follow-up",
+      "crm:receivable:query": "View Receivables",
+      "crm:receivable:create": "Add Receivable",
+      "crm:receivable:settle": "Mark as Received",
+      "crm:receivable:void": "Void Receivable",
+      "bpm:task:todo": "View pending tasks",
+      "bpm:task:handle": "Handle approvals",
+      "bpm:task:done": "View completed tasks",
+      "bpm:instance:query": "View my requests",
+      "bpm:instance:withdraw": "Withdraw a request",
+      "bpm:cc:query": "View copies",
+      "bpm:rule:query": "View rule",
+      "bpm:rule:update": "Save rule",
+      "bpm:instance:terminate": "Terminate a blocked request"
+    }
+  },
+  "dict_type": {
+    "bpm_instance_status": "Approval status",
+    "bpm_task_status": "Approval task status"
+  },
+  "dict_label": {
+    "bpm_instance_status": {
+      "RUNNING": "In progress",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "WITHDRAWN": "Withdrawn",
+      "TERMINATED": "Terminated"
+    },
+    "bpm_task_status": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    }
+  }
+}

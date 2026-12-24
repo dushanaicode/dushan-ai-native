@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="avatar-clip">
+      <circle cx="64" cy="64" r="64" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#avatar-clip)">
+    <rect width="128" height="128" fill="#e2e8f0" />
+    <circle cx="64" cy="48" r="22" fill="#94a3b8" />
+    <path d="M20 128c4-28 20-44 44-44s40 16 44 44H20Z" fill="#94a3b8" />
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "sources": {
+    "mca": {
+      "name": "民政部《2024年中华人民共和国县以上行政区划代码》",
+      "url": "https://www.mca.gov.cn/mzsj/xzqh/2025/202401xzqh.html",
+      "downloaded": "2026-12-20",
+      "sha256": "d4669f6c81091287127147720bad0f3c3465e9e2a2dcc7e887893cc787a23431",
+      "license": "政府公开行政区划代码"
+    },
+    "cldr": {
+      "name": "Unicode CLDR",
+      "version": "49.0.0",
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/cldr-json/cldr-localenames-full/main/zh/territories.json",
+      "downloaded": "2026-12-20",
+      "sha256": "18f1426f1e8981a671517a4857a8d4e56060909906c4cfd9b9a43a8a18b9ab6f",
+      "code_mappings": {
+        "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/cldr-json/cldr-core/supplemental/codeMappings.json",
+        "downloaded": "2026-12-20",
+        "sha256": "e046ac4c62c07f0949cc02a55fe55d4f0a1817d7d5c9b977a77e9b8298cd46c7"
+      },
+      "license": "Unicode-3.0"
+    }
+  },
+  "generation": {
+    "countries": "取 CLDR 中文地区名的两字母主条目，按同版 codeMappings 筛选 ISO 3166-1 数字代码（001–899）。中国用 1 代替 156，国家和地区的 parentId 为 0。",
+    "china": "取民政部表中的六位代码和单位名称，去除排版空白及直辖县标记 *。省级归 1，地级归前两位加 0000，县级归前四位加 00，以下两种情形补足地级节点。",
+    "municipalities": "京津沪渝各设同名地级节点（前两位加 0100），承接全部区县，含重庆 5002xx。",
+    "direct_counties": "省直辖县级行政区划归 419000、429000、469000，自治区直辖县级行政区划归 659000。",
+    "format": "id,name,type,parentId，按 type、id 数值升序，UTF-8 无 BOM，LF。"
+  },
+  "sha256": "fa0bd5d34e978fa20cb0f99c8b4e77b7e136077fcea167bf857de24a40b86997",
+  "license": "Unicode-3.0",
+  "license_file": "AREA-LICENSE.txt",
+  "license_url": "https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/cldr-json/cldr-localenames-full/LICENSE",
+  "license_downloaded": "2026-12-20",
+  "license_sha256": "65eb33419e22a297550a811b5b535f5e532f9a7e0114b516c0ea18afd53c3804"
+}

@@ -1,0 +1,12 @@
+name = "ai"
+package = "module_ai"
+scan_roots = ["definitions.constants", "dal", "service", "spi", "framework"]
+definitions = []
+routers = ["router:routers"]
+requires = ["framework", "system", "infra"]
+required_message_keys = []
+
+[[resource_roots]]
+path = "definitions/i18n"
+scope = "ai"
+required = true

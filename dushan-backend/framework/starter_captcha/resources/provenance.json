@@ -1,0 +1,93 @@
+{
+  "font": "DushanCaptcha.ttf",
+  "upstream": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "bytes": 17772300
+  },
+  "license": "OFL-1.1",
+  "transformation": "fonttools 4.65.0; wght=600; subset and rename",
+  "characters": "天地山水日月风云花草树木鸟鱼春夏秋冬东南西北中人文书画诗心手足红黄蓝绿白黑金石田土星海河湖雨雪渡舟林火光明和安乐",
+  "ascii": [
+    32,
+    126
+  ],
+  "sha256": "58f81e2e7c1a67cc9998c4667f98c20e22d44c5bf5cc0b42fa20fe42e839bbd0",
+  "background": {
+    "author": "渡山（Dushan）",
+    "method": "原创程序生成（Pillow 12.3.0，固定种子）",
+    "statement": "全部 12 张验证码背景图均由确定性程序算法本地生成，未使用任何外部照片、素材库或 AI 图像模型。",
+    "license": "MIT",
+    "format": "JPEG (quality=88, no EXIF/ICC)",
+    "directory": "backgrounds",
+    "count": 12,
+    "total_bytes": 172815,
+    "size": [
+      320,
+      160
+    ],
+    "files": {
+      "01.jpg": {
+        "seed": 202601,
+        "bytes": 14976,
+        "sha256": "720cfa545f3711a75aa293ad1083f195f940bd3be69156749b64d03951368963"
+      },
+      "02.jpg": {
+        "seed": 202602,
+        "bytes": 13602,
+        "sha256": "b6fba188c2a676fc4b92462a3c9fbafd4886f47544ec8a905c3bb387a6714ab1"
+      },
+      "03.jpg": {
+        "seed": 202603,
+        "bytes": 15115,
+        "sha256": "34c416f3f1412252de85e567bafafce08cf82125c83a8ff7a664e8dbc5ad3fac"
+      },
+      "04.jpg": {
+        "seed": 202604,
+        "bytes": 14013,
+        "sha256": "74c6a8c5d004e67cb0a3a1bddf8bdb25a4ba204181805d8162d34bafd7dc6306"
+      },
+      "05.jpg": {
+        "seed": 202605,
+        "bytes": 14286,
+        "sha256": "12c02e144af72d5eb7854c8be090fe16a942ecca4f23a034c79eb796aa3aa039"
+      },
+      "06.jpg": {
+        "seed": 202606,
+        "bytes": 13520,
+        "sha256": "0bc3af757d7ce9ce7fc936f008e9df7eb3e4298bb300e403deb1606e844e2e16"
+      },
+      "07.jpg": {
+        "seed": 202607,
+        "bytes": 15148,
+        "sha256": "7d4e3ef87073bd4f4d1f284335507087a06bc21292e3f9ffdedbc158d9263216"
+      },
+      "08.jpg": {
+        "seed": 202608,
+        "bytes": 14177,
+        "sha256": "6c2aebca669cd903fbcc93e25bf4d61c32eebd2690c26d1c497758ce53bd6091"
+      },
+      "09.jpg": {
+        "seed": 202609,
+        "bytes": 14990,
+        "sha256": "fa37eaf275be848dde1ddffede95e608eff2b1e7edd8509ae1cc345ba30d4f1d"
+      },
+      "10.jpg": {
+        "seed": 202610,
+        "bytes": 14073,
+        "sha256": "82a2f4d671f9b8f1b969694171cf8e43a22054c0743664069393dc4ba0e5970a"
+      },
+      "11.jpg": {
+        "seed": 202611,
+        "bytes": 14056,
+        "sha256": "75d0228919b1eea2a4bbf82d6225b0d4396158327444d05d16ae40fe7047fb4b"
+      },
+      "12.jpg": {
+        "seed": 202612,
+        "bytes": 14859,
+        "sha256": "86ca6670d98f979731911f162314ec646cdbe61e40c38aa278ac8ee6b0b2d787"
+      }
+    },
+    "override": "部署可用 captcha.background_dir 指向自有授权图片目录"
+  }
+}

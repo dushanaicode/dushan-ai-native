@@ -1,0 +1,2122 @@
+{
+  "packages": {
+    "npm: @babel/runtime@7.29.10 | MIT": [
+      "8f08c824b2bb54eda2b6ee6053d2eeed46877b3b7b2ef3f60fc2b9fa580f54b2"
+    ],
+    "npm: @floating-ui/core@1.8.0 | MIT": [
+      "6c1117dc530c1ffcffb309e6bd53f333c2620453285327bde5ce91516eee1011"
+    ],
+    "npm: @floating-ui/dom@1.8.0 | MIT": [
+      "6c1117dc530c1ffcffb309e6bd53f333c2620453285327bde5ce91516eee1011"
+    ],
+    "npm: @floating-ui/react-dom@2.1.9 | MIT": [
+      "6c1117dc530c1ffcffb309e6bd53f333c2620453285327bde5ce91516eee1011"
+    ],
+    "npm: @floating-ui/utils@0.2.12 | MIT": [
+      "6c1117dc530c1ffcffb309e6bd53f333c2620453285327bde5ce91516eee1011"
+    ],
+    "npm: @radix-ui/number@1.1.3 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/primitive@1.1.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/primitive@1.2.0 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-accessible-icon@1.1.15 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-accordion@1.2.20 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-alert-dialog@1.1.23 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-arrow@1.1.15 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-aspect-ratio@1.1.15 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-avatar@1.2.6 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-checkbox@1.3.11 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-collapsible@1.1.20 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-collection@1.1.15 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-compose-refs@1.1.5 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-context-menu@2.3.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-context@1.2.2 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-context@1.3.0 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-dialog@1.1.23 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-dialog@1.3.1 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-direction@1.1.4 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-dismissable-layer@1.1.19 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-dismissable-layer@1.2.1 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-dropdown-menu@2.1.24 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-focus-guards@1.1.6 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-focus-guards@1.2.0 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-focus-scope@1.1.16 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-focus-scope@1.3.1 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-form@0.1.16 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-hover-card@1.1.23 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-id@1.1.4 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-label@2.1.15 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-menu@2.1.24 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-menubar@1.1.24 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-navigation-menu@1.2.22 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-one-time-password-field@0.1.16 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-password-toggle-field@0.1.11 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-popover@1.1.23 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-popper@1.3.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-portal@1.1.17 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-portal@1.2.0 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-presence@1.1.10 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-presence@1.1.11 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-primitive@2.1.10 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-primitive@2.2.0 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-progress@1.1.16 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-radio-group@1.4.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-roving-focus@1.1.19 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-scroll-area@1.2.18 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-select@2.3.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-separator@1.1.15 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-slider@1.4.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-slot@1.3.3 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-slot@1.5.0 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-switch@1.3.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-tabs@1.1.21 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-toast@1.2.23 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-toggle-group@1.1.19 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-toggle@1.1.18 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-toolbar@1.1.19 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-tooltip@1.2.16 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-callback-ref@1.1.4 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-callback-ref@1.1.5 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-controllable-state@1.2.6 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-controllable-state@1.3.0 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-effect-event@0.0.5 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-escape-keydown@1.1.5 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-is-hydrated@0.1.3 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-layout-effect@1.1.4 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-previous@1.1.4 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-rect@1.1.4 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-use-size@1.1.4 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/react-visually-hidden@1.2.11 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @radix-ui/rect@1.1.3 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: @streamdown/cjk@1.0.4 | Apache-2.0": [
+      "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529"
+    ],
+    "npm: @tanstack/query-core@5.104.3 | MIT": [
+      "277d2a8e459713d6c596bab89ef857cb8b2433223fa9edb49ccc403a6ceb08ee"
+    ],
+    "npm: @tanstack/react-query@5.104.3 | MIT": [
+      "277d2a8e459713d6c596bab89ef857cb8b2433223fa9edb49ccc403a6ceb08ee"
+    ],
+    "npm: @tanstack/react-store@0.11.2 | MIT": [
+      "d71ca6db0f8bd8b31d8426ec6e7410457eac2ed6832138e6f5ea8566b248ef28"
+    ],
+    "npm: @tanstack/react-table@9.2.6 | MIT": [
+      "805138dc29bbbe47d6260cadefc1ed084fa734848125adf900a882bf71fd422a"
+    ],
+    "npm: @tanstack/react-virtual@3.14.17 | MIT": [
+      "277d2a8e459713d6c596bab89ef857cb8b2433223fa9edb49ccc403a6ceb08ee"
+    ],
+    "npm: @tanstack/store@0.11.2 | MIT": [
+      "d71ca6db0f8bd8b31d8426ec6e7410457eac2ed6832138e6f5ea8566b248ef28"
+    ],
+    "npm: @tanstack/table-core@9.2.6 | MIT": [
+      "805138dc29bbbe47d6260cadefc1ed084fa734848125adf900a882bf71fd422a"
+    ],
+    "npm: @tanstack/virtual-core@3.19.2 | MIT": [
+      "277d2a8e459713d6c596bab89ef857cb8b2433223fa9edb49ccc403a6ceb08ee"
+    ],
+    "npm: @tauri-apps/api@2.12.4 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "npm: @types/debug@4.1.13 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/estree-jsx@1.0.5 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/estree@1.0.9 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/hast@3.0.5 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/mdast@4.0.4 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/ms@2.1.0 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/react-dom@19.3.0 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/react@19.3.0 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/unist@2.0.11 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @types/unist@3.0.3 | MIT": [
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "npm: @typescript/typescript-win32-x64@7.0.2 | Apache-2.0": [
+      "c5217b0544ea9c91d010863582d6f6b35ec50e4146c34dee085ddcec5dd92def"
+    ],
+    "npm: @ungap/structured-clone@1.4.0 | ISC": [
+      "22fc2b0e60ba1aba633480a843b0cded65e5de44f4be0cc17b19e1449a00d465"
+    ],
+    "npm: aria-hidden@1.2.6 | MIT": [
+      "07dfb46d2e36d9987c2ed339eb9be60c16819f90d467ccb6777a88c87f23a317"
+    ],
+    "npm: bail@2.0.2 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: ccount@2.0.1 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: character-entities-html4@2.1.0 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: character-entities-legacy@3.0.0 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: character-entities@2.0.2 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: character-reference-invalid@2.0.1 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: class-variance-authority@0.7.1 | Apache-2.0": [
+      "be61dfc96bbff04feb039bddcab80efae9b5640d45ac2e17a82ef2f5e674785a"
+    ],
+    "npm: clsx@2.1.1 | MIT": [
+      "3d5b63706380c8c746b862cba2ff5eb9fefd7fc81fbfac2964006c3f319573d2"
+    ],
+    "npm: cmdk@1.1.1 | MIT": [
+      "99139a74daf932c49ab8100e2d84192151d27250b8de4fc6f1d4ae507f0506c9"
+    ],
+    "npm: comma-separated-tokens@2.0.3 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: cookie@1.1.1 | MIT": [
+      "b970cfe4a7f34ca7455ca2dd6cc4fa3a229c34c67eb62e0e5f746131bead1e70"
+    ],
+    "npm: csstype@3.2.3 | MIT": [
+      "6a972b33787e14304b4cfca68387f8644d11788a5d551731196b8e64dd9f0431"
+    ],
+    "npm: debug@4.4.3 | MIT": [
+      "d9e5aa2747f30eae5b2e977871c30b8638266900c131efa16e4caa844e89402e"
+    ],
+    "npm: decode-named-character-reference@1.3.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: dequal@2.0.3 | MIT": [
+      "d0a8e5996a99e9ea88093954e45ab673905d5fdc2d243e45622bc5ff1cf35f36"
+    ],
+    "npm: detect-node-es@1.1.0 | MIT": [
+      "5dd2a43c0ed685c43ca99a0e640318ea1a36ba95395f843a5ba8cc779b7cab2b"
+    ],
+    "npm: devlop@1.1.0 | MIT": [
+      "189cbd7c4b2289a2fae63d7038486b9a79a908d0230d28be2ac949f758e4c602"
+    ],
+    "npm: entities@6.0.1 | BSD-2-Clause": [
+      "0e57eeaccc07eadeb2c7f720ab2601ef37e02fbc6a86cd6667caf7bf5c614de6"
+    ],
+    "npm: escape-string-regexp@5.0.0 | MIT": [
+      "1529f88b3675095087120854c6fa2cc1113ab2da2f88c4f6aa4ffe52e98ef81b"
+    ],
+    "npm: estree-util-is-identifier-name@3.0.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: extend@3.0.2 | MIT": [
+      "b079b743d39aa52411eafb06b1519ae4a9992a890b8dbad1dc756a3cc6a37408"
+    ],
+    "npm: get-east-asian-width@1.7.0 | MIT": [
+      "1529f88b3675095087120854c6fa2cc1113ab2da2f88c4f6aa4ffe52e98ef81b"
+    ],
+    "npm: get-nonce@1.0.1 | MIT": [
+      "a05c505267a8736ef8af08d800132d98d47b18cb374891438d1fcb104f494949"
+    ],
+    "npm: hast-util-from-parse5@8.0.4 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: hast-util-parse-selector@4.0.0 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: hast-util-raw@9.1.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: hast-util-sanitize@5.0.2 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: hast-util-to-jsx-runtime@2.3.7 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: hast-util-to-parse5@8.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: hast-util-whitespace@3.0.0 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: hastscript@9.0.3 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: html-parse-stringify@4.0.1 | MIT": [
+      "e11877630c33295be5ed2000ae38067e7c2f1e200b09473dad5270e3da6a953a"
+    ],
+    "npm: html-url-attributes@3.0.1 | MIT": [
+      "2cf2d507c76caa8f03a7cba7a796417707ed01850cc7c7f98a99a4bc5d7f2175"
+    ],
+    "npm: html-void-elements@3.0.0 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: i18next@26.4.5 | MIT": [
+      "95745ba564f174b1678001d98ef9f9103366900e36a8cf12c3bca89f1a0691f7"
+    ],
+    "npm: inline-style-parser@0.2.9 | MIT": [
+      "9cac2500def4b470630236615d685a8bfaa65389c271d4cb1ea63df46880d06f"
+    ],
+    "npm: is-alphabetical@2.0.1 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: is-alphanumerical@2.0.1 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: is-decimal@2.0.1 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: is-hexadecimal@2.0.1 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: is-plain-obj@4.1.0 | MIT": [
+      "1529f88b3675095087120854c6fa2cc1113ab2da2f88c4f6aa4ffe52e98ef81b"
+    ],
+    "npm: longest-streak@3.1.0 | MIT": [
+      "4be46afa7981dcef58b82523ff2d5f203fd93fd32cc596d5983fdb107b882cd7"
+    ],
+    "npm: lucide-react@1.57.0 | ISC": [
+      "ee35498e6684b30c9efaae009415884772f4450b3f6a3ae49103cd550a2c8ceb"
+    ],
+    "npm: markdown-table@3.0.4 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: marked@18.1.2 | MIT": [
+      "dd923de9769808b2820f68a2ea9d90b62d9348709e13ee95c234e4acc6d3ee09"
+    ],
+    "npm: mdast-util-find-and-replace@3.0.4 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: mdast-util-from-markdown@2.1.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: mdast-util-gfm-autolink-literal@2.0.1 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: mdast-util-gfm-footnote@2.1.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: mdast-util-gfm-strikethrough@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: mdast-util-gfm-table@2.0.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: mdast-util-gfm-task-list-item@2.0.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: mdast-util-gfm@3.1.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: mdast-util-mdx-expression@2.0.1 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: mdast-util-mdx-jsx@3.2.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: mdast-util-mdxjs-esm@2.0.1 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: mdast-util-phrasing@4.1.0 | MIT": [
+      "e11634cfe7bf46d5b0f86a9aba3791badad32990b1e35cfc6f29e042b01a58df"
+    ],
+    "npm: mdast-util-to-hast@13.2.1 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: mdast-util-to-markdown-cjk-friendly-gfm-strikethrough@1.0.1 | MIT": [
+      "a61302db4ae78c16c1c8a3bc532eae0a1c2b2b8a28601da88eeb299aafbcff08"
+    ],
+    "npm: mdast-util-to-markdown-cjk-friendly@1.0.1 | MIT": [
+      "a61302db4ae78c16c1c8a3bc532eae0a1c2b2b8a28601da88eeb299aafbcff08"
+    ],
+    "npm: mdast-util-to-markdown@2.2.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: mdast-util-to-string@4.0.0 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: micromark-core-commonmark@2.0.4 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-extension-cjk-friendly-gfm-strikethrough@2.0.1 | MIT": [
+      "147a9f9e78deb7442be782c98123ef92cd86e26fdf7b9c2358317dc50d029bad"
+    ],
+    "npm: micromark-extension-cjk-friendly-util@3.0.1 | MIT": [
+      "481ca552a3a878352732a3949d05cf3f6b0c3d37ef90b27beaecb3524383132c"
+    ],
+    "npm: micromark-extension-cjk-friendly@2.0.2 | MIT": [
+      "c083530e3a096c78d715e80a7beac8cf4183a8200923b8c0b774f3ed1a89ae67"
+    ],
+    "npm: micromark-extension-gfm-autolink-literal@2.1.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: micromark-extension-gfm-footnote@2.1.0 | MIT": [
+      "59e8b888f1d3003cac8583b94deb25d940d4d429dbd7336b1203dc1b0af0ea27"
+    ],
+    "npm: micromark-extension-gfm-strikethrough@2.1.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: micromark-extension-gfm-table@2.1.2 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-extension-gfm-tagfilter@2.0.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: micromark-extension-gfm-task-list-item@2.1.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: micromark-extension-gfm@3.0.0 | MIT": [
+      "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    ],
+    "npm: micromark-factory-destination@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-factory-label@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-factory-space@2.1.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-factory-title@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-factory-whitespace@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-character@2.1.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-chunked@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-classify-character@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-combine-extensions@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-decode-numeric-character-reference@2.0.2 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-decode-string@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-edit-map@1.0.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-encode@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-html-tag-name@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-normalize-identifier@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-resolve-all@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-sanitize-uri@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-subtokenize@2.1.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-symbol@2.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark-util-types@2.0.3 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: micromark@4.0.3 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: ms@2.1.3 | MIT": [
+      "e91069c31b4e4daee9db0e946308531fe585f091b655bb68fee44a83830ab9b6"
+    ],
+    "npm: parse-entities@4.0.2 | MIT": [
+      "c74f9c5a522f5929f11d6de847a4af6e025b18ee22f00e917d60391cc78864ad"
+    ],
+    "npm: parse5@7.3.0 | MIT": [
+      "2c01a01133de3c6dddb991ed3793725513ace5b8a3f1581dd040c83a3da7337f"
+    ],
+    "npm: property-information@7.2.0 | MIT": [
+      "c74f9c5a522f5929f11d6de847a4af6e025b18ee22f00e917d60391cc78864ad"
+    ],
+    "npm: radix-ui@1.6.7 | MIT": [
+      "74144f6a3a6cb5150f30b4c09011121201349ea0b2d2a0ec3f0bad1399c0e559"
+    ],
+    "npm: react-dom@19.3.1 | MIT": [
+      "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+    ],
+    "npm: react-i18next@17.0.17 | MIT": [
+      "a7748879aa4d35021cad9a22215ff34122131f77936396d07682b7fab0863ab6"
+    ],
+    "npm: react-remove-scroll-bar@2.3.8 | MIT": [],
+    "npm: react-remove-scroll@2.7.2 | MIT": [
+      "07dfb46d2e36d9987c2ed339eb9be60c16819f90d467ccb6777a88c87f23a317"
+    ],
+    "npm: react-resizable-panels@4.14.2 | MIT": [
+      "d498de99a304c3c2dfcd600f5db1a12fbb84f237c07648856dac33c6e877f74b"
+    ],
+    "npm: react-router@7.18.4 | MIT": [
+      "9bd42e9ab2f84a397e8efd7ba4feedd4956198c0ff6ea6f886fd47fcf8e53df2"
+    ],
+    "npm: react-style-singleton@2.2.3 | MIT": [
+      "07dfb46d2e36d9987c2ed339eb9be60c16819f90d467ccb6777a88c87f23a317"
+    ],
+    "npm: react@19.3.1 | MIT": [
+      "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+    ],
+    "npm: rehype-harden@1.1.8 | MIT": [
+      "efe76166c0f9311ef730431b14e9cb28545ddb4acca69dee4e5166901a89ced5"
+    ],
+    "npm: rehype-raw@7.0.0 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: rehype-sanitize@6.0.0 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: remark-cjk-friendly-gfm-strikethrough@2.3.2 | MIT": [
+      "a61302db4ae78c16c1c8a3bc532eae0a1c2b2b8a28601da88eeb299aafbcff08"
+    ],
+    "npm: remark-cjk-friendly@2.3.3 | MIT": [
+      "a61302db4ae78c16c1c8a3bc532eae0a1c2b2b8a28601da88eeb299aafbcff08"
+    ],
+    "npm: remark-gfm@4.0.1 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: remark-parse@11.0.0 | MIT": [
+      "f78777570e325f82b885c1f8ec8ee15009beb786b97ef054fa4007781c9d4e1c"
+    ],
+    "npm: remark-rehype@11.1.2 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: remark-stringify@11.0.0 | MIT": [
+      "f78777570e325f82b885c1f8ec8ee15009beb786b97ef054fa4007781c9d4e1c"
+    ],
+    "npm: remend@1.4.0 | Apache-2.0": [
+      "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529"
+    ],
+    "npm: scheduler@0.28.0 | MIT": [
+      "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+    ],
+    "npm: set-cookie-parser@2.7.3 | MIT": [
+      "1798ebfcb7e5db7076851eb61f3101d8117be2dc0408688bd90b842c4f16f3fb"
+    ],
+    "npm: sonner@2.0.8 | MIT": [
+      "834c4b77166b09fe155e2e3a13050d6858739970afeae7879de040ebe40ff146"
+    ],
+    "npm: space-separated-tokens@2.0.2 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: streamdown@2.7.0 | Apache-2.0": [
+      "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529"
+    ],
+    "npm: stringify-entities@4.0.4 | MIT": [
+      "4be46afa7981dcef58b82523ff2d5f203fd93fd32cc596d5983fdb107b882cd7"
+    ],
+    "npm: style-to-object@2.0.2 | MIT": [
+      "20b25fb4d9ba5aab95799ed66d6563361ea9299550d16697173442dd1f4ab588"
+    ],
+    "npm: tailwind-merge@3.7.0 | MIT": [
+      "b25c1d68b3530dcc000a7bfa7780656ecab42a5d217a9c04301e022d88560344"
+    ],
+    "npm: tinykeys@4.0.1 | MIT": [
+      "d767856171a8d6f309a9824adc6a381376c00dd7ffedab47767a58b71124b30a"
+    ],
+    "npm: trim-lines@3.0.1 | MIT": [
+      "4be46afa7981dcef58b82523ff2d5f203fd93fd32cc596d5983fdb107b882cd7"
+    ],
+    "npm: trough@2.2.0 | MIT": [
+      "e1da326aaf68bf80fcd24c35117d2dcce33ff0c8bd49704a52d255774f9654f6"
+    ],
+    "npm: tslib@2.9.1 | 0BSD": [
+      "0e8d2550baea17eb3072c4f919b36fbf9852bb49dba948549872e713863c0834"
+    ],
+    "npm: typescript@7.0.2 | Apache-2.0": [
+      "c5217b0544ea9c91d010863582d6f6b35ec50e4146c34dee085ddcec5dd92def"
+    ],
+    "npm: unified@11.0.5 | MIT": [
+      "e453dafb35c9b3cb911a8d2f1a0b37526ee15d1bc21cfc689756bed25e9483b8"
+    ],
+    "npm: unist-util-is@6.0.1 | MIT": [
+      "a1563f431b1fa6bd1430c424d3e79247887f16bb66855dbf8b99c01047ed9f28"
+    ],
+    "npm: unist-util-position@5.0.0 | MIT": [
+      "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    ],
+    "npm: unist-util-stringify-position@4.0.0 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: unist-util-visit-parents@6.1.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: unist-util-visit@5.2.0 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: use-callback-ref@1.3.3 | MIT": [
+      "07dfb46d2e36d9987c2ed339eb9be60c16819f90d467ccb6777a88c87f23a317"
+    ],
+    "npm: use-sidecar@1.1.3 | MIT": [
+      "07dfb46d2e36d9987c2ed339eb9be60c16819f90d467ccb6777a88c87f23a317"
+    ],
+    "npm: use-stick-to-bottom@1.1.6 | MIT": [
+      "368988afcf9faaa1677fecba542f7eaba09be3a375201da569cf127b5992a69b"
+    ],
+    "npm: use-sync-external-store@1.7.0 | MIT": [
+      "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+    ],
+    "npm: vfile-location@5.0.3 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: vfile-message@4.0.3 | MIT": [
+      "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    ],
+    "npm: vfile@6.0.3 | MIT": [
+      "e453dafb35c9b3cb911a8d2f1a0b37526ee15d1bc21cfc689756bed25e9483b8"
+    ],
+    "npm: web-namespaces@2.0.1 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "npm: zwitch@2.0.4 | MIT": [
+      "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    ],
+    "rust: ab_glyph@0.2.32 | Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    ],
+    "rust: ab_glyph_rasterizer@0.1.10 | Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    ],
+    "rust: adler2@2.0.1 | 0BSD OR MIT OR Apache-2.0": [
+      "1bc86297d03201537284dc3f7bc105c8ab7b053b3372d96ab935bc54acc7a430",
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "a21c914647d33e48cb4d213dfb0749dbb45491514da9d3a8ffc4763cf456217d"
+    ],
+    "rust: aho-corasick@1.1.5 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: alloc-no-stdlib@3.0.0 | BSD-3-Clause": [
+      "6c91ec82929f91ffa341a9928e5c98b44767c6a1bb8d7789edad88d3fa5681af"
+    ],
+    "rust: alloc-stdlib@0.3.0 | BSD-3-Clause": [],
+    "rust: allocator-api2@0.2.21 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: anstream@1.0.0 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: anstyle-parse@1.0.0 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: anstyle-query@1.1.5 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: anstyle-wincon@3.0.11 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: anstyle@1.0.14 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: anyhow@1.0.104 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: arc-swap@1.9.2 | MIT OR Apache-2.0": [
+      "0f1d575cfca3c627f4678f5730c3904c164f5ef8ef551697b5aa12beba8a0f77",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: arcstr@1.2.0 | Apache-2.0 OR MIT OR Zlib": [
+      "285ad1c9d0ce0d9783218c32c66f2d1365e7cf87cf7d75e9eed75027511243f2",
+      "c15a80a8889808d79d47b91f7487f6d48bfdc4f562226a4b9eef433eebe374d0",
+      "fda9772d7c51b4770fe0d031547f8bf60f4fd7435e558f9cb989545a2b5abd78"
+    ],
+    "rust: argon2@0.6.0 | MIT OR Apache-2.0": [
+      "d9479c49b689a40d1a7b088366ef6432435fc7f7832a72f2bd6421f9d761023b",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: async-lock@3.4.2 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: atoi@2.0.0 | MIT": [
+      "60ae21e45c3d7bab0f3c12472c21083ec0a9f1b03dfe7c22497b16f5509af3bf"
+    ],
+    "rust: atoi_simd@0.18.1 | MIT OR Apache-2.0": [
+      "1c87e851cc7a99a3b9f074240a1c22752b8b9e18e648b424da9d638fcdd293a6",
+      "25bb7f1aff0a32d4d7e19142a87f2f5b643d62ca3e7968b113b2869e4401bc60"
+    ],
+    "rust: atomic-waker@1.1.2 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: backon@1.6.0 | Apache-2.0": [
+      "3bd0a7ed85d4e0874bfce88d390870ad7fd25a163c046d6d39663a320f8219ac"
+    ],
+    "rust: base64@0.22.1 | MIT OR Apache-2.0": [
+      "6a8da4c78c729176907b068222cc6e8e612b09c7345628c98cbceb22c0f06979",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: base64@0.23.1 | MIT OR Apache-2.0": [
+      "2ff8d973431258f88429889a3a2358d66b167bd3e64764ec88f531293518dda5",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: base64ct@1.8.3 | Apache-2.0 OR MIT": [
+      "79697635de7275c58e2f250f12e2a4addba33e919e61f127331f48068d36fd99",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: bitflags@2.13.2 | MIT OR Apache-2.0": [
+      "14435fbcd271e2783f721b57b7bf4f6502c1379249a4300e0e5bb774686c2d90",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: blake2@0.11.0 | MIT OR Apache-2.0": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "ed4bb482ffa46e2dafa4d9d236425fb54313931b8525418bfdc57d6bf199fba8"
+    ],
+    "rust: block-buffer@0.10.4 | MIT OR Apache-2.0": [
+      "5ff5253f2cb9347c4b3b1c8ecc5057c4b534ae21fab479f8ac77409bb6d6efa4",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: block-buffer@0.12.1 | MIT OR Apache-2.0": [
+      "775a3e20a9af7160992745230472e424f6a82c1ea17801107e5375bebd431db6",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: brotli-decompressor@6.0.1 | BSD-3-Clause/MIT": [
+      "6c91ec82929f91ffa341a9928e5c98b44767c6a1bb8d7789edad88d3fa5681af"
+    ],
+    "rust: brotli@9.0.0 | BSD-3-Clause AND MIT": [
+      "2a57418d6b10947fe0dfbec3a600269e2745136c125cbf15b256e5ae18af23cb",
+      "6c91ec82929f91ffa341a9928e5c98b44767c6a1bb8d7789edad88d3fa5681af"
+    ],
+    "rust: bumpalo@3.20.3 | MIT OR Apache-2.0": [
+      "5662394bebb1a815b411eb4e101a251b1c3118b9ad44e6f305cedcebfaa2522f",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: bytemuck@1.25.2 | Zlib OR Apache-2.0 OR MIT": [
+      "0e3cbff251c122b9dc79d8193e04f631640c3dbaa90faaae9a439ebf8cda96cb",
+      "943f36fd309fb5ea67a82f577433f4ed3bc877e5b00f9b874e2f8b7f72bf0bdc",
+      "dfbd1c2a36dcf9af64e31f070485c57a51961a2767ed0a48541ec065a9c3a5f1"
+    ],
+    "rust: byteorder-lite@0.1.0 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: byteorder@1.5.0 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: bytes@1.12.1 | MIT": [
+      "51f778ffff2c0705f0392f4202c932c7c93124850ced31abb7eef1e937da42c4"
+    ],
+    "rust: cfb@0.14.0 | MIT": [
+      "3ce3e2561c6a4cd41b435e1358d71aab5dbfe6b91a7e9b8b57df9a605c0ab87a"
+    ],
+    "rust: cfg-if@1.0.5 | MIT OR Apache-2.0": [
+      "84e1bbfebd74e4196cfa0ea5cf58e677aa24b47c6661adbb19fb07920d089d1d",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: chacha20@0.10.2 | MIT OR Apache-2.0": [
+      "1038b7737a0a04bd9268bbb8d17ee4e13c9bb3cf36f39da46c3a1818c798aa20",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: clap@4.6.7 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: clap_builder@4.6.7 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: clap_lex@1.1.1 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: cmov@0.5.4 | Apache-2.0 OR MIT": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "a1aa15c3898d79b739990fd6bdc2c0acb73410f8eea62de02d693633bf664193"
+    ],
+    "rust: codepage@0.1.3 | Apache-2.0 OR MIT": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b"
+    ],
+    "rust: colorchoice@1.0.5 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: combine@4.6.9 | MIT": [
+      "a8d7d8157c7166afaa5da53eab0badc7e2c4dc62177d424299d1c96a445585d2"
+    ],
+    "rust: const-oid@0.10.2 | Apache-2.0 OR MIT": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "ea753cf1e3ec3e02b9f8fdb7876d2a82e881209eb54fdb0df52997e3a14e40d7"
+    ],
+    "rust: cookie@0.18.2 | MIT OR Apache-2.0": [
+      "47c8d25246e6cb7b53b7992247a5f3bd181ef782526b19e220ad7e7e05797ae0",
+      "c859d211879e327ddaf0d0956e4e4e09b0c18bdbd895b033d5be627f0af3b64f"
+    ],
+    "rust: core_detect@1.0.0 | MIT/Apache-2.0": [
+      "57895cdbc8febf233f2296b27ee98593e57f974896a4216b4a9629f5bd953f1d",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: cpubits@0.1.1 | MIT OR Apache-2.0": [
+      "34a493355890ad703595a715cc2dde4524fcf11c2df8b2f28dbe6ee7ffde8826",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: cpufeatures@0.2.17 | MIT OR Apache-2.0": [
+      "6334e52844d698f528b923f406aeb5bc3a2c6da77916c3b79f1662622fcde897",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: cpufeatures@0.3.1 | MIT OR Apache-2.0": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "ea753cf1e3ec3e02b9f8fdb7876d2a82e881209eb54fdb0df52997e3a14e40d7"
+    ],
+    "rust: crc-catalog@2.5.0 | MIT OR Apache-2.0": [
+      "9b531f5ced1b395b125eb2cbf9693e2621f5724d1fdfd052919238b1f1b67f53",
+      "e40488cf301b57a46678f95ddcc9aeeb435c42cc0477814edc4d07f51b08dcd9"
+    ],
+    "rust: crc32fast@1.5.2 | MIT OR Apache-2.0": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "9599127e421e16595d107a20935532cdb97ff570fbb0b06ed3aa67b04d0185a2"
+    ],
+    "rust: crc@3.4.0 | MIT OR Apache-2.0": [
+      "bec1ff6c886313105aabc29823670c41f1baf3f2c97cefe41b0261b3a52d2237",
+      "dc08c5cf03ec0697c576cacfd00b330ec595916626dd0567792e70382eff600f"
+    ],
+    "rust: croner@4.0.1 | MIT": [
+      "c359a1a8a4f0a4638034ce96628322190f2550f4565c6737e177206f4b371436"
+    ],
+    "rust: crossbeam-channel@0.5.17 | MIT OR Apache-2.0": [
+      "5a7d13c6710cdec29e74eb3172b80712049c34099ab7259661ada051fc90777b",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: crossbeam-epoch@0.9.21 | MIT OR Apache-2.0": [
+      "5a7d13c6710cdec29e74eb3172b80712049c34099ab7259661ada051fc90777b",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: crossbeam-queue@0.3.14 | MIT OR Apache-2.0": [
+      "5a7d13c6710cdec29e74eb3172b80712049c34099ab7259661ada051fc90777b",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: crossbeam-utils@0.8.23 | MIT OR Apache-2.0": [
+      "5a7d13c6710cdec29e74eb3172b80712049c34099ab7259661ada051fc90777b",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: crypto-bigint@0.7.5 | Apache-2.0 OR MIT": [
+      "d9479c49b689a40d1a7b088366ef6432435fc7f7832a72f2bd6421f9d761023b",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: crypto-common@0.1.7 | MIT OR Apache-2.0": [
+      "692b1604961dd580cfcde8cc33d2c587f5f6349b00c449662194fb1586e850c5",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: crypto-common@0.2.2 | MIT OR Apache-2.0": [
+      "dec912e37f888cf7a524f9f132c5bbb07dc13e90b026e0eab25697e74a08ddbb",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: crypto-primes@0.7.2 | Apache-2.0 OR MIT": [
+      "2398cd7e9a71e562112ef6181ad294a97978f3f7e50bce03c1b49b7af27afc65",
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    ],
+    "rust: csv-core@0.1.13 | Unlicense/MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: csv@1.4.0 | Unlicense/MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: ctor@1.0.13 | Apache-2.0 OR MIT": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3"
+    ],
+    "rust: ctutils@0.4.3 | Apache-2.0 OR MIT": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "44924708b16974ac3a1df266da789724ab84c27a875364aab7c1b2b06d54bf3f"
+    ],
+    "rust: data-encoding@2.11.1 | MIT": [
+      "9db9de9edfd0ae7c1a5ac724191c0899dc218273f62c717e004ef037501646c2"
+    ],
+    "rust: debug_unsafe@0.1.4 | MIT OR Apache-2.0": [
+      "3ef4a56e24f98311296108920015b0dc733922f631c6f65a03fc187aebe28e2d",
+      "6c6299de5a9662cb6053653e7fecff420d33176026a99fcbc52179f823b18a36"
+    ],
+    "rust: der@0.8.2 | Apache-2.0 OR MIT": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "ea753cf1e3ec3e02b9f8fdb7876d2a82e881209eb54fdb0df52997e3a14e40d7"
+    ],
+    "rust: deranged@0.5.9 | MIT OR Apache-2.0": [
+      "1b66e3be6894b377a3b48201fbe33aab04c6a214f09309100a532b70ed497687",
+      "b4839ecf405b5fa4a20f234ae6b686ab7f245e7eec8eb634174b833ea86a4653"
+    ],
+    "rust: derive_builder@0.20.2 | MIT OR Apache-2.0": [
+      "2d149f9843639924dcb8cbb95c8bdf5947aa1f806cc94c29bd964b1c2d1c8faa",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: digest@0.10.7 | MIT OR Apache-2.0": [
+      "9c5127ab88e8f55b26f7846eefbe1f582b9c2c596c65bfbb9a622b0c6f678d13",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: digest@0.11.3 | MIT OR Apache-2.0": [
+      "c8d7f4fd612a2da8e6688d4f93aa4cf298d6423fd86df22d9db03935e56abcd6",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: dirs-sys@0.5.0 | MIT OR Apache-2.0": [
+      "74f1c9127a52df2c3a97824a7e7ac7eace026839599009a64c0a24ad7cd460e3",
+      "f25a5b606859d4fa98c044a5a958de63a12f2f3718306df7f1a0d27fc49b7f7a"
+    ],
+    "rust: dirs@7.0.0 | MIT OR Apache-2.0": [
+      "74f1c9127a52df2c3a97824a7e7ac7eace026839599009a64c0a24ad7cd460e3",
+      "f25a5b606859d4fa98c044a5a958de63a12f2f3718306df7f1a0d27fc49b7f7a"
+    ],
+    "rust: dotenvy@0.15.7 | MIT": [
+      "37653ea50ac84bb5e93bf59d801df1ecbe17f0042a30bfe335e3b20f4a4465fa"
+    ],
+    "rust: dpi@0.1.2 | Apache-2.0 AND MIT": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: dunce@1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0": [
+      "6d489af6292662d9e36d34ce49423784984a5f6e41d7b58f49b01264df59fa03"
+    ],
+    "rust: either@1.19.0 | MIT OR Apache-2.0": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "fdd1c2117bcf8157d1d013d0953c0a7e6e5fab73df9e36773cd77634428568eb"
+    ],
+    "rust: encoding_rs@0.8.42 | (Apache-2.0 OR MIT) AND BSD-3-Clause": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b"
+    ],
+    "rust: equivalent@1.0.3 | Apache-2.0 OR MIT": [
+      "4428cd87371acbd49f9f6380125492cd1e89df621d2fd7f55e30a0891f96a433",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: erased-serde@0.4.10 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: etcetera@0.11.0 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: event-listener-strategy@0.5.4 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: event-listener@5.4.2 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: fast-float2@0.2.4 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "7a61eb3000dac144142b16195cb1a884113cd2b3eaf017d0705f5b7a6cec2d96"
+    ],
+    "rust: fastrand@2.5.0 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: fdeflate@0.3.7 | MIT OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "77949ead506e84e3ff5c31f784bdc17b6c4095d4102edae05dc5557ef6c61c8c"
+    ],
+    "rust: flate2@1.1.10 | MIT OR Apache-2.0": [
+      "1b7402ea003f3186c7365a26343794193828b67f2650bdbb75d5a4f588e56c7d",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: flume@0.12.0 | Apache-2.0/MIT": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
+    ],
+    "rust: fnv@1.0.7 | Apache-2.0 / MIT": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "c48b7333c00b9776f5571ecaaabf73b9a5343b049bdad89ed05894b45cdc7cc5"
+    ],
+    "rust: foldhash@0.2.0 | Zlib": [
+      "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744"
+    ],
+    "rust: form_urlencoded@1.2.2 | MIT OR Apache-2.0": [
+      "33ed9a8ecf556f161ec5d7e8761712f404d082bf9eeb8f6085d43517b5938be4",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: futures-channel@0.3.34 | MIT OR Apache-2.0": [
+      "27480f391bd92f66f0261466abd9456bcd58a7d8552955af6d2acc051acec5af",
+      "b420d8add23b5cf7663f17f012b06a4c16b722c5dd8fb049b285417214b5702e"
+    ],
+    "rust: futures-core@0.3.34 | MIT OR Apache-2.0": [
+      "27480f391bd92f66f0261466abd9456bcd58a7d8552955af6d2acc051acec5af",
+      "b420d8add23b5cf7663f17f012b06a4c16b722c5dd8fb049b285417214b5702e"
+    ],
+    "rust: futures-executor@0.3.34 | MIT OR Apache-2.0": [
+      "27480f391bd92f66f0261466abd9456bcd58a7d8552955af6d2acc051acec5af",
+      "b420d8add23b5cf7663f17f012b06a4c16b722c5dd8fb049b285417214b5702e"
+    ],
+    "rust: futures-intrusive@0.5.0 | MIT OR Apache-2.0": [
+      "24bb077b88bacee077c4db0f8aa636685482afcbab37078a4a8f949f26192eaf",
+      "53b796ce5ff2909b97cc8a25a520646b0b2ba444e2cb713a052842f9e0d61709"
+    ],
+    "rust: futures-io@0.3.34 | MIT OR Apache-2.0": [
+      "27480f391bd92f66f0261466abd9456bcd58a7d8552955af6d2acc051acec5af",
+      "b420d8add23b5cf7663f17f012b06a4c16b722c5dd8fb049b285417214b5702e"
+    ],
+    "rust: futures-sink@0.3.34 | MIT OR Apache-2.0": [
+      "27480f391bd92f66f0261466abd9456bcd58a7d8552955af6d2acc051acec5af",
+      "b420d8add23b5cf7663f17f012b06a4c16b722c5dd8fb049b285417214b5702e"
+    ],
+    "rust: futures-task@0.3.34 | MIT OR Apache-2.0": [
+      "27480f391bd92f66f0261466abd9456bcd58a7d8552955af6d2acc051acec5af",
+      "b420d8add23b5cf7663f17f012b06a4c16b722c5dd8fb049b285417214b5702e"
+    ],
+    "rust: futures-util@0.3.34 | MIT OR Apache-2.0": [
+      "27480f391bd92f66f0261466abd9456bcd58a7d8552955af6d2acc051acec5af",
+      "b420d8add23b5cf7663f17f012b06a4c16b722c5dd8fb049b285417214b5702e"
+    ],
+    "rust: generic-array@0.14.7 | MIT": [
+      "ad4fcfaf8d5b12b97409c137a03d4a4e4b21024c65c54f976cc3b609c1bd5b0f"
+    ],
+    "rust: getrandom@0.2.17 | MIT OR Apache-2.0": [
+      "478d530cbce79fc122b1a7c067ad706b000ef79ae914a4d060195f0f23b4a50d",
+      "e7330bf53074b4a9c5896f4a03d782be7f163381e45923d5e2369fe194a19f99"
+    ],
+    "rust: getrandom@0.3.4 | MIT OR Apache-2.0": [
+      "73af2019a565c0e6d05ae4ad97bf9c1815f75b7d559ec2c3c5abebf60444b040",
+      "e7330bf53074b4a9c5896f4a03d782be7f163381e45923d5e2369fe194a19f99"
+    ],
+    "rust: getrandom@0.4.3 | MIT OR Apache-2.0": [
+      "94b1870d380ccf537d5bdfda2de882965c9afb814acc375cb1b47fc1a0014ee3",
+      "e7330bf53074b4a9c5896f4a03d782be7f163381e45923d5e2369fe194a19f99"
+    ],
+    "rust: glob@0.3.4 | MIT OR Apache-2.0": [
+      "14435fbcd271e2783f721b57b7bf4f6502c1379249a4300e0e5bb774686c2d90",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: global-hotkey@0.8.0 | Apache-2.0 OR MIT": [
+      "859a90323b684e4618786eb5affa0454d3a14872d433f0bb7e70e8e6f05d8ad4",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: hashbrown@0.16.1 | MIT OR Apache-2.0": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "ae9791f02f2bbe0ce17b434753af97be6e5284b6f8e9f22db3c1f0f11b2e015a"
+    ],
+    "rust: hashbrown@0.17.1 | MIT OR Apache-2.0": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "ae9791f02f2bbe0ce17b434753af97be6e5284b6f8e9f22db3c1f0f11b2e015a"
+    ],
+    "rust: hashlink@0.11.1 | MIT OR Apache-2.0": [
+      "7e1b38c60796dd9949d6f26bd124e353a4a709b70e90810e2608f30195454da0",
+      "e915669a595b11a200873df8286561881b0e04932f6412a585db6297ba0bc97c"
+    ],
+    "rust: heck@0.5.0 | MIT OR Apache-2.0": [
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: hex@0.4.3 | MIT OR Apache-2.0": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "9dde4a6ad496606322ae0b61b70dc7123fa231be543caa0896d567e34d20fbf8"
+    ],
+    "rust: hkdf@0.13.0 | MIT OR Apache-2.0": [
+      "2ab57d98da8310e83d38b9e53f97187cefb44b21917f7ccb4b78aa191854b717",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: hmac@0.13.0 | MIT OR Apache-2.0": [
+      "9c5127ab88e8f55b26f7846eefbe1f582b9c2c596c65bfbb9a622b0c6f678d13",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: http-body-util@0.1.5 | MIT": [
+      "57f841bc9767b5b843e0c0c471bd50a95ddb00f13b1f4a2c6d6f57a7dbfdc1f3"
+    ],
+    "rust: http-body@1.1.0 | MIT": [
+      "57f841bc9767b5b843e0c0c471bd50a95ddb00f13b1f4a2c6d6f57a7dbfdc1f3"
+    ],
+    "rust: http@1.5.0 | MIT OR Apache-2.0": [
+      "881c9fe2d29b216aac4499364653fda35310c7212321b54dc4f8af51fa1d5d36",
+      "f47894ff9c86dc7e364e3c161a13b4b7414da6192b91d0eccf0161f944f753e5"
+    ],
+    "rust: httparse@1.10.1 | MIT OR Apache-2.0": [
+      "8502803cebb30a728a7589325d3a9fa666d259013201558c1362d8900596a0de",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: hybrid-array@0.4.15 | MIT OR Apache-2.0": [
+      "a1aa15c3898d79b739990fd6bdc2c0acb73410f8eea62de02d693633bf664193",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: hyper-rustls@0.27.10 | Apache-2.0 OR ISC OR MIT": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "a3320aa8d192a02cc2c9f31ebcceb861d71b737acdff1397d0d8a49361e86e73",
+      "af6da3f3f6b4929e02f81fd890835fd6d70ffddae12a8d735c0d7f294ac5ffd7"
+    ],
+    "rust: hyper-util@0.1.21 | MIT": [
+      "e7d622e4783e8c97aba7ddccb4469d7b495d550e95b9dc7b2e2d86fad6523bf6"
+    ],
+    "rust: hyper@1.12.0 | MIT": [
+      "05f344491a7d18e1a3188acbddf6f921284cb192e49d16391128d453000468ff"
+    ],
+    "rust: icu_collections@2.3.0 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: icu_locale_core@2.3.0 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: icu_normalizer@2.3.0 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: icu_normalizer_data@2.3.0 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: icu_properties@2.3.0 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: icu_properties_data@2.3.0 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: icu_provider@2.3.1 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: idna@1.1.0 | MIT OR Apache-2.0": [
+      "7a8093fb4a93f23e2bc9081b53b6187ea14a1c9303e513184726d8cdcbfa418a",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: idna_adapter@1.2.2 | Apache-2.0 OR MIT": [
+      "0d8a0aecbcbaf0573dea8de966d252874fa4b99f3e1650976dc8a0a2fc062c71",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: image@0.25.10 | MIT OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "77949ead506e84e3ff5c31f784bdc17b6c4095d4102edae05dc5557ef6c61c8c"
+    ],
+    "rust: indexmap@2.14.2 | Apache-2.0 OR MIT": [
+      "4f2ac128e429d9646bf481baaa120eb561234f980503d337c710c06d0af6bbf9",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: infer@0.22.0 | MIT": [
+      "7804ded9273b80f1e440aea015205b483552f7eaca89ac87f130c55045d284a7"
+    ],
+    "rust: ipnet@2.12.2 | MIT OR Apache-2.0": [
+      "9d8e882729a53481b83a5fba9da762bec38a289be159690c607a5375778331ee",
+      "c935506fff2ef821003680006758f03bd869f1ae051b11c5879a0c24b0c07ecf"
+    ],
+    "rust: is_terminal_polyfill@1.70.2 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: itoa@1.0.18 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: jiff-core@0.1.1 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: jiff-tzdb-platform@0.1.3 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: jiff-tzdb@0.1.9 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: jiff@0.2.38 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: json-patch@4.2.0 | MIT/Apache-2.0": [
+      "19328c46c44f54ceb009d22439de53222d4b51071b1150a91ee64faac3b14741",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: jsonptr@0.7.1 | MIT OR Apache-2.0": [
+      "055a1711063672c832485672bf05e5d58306a5761cc182a26fc9d10187882b6d",
+      "5f89ce4ac63b1c6047860d26210d61c5a7ace16ec3fe4a612c4c2c0c6635a96a"
+    ],
+    "rust: keyboard-types@0.7.0 | MIT OR Apache-2.0": [
+      "31dbbab009f1b2e59a1622d5955dfafc38ebe834000215b49d954c6f85fe927c",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: keyboard-types@0.8.3 | MIT OR Apache-2.0": [
+      "31dbbab009f1b2e59a1622d5955dfafc38ebe834000215b49d954c6f85fe927c",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: keyring@3.6.3 | MIT OR Apache-2.0": [
+      "6205fe4502daf35e54d14308e1d9bebf8cbeeef098479664c226e92dea25b5b3",
+      "b5e6923cd7c0e4a493cb1b0a26ddbad80effa363dd8dbf0ff8077117ff68f5d9"
+    ],
+    "rust: lazy_static@1.5.1 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: libc@0.2.190 | MIT OR Apache-2.0": [
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+      "c96302294382bf166f3963bdbce0760aa2b9f0abaa2a7bdb296de7a1c7b51867"
+    ],
+    "rust: libsqlite3-sys@0.37.0 | MIT": [
+      "6061b8ea5b16d94a796c9837aadc73a8e72a11b3045c98d3a0712d2a0fef84ac"
+    ],
+    "rust: litemap@0.8.3 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: lock_api@0.4.14 | MIT OR Apache-2.0": [
+      "8d1f81ea4e87111d557b185d58d996e7bcb974c19c364197fffd4e814fd9b6fa",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: log@0.4.34 | MIT OR Apache-2.0": [
+      "14435fbcd271e2783f721b57b7bf4f6502c1379249a4300e0e5bb774686c2d90",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: md-5@0.11.0 | MIT OR Apache-2.0": [
+      "535a6aa345e8622e7a5cfd384e0c812d67f9c8f8f49f8b8369565fcb98c547fe",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: memchr@2.8.3 | Unlicense OR MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: mime@0.3.17 | MIT OR Apache-2.0": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "a302dc760d97dc623f8549327a3db1793dd22efc5cce07ec583c278c50b4c3b7"
+    ],
+    "rust: mime_guess@2.0.5 | MIT": [
+      "e3c1a4eb6fceeaa695fce3ed84cd855a12c9d96449379b6a89fb63d2fc477d08"
+    ],
+    "rust: minisign-verify@0.2.5 | MIT": [
+      "58f66933c7bba2f45abff7ace6d580120b32452685dc849b4ca56b53393fdbbd"
+    ],
+    "rust: miniz_oxide@0.8.9 | MIT OR Zlib OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "7427abc630365f6335b3ced8b620b6c8a87b3793edea701d15cdde01ec7a6cde",
+      "ac9859ce4e9a80a4846ee0b453981427f4fc2ba9ac7d0e568de61ab80a53d86d",
+      "eac3911cc3d41ffb7de705edeec755d3f83189b61839389cc9079acb54d8c5af"
+    ],
+    "rust: miniz_oxide@0.9.1 | MIT OR Zlib OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "7427abc630365f6335b3ced8b620b6c8a87b3793edea701d15cdde01ec7a6cde",
+      "ac9859ce4e9a80a4846ee0b453981427f4fc2ba9ac7d0e568de61ab80a53d86d",
+      "eac3911cc3d41ffb7de705edeec755d3f83189b61839389cc9079acb54d8c5af"
+    ],
+    "rust: mio@1.2.4 | MIT": [
+      "c804065b0956d00a65ce119456ec48ee456f5446b904b07ee85225ba5a88ce41"
+    ],
+    "rust: moka@0.12.16 | (MIT OR Apache-2.0) AND Apache-2.0": [
+      "0f1e197307a7e774241741cb8b62b6592aca9b72c30b68648ed00db9888e9f06",
+      "4560be78f928725fe6f9ae66f5e42d9b87cbbd7fb9042b065cb8856125617427"
+    ],
+    "rust: moxcms@0.8.1 | BSD-3-Clause OR Apache-2.0": [
+      "2aa92cada6431e75615e3fe6cb1a9082c98f777d48ae1c087c0da0e37f7b8bff",
+      "836a9c1227c6446925bee567ecfbcd4620780b4cc020c2c6019ba4b8d1295520"
+    ],
+    "rust: muda@0.20.0 | Apache-2.0 OR MIT": [
+      "859a90323b684e4618786eb5affa0454d3a14872d433f0bb7e70e8e6f05d8ad4",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: notify-rust@4.18.2 | MIT OR Apache-2.0": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "cf99298333185a1f268bde459e09bf1d6dc1028e0950ed0d87aeea5409c85a73"
+    ],
+    "rust: nu-ansi-term@0.50.3 | MIT": [
+      "b03a9c03f816ac018fcf98b7ee40a2209e9cee5b32f5a158002089857e6ed232"
+    ],
+    "rust: num-conv@0.2.2 | MIT OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "4d83b119f786daf6af23876c0861ffb53f624b6086424c511e608b2025370a2d"
+    ],
+    "rust: num-traits@0.2.19 | MIT OR Apache-2.0": [
+      "14435fbcd271e2783f721b57b7bf4f6502c1379249a4300e0e5bb774686c2d90",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: once_cell@1.21.4 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: once_cell_polyfill@1.70.2 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: open@5.4.4 | MIT": [
+      "c3ca23514163a6fe592466d3a6c4dd28ba8998dc1f012916ebf64bdb7764c1d4"
+    ],
+    "rust: option-ext@0.2.0 | MPL-2.0": [
+      "fb72181dd02473b6e42749e14362ede6ba6202540dcc2ce98299ed9051fbde61"
+    ],
+    "rust: owned_ttf_parser@0.25.1 | Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    ],
+    "rust: parking@2.2.1 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: parking_lot@0.12.5 | MIT OR Apache-2.0": [
+      "8d1f81ea4e87111d557b185d58d996e7bcb974c19c364197fffd4e814fd9b6fa",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: parking_lot_core@0.9.12 | MIT OR Apache-2.0": [
+      "8d1f81ea4e87111d557b185d58d996e7bcb974c19c364197fffd4e814fd9b6fa",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: password-hash@0.6.1 | MIT OR Apache-2.0": [
+      "167a0e9bab100a3260234ba451e1bdc8af2b9fd945fe738f25488f89827b59ff",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: pem-rfc7468@1.0.0 | Apache-2.0 OR MIT": [
+      "52e2ebc2e3f50856938311037e4c194e2409d44127ead0d61023c374a373063a",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: percent-encoding@2.3.2 | MIT OR Apache-2.0": [
+      "7a8093fb4a93f23e2bc9081b53b6187ea14a1c9303e513184726d8cdcbfa418a",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: phc@0.6.1 | Apache-2.0 OR MIT": [
+      "d9479c49b689a40d1a7b088366ef6432435fc7f7832a72f2bd6421f9d761023b",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: phf@0.13.1 | MIT": [
+      "ec5d7c32366268f1c8c110c2db8dc745dadc8f35a99a44c6ec3c7ed31b61413a"
+    ],
+    "rust: phf_shared@0.13.1 | MIT": [
+      "ec5d7c32366268f1c8c110c2db8dc745dadc8f35a99a44c6ec3c7ed31b61413a"
+    ],
+    "rust: pin-project-lite@0.2.17 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    ],
+    "rust: pkcs1@0.8.0-rc.5 | Apache-2.0 OR MIT": [
+      "52e2ebc2e3f50856938311037e4c194e2409d44127ead0d61023c374a373063a",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: pkcs8@0.11.0 | Apache-2.0 OR MIT": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "ea753cf1e3ec3e02b9f8fdb7876d2a82e881209eb54fdb0df52997e3a14e40d7"
+    ],
+    "rust: plist@1.10.1 | MIT": [
+      "5b0ae40d1a35f7ae6591a28e44771240e6a88cb03a66c9189a45b9681639b466"
+    ],
+    "rust: png@0.18.1 | MIT OR Apache-2.0": [
+      "80cdd90699e446abbe50d005e6c4de2a827a5f6dce34deacce04900c7a825ecf",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: portable-atomic@1.15.0 | Apache-2.0 OR MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    ],
+    "rust: potential_utf@0.1.6 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: powerfmt@0.2.1 | MIT OR Apache-2.0": [
+      "4b05c4b43039d82b9ef8f3fb6cbf97f8312485eb9e6546a8171b37b73e048b08",
+      "6e972f314e81b300c51ebacaddfea1799bbf661b6c65decc4db677ce49483c9e"
+    ],
+    "rust: ppv-lite86@0.2.21 | MIT OR Apache-2.0": [
+      "b2a541f10560a218c2a8b9506c3b5c7ac40d2c99e2d2845eae3c4cf16c70000f",
+      "f0a559a114200228b3a06d7d22961a7e0fc21a9c2b139a970be5830cebac8e10"
+    ],
+    "rust: pxfm@0.1.30 | BSD-3-Clause OR Apache-2.0": [
+      "2aa92cada6431e75615e3fe6cb1a9082c98f777d48ae1c087c0da0e37f7b8bff",
+      "836a9c1227c6446925bee567ecfbcd4620780b4cc020c2c6019ba4b8d1295520"
+    ],
+    "rust: quick-xml@0.42.0 | MIT": [
+      "12bfa73c9eacbe1e22c772b2cba1f5e3195ae9fafc7773f50493a3e6e306da01"
+    ],
+    "rust: rand@0.10.3 | MIT OR Apache-2.0": [
+      "cc367a7134c2b07d995a2f8dea591094a1d100e49c68513f729fdf3eaf580a21",
+      "fee4d7ce394c9161daabd2797e22d8d5ed80ea3c0f4524b242ab22582d2cc412"
+    ],
+    "rust: rand@0.9.5 | MIT OR Apache-2.0": [
+      "cc367a7134c2b07d995a2f8dea591094a1d100e49c68513f729fdf3eaf580a21",
+      "fee4d7ce394c9161daabd2797e22d8d5ed80ea3c0f4524b242ab22582d2cc412"
+    ],
+    "rust: rand_chacha@0.9.0 | MIT OR Apache-2.0": [
+      "cc367a7134c2b07d995a2f8dea591094a1d100e49c68513f729fdf3eaf580a21",
+      "fee4d7ce394c9161daabd2797e22d8d5ed80ea3c0f4524b242ab22582d2cc412"
+    ],
+    "rust: rand_core@0.10.1 | MIT OR Apache-2.0": [
+      "179c83ef07a51414e7fb13941958470bbd43c072efbe9635951ebcd7583ae5d5",
+      "704f0e5f1c8486094f9b08e23ff0955c895dcee8d7de7390beafcad46b5dc4d5"
+    ],
+    "rust: rand_core@0.9.5 | MIT OR Apache-2.0": [
+      "179c83ef07a51414e7fb13941958470bbd43c072efbe9635951ebcd7583ae5d5",
+      "cc367a7134c2b07d995a2f8dea591094a1d100e49c68513f729fdf3eaf580a21"
+    ],
+    "rust: raw-window-handle@0.6.2 | MIT OR Apache-2.0 OR Zlib": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "81976b4834c3cbdd402a84b6592c03d5c3cecfc9f904c1d8baeae55ccbadf684",
+      "aa69fda6dd940f9fd2a7dcd6154bfc6f8e17f582794baf366e81004b01cc7f85"
+    ],
+    "rust: redis@1.7.1 | BSD-3-Clause": [
+      "64707037595e912a294009fe2287c5f94bdd2dd4a26260a2e5eb5b74ab6f6232"
+    ],
+    "rust: regex-automata@0.4.18 | MIT OR Apache-2.0": [
+      "14435fbcd271e2783f721b57b7bf4f6502c1379249a4300e0e5bb774686c2d90",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: regex-syntax@0.8.11 | MIT OR Apache-2.0": [
+      "14435fbcd271e2783f721b57b7bf4f6502c1379249a4300e0e5bb774686c2d90",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: regex@1.13.1 | MIT OR Apache-2.0": [
+      "14435fbcd271e2783f721b57b7bf4f6502c1379249a4300e0e5bb774686c2d90",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: reqwest@0.13.5 | MIT OR Apache-2.0": [
+      "5c3866f31ed28362d86aa475660b5bc4d8f064188261fbbfa421fab5da09198c",
+      "bde59a7e336fcb583f03ede4e7ae63fed99f1148dcee7a7717904d76f116cb84"
+    ],
+    "rust: rfd@0.16.0 | MIT": [
+      "1a6dd9555214dc748e8b80dbfa3432092e210b3068f79c6ce763c390685e4cba"
+    ],
+    "rust: ring@0.17.14 | Apache-2.0 AND ISC": [
+      "edb9c6dbff4676b90e729ffdb6c9239076a2e01b3bb8aadf080bdc7a682296da"
+    ],
+    "rust: rsa@0.10.0-rc.19 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: rust_xlsxwriter@0.100.0 | MIT OR Apache-2.0": [
+      "3b927bfb20acd006603cec48214e6ac774c81c70d05887a74a588c7f193e577e",
+      "d48353f2ba83346dfafcde6bdfa40dd417074d6df1723f115e72656ca1421b08"
+    ],
+    "rust: rustls-native-certs@0.8.5 | Apache-2.0 OR ISC OR MIT": [
+      "29fbc81a3f88db204872696133ac1d8c23ddc227513568013c298ba37b9a3a4f",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "a3320aa8d192a02cc2c9f31ebcceb861d71b737acdff1397d0d8a49361e86e73",
+      "af6da3f3f6b4929e02f81fd890835fd6d70ffddae12a8d735c0d7f294ac5ffd7"
+    ],
+    "rust: rustls-pki-types@1.15.1 | MIT OR Apache-2.0": [
+      "430e912c26cec30cdf52f4367b6d15dd3f898d2a19db349a62a9f3095ca98a5b",
+      "c5e7f780f961f850c7ac6e80e29b6aa3e5c3a503677eb7b7a9826fc6d735eb2e"
+    ],
+    "rust: rustls-platform-verifier@0.7.1 | MIT OR Apache-2.0": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "6205904d553962d42fd62764787a5b635a1416d4b3794f4fc465ec36bfbf7ceb"
+    ],
+    "rust: rustls-webpki@0.103.16 | ISC": [
+      "3ac27594ed56fd079c95a71f8beabc498c5b997ec31e91f4a18e59a5974adb2a"
+    ],
+    "rust: rustls@0.23.46 | Apache-2.0 OR ISC OR MIT": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "a3320aa8d192a02cc2c9f31ebcceb861d71b737acdff1397d0d8a49361e86e73",
+      "af6da3f3f6b4929e02f81fd890835fd6d70ffddae12a8d735c0d7f294ac5ffd7"
+    ],
+    "rust: ryu@1.0.23 | Apache-2.0 OR BSL-1.0": [
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+      "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+    ],
+    "rust: same-file@1.0.6 | Unlicense/MIT": [
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "739620ea44ad8f99e96ea272e583b63a7d44a83a71250d7550b2544ea6b49fbf",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: schannel@0.1.30 | MIT": [
+      "1ecbb241444ad7feca24a4a99f13ffa757eef72e5f9eae08ba8d6ffb268c14fc"
+    ],
+    "rust: scopeguard@1.2.0 | MIT OR Apache-2.0": [
+      "1a6aa2616e74056910aa02ac3a764d45c1b5309eac53768153ad2119637c95cb",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: sea-query@1.0.2 | MIT OR Apache-2.0": [
+      "382b1ae2eb3b0eb5391c3c049e62c7170bd080906724f87c1c632d8a2967563d",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: secrecy@0.10.3 | Apache-2.0 OR MIT": [
+      "08c5a3f03d65dcfcfa0051c587af720c9304b2b5308ec7b60d11fd6ad6794f99",
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    ],
+    "rust: semver@1.0.28 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: serde-untagged@0.1.9 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: serde@1.0.228 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: serde_core@1.0.228 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: serde_json@1.0.157 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: serde_path_to_error@0.1.20 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: serde_spanned@1.1.2 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: serde_with@3.24.0 | MIT OR Apache-2.0": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "fdd1c2117bcf8157d1d013d0953c0a7e6e5fab73df9e36773cd77634428568eb"
+    ],
+    "rust: serialize-to-javascript@0.1.2 | MIT OR Apache-2.0": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "777eb7417541b414f0106f8bd62ba120fc9385ccf629f0aef5ce6ab617115d6f"
+    ],
+    "rust: sha1@0.11.0 | MIT OR Apache-2.0": [
+      "535a6aa345e8622e7a5cfd384e0c812d67f9c8f8f49f8b8369565fcb98c547fe",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: sha1_smol@1.0.1 | BSD-3-Clause": [
+      "f7f7242d53ebc81184772c3403964a90a28328585ba968881e13ff4c82cf34e6"
+    ],
+    "rust: sha2@0.10.9 | MIT OR Apache-2.0": [
+      "4031faf6212ee74481b2597dc84fb61568d6a732480c3efdf317f2ac83d330b4",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: sha2@0.11.1 | MIT OR Apache-2.0": [
+      "535a6aa345e8622e7a5cfd384e0c812d67f9c8f8f49f8b8369565fcb98c547fe",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: sharded-slab@0.1.7 | MIT": [
+      "23c3dce12b908f6f44f977b861bc8c40937d157c45dca8e29116ee228dd33d77"
+    ],
+    "rust: signature@3.0.0 | Apache-2.0 OR MIT": [
+      "44280199f723689a0da0ca84f71aa788fbaeb2449d79216b4f3ba4f1e87bd01b",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: simd-adler32@0.3.10 | MIT": [
+      "627eff66d6c4b984355e737e8a92b262d584865956e93a1ece6e285a083d8be9"
+    ],
+    "rust: simdutf8@0.1.5 | MIT OR Apache-2.0": [
+      "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f",
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    ],
+    "rust: siphasher@1.0.4 | MIT OR Apache-2.0": [
+      "21a2121221d2a35df2d8d333d00a61ed240446b6107092741ff996941acdc919",
+      "24e26e8fb783e2db1c502733a49f69865ea6cb6245bc13ae8429796a0f5e0a48",
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    ],
+    "rust: slab@0.4.12 | MIT": [
+      "12c7116c4425c559c9d7aed5cafbc1d4039286f17619ee2e6dd25f59728e679e"
+    ],
+    "rust: smallvec@1.16.3 | MIT OR Apache-2.0": [
+      "7f194ae45c2525a57443f7edabd392e8218109ee81a4bce70d385104c87c1a71",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: socket2@0.6.5 | MIT OR Apache-2.0": [
+      "84e1bbfebd74e4196cfa0ea5cf58e677aa24b47c6661adbb19fb07920d089d1d",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: softbuffer@0.4.8 | MIT OR Apache-2.0": [
+      "1fc3bc7f4a1b9e2f87c3d2bca91c78bf33607a79603de9b19569721ad26d12d2",
+      "f8babf2965a40be248ec6d5cefa3eb225ae37c971e85a2c17d8babe20e65d562"
+    ],
+    "rust: spin@0.9.9 | MIT": [
+      "6ac8711fb340c62ce0a4ecd463342d3fa0e8e70de697c863a2e1c0c53006003c"
+    ],
+    "rust: spki@0.8.1 | Apache-2.0 OR MIT": [
+      "d9479c49b689a40d1a7b088366ef6432435fc7f7832a72f2bd6421f9d761023b",
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4"
+    ],
+    "rust: sqlx-core@0.9.0 | MIT OR Apache-2.0": [
+      "154397a08d0cb342110281129971868cd562542d0780b0d10722788cd11a1399",
+      "72af89a828df52a9dcc42512ed64663b3b8d7961dd7a5586d44478eede82bc7a"
+    ],
+    "rust: sqlx-mysql@0.9.0 | MIT OR Apache-2.0": [
+      "154397a08d0cb342110281129971868cd562542d0780b0d10722788cd11a1399",
+      "72af89a828df52a9dcc42512ed64663b3b8d7961dd7a5586d44478eede82bc7a"
+    ],
+    "rust: sqlx-postgres@0.9.0 | MIT OR Apache-2.0": [
+      "154397a08d0cb342110281129971868cd562542d0780b0d10722788cd11a1399",
+      "72af89a828df52a9dcc42512ed64663b3b8d7961dd7a5586d44478eede82bc7a"
+    ],
+    "rust: sqlx-sqlite@0.9.0 | MIT OR Apache-2.0": [
+      "154397a08d0cb342110281129971868cd562542d0780b0d10722788cd11a1399",
+      "72af89a828df52a9dcc42512ed64663b3b8d7961dd7a5586d44478eede82bc7a"
+    ],
+    "rust: sqlx@0.9.0 | MIT OR Apache-2.0": [
+      "215ac3dd4434b7c4b4c0fb2b6bb1e7273d30815059226695a287bc7d5e858015",
+      "73167a4e1b0151033249ac05c679def97f249397924785b23e7065a67330f07d"
+    ],
+    "rust: stable_deref_trait@1.2.1 | MIT OR Apache-2.0": [
+      "5e05b024f653a5ce199e77cbbbd42fb5553562ec714b819421ed0c3e552a75d7",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: stringprep@0.1.5 | MIT/Apache-2.0": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "c881b8347510cf9ffd0dc7b931ff1bd82af0d676ee0be0e38be34859cd233ce0"
+    ],
+    "rust: strsim@0.11.1 | MIT": [
+      "8fd8980cab8977a58aecdb4c48857aa6b70a64250cc923b3eeb0ecd903c51def"
+    ],
+    "rust: strum@0.27.2 | MIT": [
+      "26da0e99dd332e7626ce0ee45de06548670992e7e321f7edaf17c0b48f126ac7"
+    ],
+    "rust: subtle@2.6.1 | BSD-3-Clause": [
+      "24fa06d8eae3c3ba93e1f863f0640ef57c8996f4bece3e14c3d29c5efb7c0089"
+    ],
+    "rust: symlink@0.1.0 | MIT/Apache-2.0": [
+      "52404bf8d9d7e9fdf723c02a79bc515a1491d6da082b795897df887f9fdc04c4",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: sync_wrapper@1.0.2 | Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    ],
+    "rust: tagptr@0.2.0 | MIT/Apache-2.0": [
+      "03e87df36088653987907ca592aad7bc4c5a456ea21676e8e7fdcffc90957626",
+      "4fe00556ac6dd3bf71a0f847d7fb232adc05c3ebd65d2c886f975eab05fed663"
+    ],
+    "rust: tao@0.37.1 | Apache-2.0": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    ],
+    "rust: tauri-plugin-dialog@2.8.1 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-plugin-fs@2.6.0 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-plugin-global-shortcut@2.4.0 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-plugin-notification@2.5.1 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-plugin-opener@2.7.0 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-plugin-single-instance@2.5.4 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "b7f455413bfe5f9d7da501a4468d4c5f866a432c325947e98cc9535e8b26cd6d"
+    ],
+    "rust: tauri-runtime-wry@2.12.2 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-runtime@2.12.2 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-utils@2.10.2 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri-winrt-notification@0.8.1 | MIT OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tauri@2.12.4 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "rust: tempfile@3.27.0 | MIT OR Apache-2.0": [
+      "7bdd5c5e8ad0c973e00ae0cc281ad93c5991cae17dcee281198a625475beb3dc",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: thiserror@2.0.21 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: thread_local@1.1.10 | MIT OR Apache-2.0": [
+      "8d1f81ea4e87111d557b185d58d996e7bcb974c19c364197fffd4e814fd9b6fa",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: time-core@0.1.9 | MIT OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "7fdbca77dec6709aaa7ce778f43f3e8c5c860302c029f989dddc141bb036c87a"
+    ],
+    "rust: time@0.3.55 | MIT OR Apache-2.0": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "7fdbca77dec6709aaa7ce778f43f3e8c5c860302c029f989dddc141bb036c87a"
+    ],
+    "rust: tinystr@0.8.4 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: tinyvec@1.13.3 | Zlib OR Apache-2.0 OR MIT": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "943f36fd309fb5ea67a82f577433f4ed3bc877e5b00f9b874e2f8b7f72bf0bdc",
+      "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3"
+    ],
+    "rust: tokio-rustls@0.26.6 | MIT OR Apache-2.0": [
+      "1b0258c48739a24ea7c8e4e45fd32862666ea416630cdae24179b2d64ef742e3",
+      "acddfb05f07ab0048f60a6080856befa9a37cd2f2e4aaef35bd3fe5cba145b62"
+    ],
+    "rust: tokio-stream@0.1.19 | MIT": [
+      "3e1bef82aa0dfee4504ad211f7e4895153e3191db6ab179f94a7e20f990a0b67"
+    ],
+    "rust: tokio-tungstenite@0.30.0 | MIT": [
+      "5c07409e7457212808b3bc8775a3aa15599017f283cb7fd317687e47e639d983"
+    ],
+    "rust: tokio-util@0.7.20 | MIT": [
+      "3e1bef82aa0dfee4504ad211f7e4895153e3191db6ab179f94a7e20f990a0b67"
+    ],
+    "rust: tokio@1.53.3 | MIT": [
+      "3e1bef82aa0dfee4504ad211f7e4895153e3191db6ab179f94a7e20f990a0b67"
+    ],
+    "rust: toml@1.1.8+spec-1.1.0 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: toml_datetime@1.1.2+spec-1.1.0 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: toml_edit@0.25.17+spec-1.1.0 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: toml_parser@1.1.5+spec-1.1.0 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: toml_writer@1.1.3+spec-1.1.0 | MIT OR Apache-2.0": [
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9",
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a"
+    ],
+    "rust: tower-http@0.6.11 | MIT": [
+      "edd4b164997f67092b618b91fa823c3143ca080c1914b3d6f9bf2071f3e47359"
+    ],
+    "rust: tower-layer@0.3.3 | MIT": [
+      "da6b30502badfa054473f2f0df66b8014e0636c1ccfe9725fc25efcde2b626ad"
+    ],
+    "rust: tower-service@0.3.3 | MIT": [
+      "da6b30502badfa054473f2f0df66b8014e0636c1ccfe9725fc25efcde2b626ad"
+    ],
+    "rust: tower@0.5.3 | MIT": [
+      "da6b30502badfa054473f2f0df66b8014e0636c1ccfe9725fc25efcde2b626ad"
+    ],
+    "rust: tracing-appender@0.2.5 | MIT": [
+      "c1e08ee9a7288bf649d6a78f6079006333df4212f5fcda85be1a0a451f71852d"
+    ],
+    "rust: tracing-core@0.1.36 | MIT": [
+      "c1e08ee9a7288bf649d6a78f6079006333df4212f5fcda85be1a0a451f71852d"
+    ],
+    "rust: tracing-serde@0.2.0 | MIT": [
+      "c1e08ee9a7288bf649d6a78f6079006333df4212f5fcda85be1a0a451f71852d"
+    ],
+    "rust: tracing-subscriber@0.3.23 | MIT": [
+      "c1e08ee9a7288bf649d6a78f6079006333df4212f5fcda85be1a0a451f71852d"
+    ],
+    "rust: tracing@0.1.44 | MIT": [
+      "c1e08ee9a7288bf649d6a78f6079006333df4212f5fcda85be1a0a451f71852d"
+    ],
+    "rust: tray-icon@0.25.1 | MIT OR Apache-2.0": [
+      "859a90323b684e4618786eb5affa0454d3a14872d433f0bb7e70e8e6f05d8ad4",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: try-lock@0.2.5 | MIT": [
+      "381f992f70f7089ddd7c450295f7a3c5e7ee776ded8771991281a6b146c5e5b9"
+    ],
+    "rust: ts-rs@12.0.1 | MIT": [],
+    "rust: ttf-parser@0.25.1 | MIT OR Apache-2.0": [
+      "0b3a181cccee1c281218857e56a4bbb3709f795f1353150002db51a8704bc1c5",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: tungstenite@0.30.0 | MIT OR Apache-2.0": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "a69edb2155ca65cd0d352e7fc1a71a53b94f222b8772cb4e06b3d7f6aaa3fe64"
+    ],
+    "rust: typed-path@0.13.0 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: typeid@1.0.3 | MIT OR Apache-2.0": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
+    ],
+    "rust: typenum@1.20.1 | MIT OR Apache-2.0": [
+      "65dc2a869ff7fe71d6c062f9f0977b0274e109e0a407fa4eea2570063902c2e7",
+      "87ebb37988efc3285a41635c6a9fd38147e1e581b5f0556a284d5ab8fa5cdd4c",
+      "db11fec9946737df39ca3898d9cd8c10ec6f6c3a884a6802b0ad0b81b4e8f23a"
+    ],
+    "rust: unicase@2.10.0 | MIT OR Apache-2.0": [
+      "05f344491a7d18e1a3188acbddf6f921284cb192e49d16391128d453000468ff",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: unicode-bidi@0.3.18 | MIT OR Apache-2.0": [
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: unicode-normalization@0.1.25 | MIT OR Apache-2.0": [
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: unicode-properties@0.1.4 | MIT/Apache-2.0": [
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: unicode-segmentation@1.13.3 | MIT OR Apache-2.0": [
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: untrusted@0.9.0 | ISC": [
+      "a1fff344297822d3e229f6943007694a29e6bede5b83349cb7c39117f4302e3c"
+    ],
+    "rust: url@2.5.8 | MIT OR Apache-2.0": [
+      "7a8093fb4a93f23e2bc9081b53b6187ea14a1c9303e513184726d8cdcbfa418a",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: urlpattern@0.6.0 | MIT": [
+      "f2459c4b106b4bee2204dde164c673160c9292d4177a5f92e0b116213c72a3b7"
+    ],
+    "rust: utf8_iter@1.0.4 | Apache-2.0 OR MIT": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b"
+    ],
+    "rust: utf8parse@0.2.2 | Apache-2.0 OR MIT": [
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+      "db2c904eb5685e69d3ea20f1f8187c8ed82b44077221fd99c4a68234739de941"
+    ],
+    "rust: uuid@1.28.0 | Apache-2.0 OR MIT": [
+      "11cd7e6caed4b2377bdc3a08deb5a565efb76f0d747cfb2e26c7f7c1f6302e54",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: walkdir@2.5.0 | Unlicense/MIT": [
+      "154c1af2b38e25e5c18613dfe352eed29b0863cb39e494007822cdeb39150ac5",
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: want@0.3.2 | MIT": [
+      "f7dfffe03f9faba8e83911d59bbf459371a0fe8d18f6c84f71d5386030fba26c"
+    ],
+    "rust: web-time@1.1.0 | MIT OR Apache-2.0": [
+      "32ae0b6c9e4c00e6df1a408331fce92676e82f5bc1b7fd43f0273a60a0eb646e",
+      "b7bb0c98ad20c5e4749a3d9c5c2ed94af7f3792b91ac5939bddb007f9c02df08"
+    ],
+    "rust: webview2-com-sys@0.39.1 | MIT": [],
+    "rust: webview2-com@0.39.1 | MIT": [],
+    "rust: whoami@2.1.3 | Apache-2.0 OR BSL-1.0 OR MIT": [
+      "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f",
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+      "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+    ],
+    "rust: winapi-util@0.1.11 | Unlicense OR MIT": [
+      "65314a6c96683f76f7495709bb0ddecb4eaa6fa244b28f23c4812ef8e5524066",
+      "739620ea44ad8f99e96ea272e583b63a7d44a83a71250d7550b2544ea6b49fbf",
+      "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83"
+    ],
+    "rust: window-vibrancy@0.8.1 | Apache-2.0 OR MIT": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "b46700117441967dccaa4f348e7d774953a3863861efe1fe86f5af8ad73fa1be"
+    ],
+    "rust: windows-collections@0.3.2 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-core@0.62.2 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-future@0.3.2 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-link@0.2.1 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-numerics@0.3.1 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-registry@0.6.1 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-result@0.4.1 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-strings@0.5.1 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-sys@0.59.0 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-sys@0.60.2 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-sys@0.61.2 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-targets@0.52.6 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-targets@0.53.5 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-threading@0.2.1 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows-version@0.1.7 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows@0.62.2 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows_x86_64_msvc@0.52.6 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: windows_x86_64_msvc@0.53.1 | MIT OR Apache-2.0": [
+      "783829b43aacb86cb8e6cedcd777210c13f2081aae94419cc7a30e112977d488",
+      "ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310"
+    ],
+    "rust: winnow@1.0.4 | MIT": [
+      "8793aa4141de4b16b6fdd5f7eb3d30e78ccd6fcb13292202f11a9050c0da7f5d"
+    ],
+    "rust: writeable@0.6.4 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: wry@0.57.0 | Apache-2.0 OR MIT": [
+      "86eb6a41ef640b92ac12ed824f287f4c41101d31ac58c85d4d37ffeaa1a8b239",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76"
+    ],
+    "rust: xxhash-rust@0.8.19 | BSL-1.0": [
+      "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+    ],
+    "rust: yoke@0.8.3 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: zerocopy@0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT": [
+      "47248d1ec833e0771ddacb65f2cf9978785f4a9976b5b0b69d1e33c60a50be55",
+      "98ed0ad9db8a72957b9c45941fe2ed31933a3beacbd193e662df483d0643a13d",
+      "a03d4daa4f46496a592dbf6734f5ee16ed52f1eb7a56ae4648d609ebf0efd0b7"
+    ],
+    "rust: zerofrom@0.1.8 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: zeroize@1.9.1 | Apache-2.0 OR MIT": [
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "836ed921bbad486c21fe437f1f565aef73cf20f242f7344eae04b01ed53a2d57"
+    ],
+    "rust: zerotrie@0.2.5 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: zerovec@0.11.8 | Unicode-3.0": [
+      "cde87abe221f413fede55ded0f17985f37b8fdc23e5f6cba9a3955437facb3ae"
+    ],
+    "rust: zip@9.4.1 | MIT": [
+      "6ac8711fb340c62ce0a4ecd463342d3fa0e8e70de697c863a2e1c0c53006003c"
+    ],
+    "rust: zlib-rs@0.6.8 | Zlib": [
+      "1a7d409d51427f4f3edeb7c0a015fc0ef0369ce4a12b9d2ae01772ab35ad1536"
+    ],
+    "rust: zmij@1.0.23 | MIT": [
+      "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
+    ],
+    "rust: zopfli@0.8.3 | Apache-2.0": [
+      "b969ab4be2f63a5d3ca347ebfef198a59ef386d94ff2e32756fc544fe7d9bc11"
+    ],
+    "vendor: calamine@0.37.0 | MIT": [
+      "12bfa73c9eacbe1e22c772b2cba1f5e3195ae9fafc7773f50493a3e6e306da01"
+    ],
+    "vendor: tauri-plugin-updater@2.13.1 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ],
+    "vendor: tauri-plugin-window-state@2.5.0 | Apache-2.0 OR MIT": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+    ]
+  },
+  "bundled": {
+    "npm: typescript@7.0.2 | Apache-2.0": {
+      "vendor/vscode-jsonrpc/License.txt": "ae00cb6006eaaa72d9b56c1d66cc8033398ec51f06add68be4e69742f9e63ea7"
+    },
+    "rust: dpi@0.1.2 | Apache-2.0 AND MIT": {
+      "LICENSE-LIBM-MIT": "e07664cb9e31644242c7c178258826374a0533c384de181cb87d17179a2dc077"
+    },
+    "rust: encoding_rs@0.8.42 | (Apache-2.0 OR MIT) AND BSD-3-Clause": {
+      "LICENSE-WHATWG": "b1d6d97b0476a82862312e776bd4f2b902fb6c53e46f28166ccd2f63b17d4f8a"
+    },
+    "rust: libsqlite3-sys@0.37.0 | MIT": {
+      "sqlcipher/LICENSE": "40fa3316ba3262118acdeab7deb6406bf42b3f3a65598b8ab4ceb25659f8db17"
+    },
+    "rust: redis@1.7.1 | BSD-3-Clause": {
+      "src/cluster_handling/async_connection/LICENSE": "79d444e866e24f36a889a60ba164a1142a35d25381c85092021b724021e56be6"
+    },
+    "rust: regex-syntax@0.8.11 | MIT OR Apache-2.0": {
+      "src/unicode_tables/LICENSE-UNICODE": "ea8df489e83b7674d5c9d50c320bec3b15d2e2eeb7a3a8879a666d91e5640c16"
+    },
+    "rust: ring@0.17.14 | Apache-2.0 AND ISC": {
+      "LICENSE-BoringSSL": "473867fcf89f75954018ee72124015779a1b9ca0d1a33328f2ddcf538690c067",
+      "LICENSE-other-bits": "07414b6c33f30acfd5e0dda512e77ddbeb9f8a37290568fd056a01a0b50244c1",
+      "src/polyfill/once_cell/LICENSE-APACHE": "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "src/polyfill/once_cell/LICENSE-MIT": "740a360e4d9c99a258a4a870097a4641af896babd62ca7ab2a2c6de4d5ada151",
+      "third_party/fiat/LICENSE": "f1954d2b51ee6ac825defdc6ee947930241269d40ad6082b9d9e758613ce7b61"
+    },
+    "rust: tracing-core@0.1.36 | MIT": {
+      "src/spin/LICENSE": "6ac8711fb340c62ce0a4ecd463342d3fa0e8e70de697c863a2e1c0c53006003c"
+    }
+  }
+}

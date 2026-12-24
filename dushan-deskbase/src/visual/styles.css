@@ -1,0 +1,13 @@
+@import "./themes/standard/theme.css";
+
+@layer components {
+  /* 标准主题的缩略图：浅色与深色各半，各放一张卡片和一条主色。 */
+  [data-theme-thumb="standard"] {
+    background:
+      linear-gradient(#ffffff 0 0) 12% 24% / 36% 26% no-repeat,
+      linear-gradient(#17181b 0 0) 12% 60% / 22% 9% no-repeat,
+      linear-gradient(#181a1e 0 0) 88% 48% / 36% 26% no-repeat,
+      linear-gradient(#e9eaee 0 0) 88% 84% / 22% 9% no-repeat,
+      linear-gradient(135deg, #f6f6f7 0 50%, #0f1012 50% 100%);
+  }
+}

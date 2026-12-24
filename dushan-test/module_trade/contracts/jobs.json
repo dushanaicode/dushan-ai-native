@@ -1,0 +1,144 @@
+{
+  "constants": {
+    "PAY_TIMEOUT_MINUTES": 15,
+    "RECONCILE_INTERVAL_MINUTES": 1,
+    "SCAN_BATCH_SIZE": 50
+  },
+  "config": {
+    "module": "system",
+    "typeCode": "TRADE_DEADLINES",
+    "typeId": "10800000010001",
+    "params": [
+      {
+        "id": "10800000030001",
+        "key": "trade.auto_receive_days",
+        "initial": 14,
+        "min": 1,
+        "max": 90
+      },
+      {
+        "id": "10800000030002",
+        "key": "trade.self_refund_days",
+        "initial": 7,
+        "min": 1,
+        "max": 90
+      }
+    ]
+  },
+  "payApp": {
+    "id": "10800000020001",
+    "appCode": "TRADE",
+    "name": "商城交易 / Trade",
+    "status": 0,
+    "version": 1
+  },
+  "source": "module_trade",
+  "parameterModel": "TradeJobParameters",
+  "seed": {
+    "status": 1,
+    "handlerParam": {},
+    "parameters": {},
+    "retryCount": 0,
+    "retryInterval": 0,
+    "monitorTimeout": 60000,
+    "revision": "seed-1",
+    "effectiveAt": "UTC_TIMESTAMP()",
+    "maxInstances": 1,
+    "timeoutSeconds": 300,
+    "retryBackoff": 1,
+    "stopAfterFailure": 0
+  },
+  "jobs": [
+    {
+      "id": "10800000050001",
+      "name": "核对交易关单 / Reconcile closed orders",
+      "key": "trade.order.reconcile",
+      "capability": "trade.order.reconcile",
+      "cron": "* * * * *",
+      "state": "WAIT_PAY",
+      "resources": {
+        "pay_app": [
+          "select"
+        ],
+        "pay_order": [
+          "select"
+        ],
+        "trade_order": [
+          "select",
+          "update"
+        ],
+        "trade_order_log": [
+          "insert",
+          "select"
+        ],
+        "product_spu": [
+          "select",
+          "update"
+        ],
+        "product_sku": [
+          "select",
+          "update"
+        ]
+      }
+    },
+    {
+      "id": "10800000050002",
+      "name": "自动确认收货 / Confirm delivery",
+      "key": "trade.order.receive",
+      "capability": "trade.order.receive",
+      "cron": "0 * * * *",
+      "state": "SHIPPED",
+      "resources": {
+        "pay_app": [
+          "select"
+        ],
+        "pay_order": [
+          "select"
+        ],
+        "trade_order": [
+          "select",
+          "update"
+        ],
+        "trade_refund": [
+          "select"
+        ],
+        "trade_order_log": [
+          "insert",
+          "select"
+        ],
+        "infra_config_type": [
+          "select"
+        ],
+        "infra_config_data": [
+          "select"
+        ]
+      }
+    }
+  ],
+  "dispatchExtension": {
+    "source": "module_pay",
+    "capability": "pay.notice.dispatch",
+    "resources": {
+      "trade_order": [
+        "select",
+        "update"
+      ],
+      "trade_refund": [
+        "select",
+        "update"
+      ],
+      "trade_order_log": [
+        "insert",
+        "select"
+      ],
+      "product_spu": [
+        "select",
+        "update"
+      ],
+      "product_sku": [
+        "select",
+        "update"
+      ]
+    }
+  }
+}

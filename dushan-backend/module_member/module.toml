@@ -1,0 +1,12 @@
+name = "member"
+package = "module_member"
+scan_roots = ["definitions.constants", "config", "dal", "service", "spi", "api", "job"]
+definitions = []
+routers = ["router:routers"]
+requires = ["framework", "system", "infra"]
+required_message_keys = []
+
+[[resource_roots]]
+path = "definitions/i18n"
+scope = "member"
+required = true

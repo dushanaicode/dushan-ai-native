@@ -1,0 +1,321 @@
+{
+  "member": {
+    "user": {
+      "not_exists": "会员用户不存在",
+      "mobile_not_exists": "手机号未注册会员",
+      "mobile_used": "修改手机失败，该手机号【{}】已经被使用",
+      "email_used": "修改邮箱失败，该邮箱【{}】已经被使用",
+      "point_not_enough": "会员积分余额不足",
+      "point_account_not_exists": "会员积分账户不存在",
+      "point_frozen_not_enough": "会员冻结积分不足",
+      "avatar_invalid": "头像必须是本系统上传的图片，请重新上传",
+      "mobile_deletion_pending": "该会员已申请注销，请先撤销注销申请再修改手机号",
+      "query_limit": "单次最多查询 {} 个会员编号",
+      "groups_missing": "会员关联分组不存在：group_ids={}",
+      "tags_missing": "会员关联标签不存在：tag_ids={}",
+      "levels_missing": "会员关联等级不存在：level_ids={}",
+      "group_missing": "会员关联分组不存在：group_id={}",
+      "level_missing": "会员关联等级不存在：level_id={}",
+      "old_mobile_code_required": "原手机验证码不能为空"
+    },
+    "auth": {
+      "login_bad_credentials": "登录失败，手机号或密码不正确",
+      "login_user_disabled": "登录失败，会员账号已被禁用",
+      "login_captcha_code_error": "验证码校验失败",
+      "login_locked": "账号已临时锁定，请 {} 分钟后再试",
+      "social_user_not_found": "登录失败，解析不到三方登录信息",
+      "mobile_used": "该手机号已被其他会员绑定",
+      "sms_scene_not_allowed": "当前入口不支持该短信场景",
+      "reset_code_invalid": "验证码错误或已失效",
+      "terminal_invalid": "terminal 请求头缺失或无效"
+    },
+    "address": {
+      "not_exists": "会员收件地址不存在",
+      "multiple_defaults": "会员存在多条默认收件地址冲突：user_id={}",
+      "default_conflict": "会员默认收件地址不唯一：user_id={}"
+    },
+    "tag": {
+      "not_exists": "会员标签不存在",
+      "name_exists": "会员标签名称已存在",
+      "has_user": "会员标签下存在会员，无法删除"
+    },
+    "point_record": {
+      "biz_not_support": "会员积分记录业务类型不支持",
+      "balance_out_of_range": "积分余额或累计获得积分超出允许范围",
+      "spent_out_of_range": "累计使用积分超出允许范围",
+      "deduction_mismatch": "会员积分账本不平：待扣减 {} 仍有 {} 未能匹配有效批次",
+      "balance_mismatch": "会员积分账本不平：可用批次之和 {} 与账户余额 {} 不一致",
+      "expiration_mismatch": "会员积分账本不平：待过期 {} 超过账户余额 {}",
+      "expired_out_of_range": "累计过期积分超出允许范围",
+      "expiration_conflict": "会员积分过期核销失败，账户余额状态冲突",
+      "duplicate_reference": "积分业务键存在冲突记录：biz_type={} biz_id={}",
+      "reference_conflict": "积分业务键载荷冲突：biz_type={} biz_id={} 已存在 user_id={} action={} point={}，与本次 user_id={} action={} point={} 不一致",
+      "adjustment_conflict": "调账业务键存在冲突记录：biz_id={}",
+      "adjustment_reused": "调账业务键已归属其他会员，不能复用：biz_id={}"
+    },
+    "sign_in_config": {
+      "not_exists": "签到天数规则不存在",
+      "exists": "签到天数规则已存在"
+    },
+    "sign_in_record": {
+      "today_exists": "今日已签到，请勿重复签到"
+    },
+    "level": {
+      "not_exists": "会员等级不存在",
+      "name_exists": "会员等级名称【{}】已被使用",
+      "value_exists": "会员等级值【{}】已被【{}】使用",
+      "experience_min": "升级经验必须大于上一个等级【{}】设置的升级经验【{}】",
+      "experience_max": "升级经验必须小于下一个等级【{}】设置的升级经验【{}】",
+      "has_user": "会员等级下存在会员，无法删除",
+      "invalid_icon": "等级图标必须是本系统已登记的公开图片",
+      "invalid_background": "等级背景图必须是本系统已登记的公开图片",
+      "disabled": "会员等级已禁用，无法分配给会员",
+      "threshold_conflict": "会员等级配置存在冲突：等级 {}({}) 与 {}({})"
+    },
+    "level_record": {
+      "not_exists": "会员等级记录不存在"
+    },
+    "experience": {
+      "biz_not_support": "会员经验业务类型不支持",
+      "reference_conflict": "经验业务键冲突：biz_type={} biz_id={} 原变动 {} 与本次 {} 不一致",
+      "total_out_of_range": "会员总经验超出允许范围"
+    },
+    "experience_record": {
+      "not_exists": "会员经验记录不存在"
+    },
+    "group": {
+      "not_exists": "会员分组不存在",
+      "has_user": "会员分组下存在会员，无法删除",
+      "name_exists": "会员分组名称已存在",
+      "disabled": "会员分组已禁用，无法分配给会员"
+    },
+    "profile_index": {
+      "not_exists": "画像指标定义不存在",
+      "code_exists": "画像指标代码已存在",
+      "id_not_allowed": "新增画像指标不能指定编号",
+      "id_required": "修改画像指标必须指定编号"
+    },
+    "identity": {
+      "type_not_support": "身份凭证类型不支持",
+      "already_bound": "该身份凭证已被其他会员绑定",
+      "not_exists": "身份凭证不存在",
+      "user_mismatch": "身份凭证不属于当前会员",
+      "missing_local_identity": "社交绑定与本地身份凭证不一致，缺少对应本地身份记录"
+    },
+    "segment": {
+      "not_exists": "会员分群不存在",
+      "name_exists": "会员分群名称已存在",
+      "rule_invalid": "会员分群规则不合法",
+      "id_not_allowed": "新增会员分群不能指定编号",
+      "id_required": "修改会员分群必须指定编号"
+    },
+    "config": {
+      "conflict": "会员配置已更新，请刷新后重试",
+      "days_overflow": "固定天数积分过期配置超出可计算日期范围",
+      "months_overflow": "固定月数积分过期配置超出可计算日期范围",
+      "days_positive": "固定天数积分过期配置要求过期天数必须为正整数",
+      "expiration_overflow": "积分过期时间超出可计算日期范围",
+      "months_positive": "固定月数积分过期配置要求过期月数必须为正整数",
+      "unsupported_policy": "不支持的积分过期策略：{}"
+    }
+  },
+  "menu": {
+    "group": {
+      "/member": "会员管理"
+    },
+    "page": {
+      "MemberUser": "会员列表",
+      "MemberGroup": "会员分组",
+      "MemberTag": "会员标签",
+      "MemberLevel": "会员等级",
+      "MemberLevelRecord": "等级记录",
+      "MemberExperienceRecord": "经验记录",
+      "MemberConfig": "会员设置",
+      "MemberPointRecord": "积分记录",
+      "MemberSignInConfig": "签到规则",
+      "MemberSignInRecord": "签到记录",
+      "MemberProfileIndex": "画像指标",
+      "MemberSegment": "会员分群"
+    },
+    "action": {
+      "member:user:query": "会员查询",
+      "member:user:update": "会员修改",
+      "member:user:update-level": "调整等级",
+      "member:user:update-point": "调整积分",
+      "member:group:query": "分组查询",
+      "member:group:create": "分组新增",
+      "member:group:update": "分组修改",
+      "member:group:delete": "分组删除",
+      "member:tag:query": "标签查询",
+      "member:tag:create": "标签新增",
+      "member:tag:update": "标签修改",
+      "member:tag:delete": "标签删除",
+      "member:level:query": "等级查询",
+      "member:level:create": "等级新增",
+      "member:level:update": "等级修改",
+      "member:level:delete": "等级删除",
+      "member:level-record:query": "等级记录查询",
+      "member:experience-record:query": "经验记录查询",
+      "member:config:query": "设置查询",
+      "member:config:save": "设置保存",
+      "member:point-record:query": "积分记录查询",
+      "member:sign-in-config:query": "签到规则查询",
+      "member:sign-in-config:create": "签到规则新增",
+      "member:sign-in-config:update": "签到规则修改",
+      "member:sign-in-config:delete": "签到规则删除",
+      "member:sign-in-record:query": "签到记录查询",
+      "member:profile-index:query": "指标查询",
+      "member:profile-index:create": "指标新增",
+      "member:profile-index:update": "指标修改",
+      "member:profile-index:delete": "指标删除",
+      "member:segment:query": "分群查询",
+      "member:segment:create": "分群新增",
+      "member:segment:update": "分群修改",
+      "member:segment:delete": "分群删除"
+    }
+  },
+  "dict_type": {
+    "member_experience_biz_type": "会员经验业务类型",
+    "member_point_biz_type": "会员积分业务类型",
+    "member_point_action": "积分流水动作",
+    "member_point_expire_type": "积分过期策略",
+    "member_identity_type": "会员登录凭证类型",
+    "member_profile_index_category": "画像指标分类",
+    "member_profile_index_data_type": "画像指标数据类型",
+    "terminal": "终端类型"
+  },
+  "dict_label": {
+    "member_experience_biz_type": {
+      "0": "管理员调整",
+      "1": "邀新奖励",
+      "4": "签到奖励",
+      "5": "抽奖奖励",
+      "11": "下单奖励",
+      "12": "下单退款"
+    },
+    "member_point_biz_type": {
+      "1": "签到",
+      "2": "管理员修改",
+      "11": "订单积分抵扣",
+      "12": "订单积分抵扣退还",
+      "13": "订单积分奖励",
+      "14": "订单积分奖励退还",
+      "21": "积分过期"
+    },
+    "member_point_action": {
+      "1": "获取",
+      "2": "扣减",
+      "3": "过期",
+      "4": "冻结",
+      "5": "解冻"
+    },
+    "member_point_expire_type": {
+      "0": "永不过期",
+      "1": "固定天数",
+      "2": "固定月数",
+      "3": "年底清零"
+    },
+    "member_identity_type": {
+      "1": "手机号",
+      "2": "邮箱",
+      "3": "用户名",
+      "4": "微信",
+      "5": "社交三方"
+    },
+    "member_profile_index_category": {
+      "basic": "基础属性",
+      "behavior": "行为指标",
+      "asset": "资产指标",
+      "custom": "自定义指标"
+    },
+    "member_profile_index_data_type": {
+      "string": "文本",
+      "number": "数值",
+      "boolean": "布尔",
+      "date": "日期",
+      "array": "数组"
+    },
+    "terminal": {
+      "0": "未知",
+      "10": "微信小程序",
+      "11": "微信公众号",
+      "20": "H5 网页",
+      "31": "手机 App",
+      "40": "桌面端"
+    }
+  },
+  "validation": {
+    "member": {
+      "config_original_mismatch": "会员配置变更字段与原值不匹配",
+      "expiry_pair": "积分过期策略和数值必须同时提交",
+      "expiry_policy": "积分过期策略不在允许范围内",
+      "integer_required": "整数字段不能使用布尔值",
+      "expiry_days": "固定天数过期策略的过期天数必须在 1 到 36500 之间",
+      "expiry_months": "固定月数过期策略的过期月数必须在 1 到 1200 之间",
+      "expiry_zero": "永不过期或年底清零策略的过期数值必须为 0",
+      "group_name_required": "分组名称不能为空白",
+      "invalid_status": "状态不在允许范围内",
+      "experience_source": "经验业务类型不在允许范围内",
+      "business_type_boolean": "业务类型不能使用布尔值",
+      "status_boolean": "状态不能使用布尔值",
+      "level_name_required": "等级名称不能为空白",
+      "point_source": "积分业务类型不在允许范围内",
+      "point_action": "积分动作不在允许范围内",
+      "enum_boolean": "枚举字段不能使用布尔值",
+      "metric_category": "指标分类不在允许范围内",
+      "data_type": "数据类型不在允许范围内",
+      "metric_code_required": "指标编码不能为空",
+      "metric_name_required": "指标名称不能为空",
+      "source_type_required": "数据来源类型不能为空",
+      "segment_name_required": "分群名称不能为空",
+      "check_in_reward": "签到奖励积分和经验不能同时为 0",
+      "check_in_days_boolean": "签到天数不能使用布尔值",
+      "check_in_range": "开始签到日期不能晚于结束签到日期",
+      "tag_name_required": "标签名称不能为空白",
+      "duplicate_members": "会员用户编号不能重复",
+      "duplicate_tags": "标签编号不能重复",
+      "tag_action": "操作类型不在允许范围内",
+      "adjustment_id_required": "调账业务键不能为空白",
+      "reason_required": "修改原因不能为空",
+      "zero_points": "变动积分不能为 0",
+      "invalid_mobile": "手机号格式不正确",
+      "invalid_email": "邮箱格式不正确",
+      "invalid_gender": "性别不在允许范围内",
+      "update_required": "至少需要提供一个待更新字段",
+      "status_required": "状态不能为空",
+      "nickname_required": "会员昵称不能为空",
+      "null_tags": "会员标签不能为 null，未修改请省略字段，清空请传空数组",
+      "recipient_required": "收件人名称不能为空白",
+      "mobile_required": "手机号不能为空",
+      "address_required": "收件详细地址不能为空白",
+      "captcha_required": "验证码不能为空",
+      "password_required": "密码不能为空",
+      "client_required": "客户端ID不能为空",
+      "password_length": "密码必须为 1 到 72 个 UTF-8 字节",
+      "invalid_social_type": "社交平台类型不正确",
+      "authorization_code_required": "授权码不能为空",
+      "authorization_state_required": "授权 state 不能为空",
+      "social_binding_pair": "绑定社交账号时必须同时提供授权码与 state",
+      "sms_scene_required": "发送场景不能为空",
+      "invalid_sms_scene": "短信场景必须在指定范围 {{values}}",
+      "member_sms_scene": "已登录入口仅允许修改手机、修改密码或注销账号短信场景",
+      "sms_code_required": "手机短信验证码不能为空",
+      "public_sms_scene": "公开入口仅允许会员登录或忘记密码短信场景",
+      "public_validation_scene": "公开预校验入口仅允许会员登录或忘记密码短信场景",
+      "social_type_range": "社交平台类型不在允许范围内",
+      "redirect_required": "重定向地址不能为空",
+      "social_type_required": "社交平台类型不能为空",
+      "unsupported_social_type": "社交平台类型必须在指定范围 {{values}}",
+      "state_required": "state 不能为空",
+      "signature_url_required": "签名 URL 不能为空",
+      "signature_url_invalid": "签名 URL 格式不正确",
+      "openid_required": "社交用户的 openid 不能为空",
+      "new_password_required": "新密码不能为空",
+      "code_required": "手机验证码不能为空",
+      "code_length": "手机验证码长度为 4-6 位",
+      "code_digits": "手机验证码必须都是数字",
+      "old_code_length": "原手机验证码长度为 4-6 位",
+      "old_code_digits": "原手机验证码必须都是数字"
+    }
+  }
+}

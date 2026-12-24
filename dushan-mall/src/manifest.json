@@ -1,0 +1,16 @@
+{
+  "name": "渡山商城",
+  "appid": "",
+  "versionName": "0.1.0",
+  "versionCode": "10",
+  "vueVersion": "3",
+  "h5": {
+    "router": { "mode": "hash" }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "darkmode": true,
+    "themeLocation": "theme.json",
+    "setting": { "urlCheck": true, "es6": true, "minified": true }
+  }
+}

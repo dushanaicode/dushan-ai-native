@@ -1,0 +1,8 @@
+{
+  "mysql/server/0001_create_server_connection.sql": "172dcea4b159c691d5723c46f280172f26141193040739ab849d345a50211df4",
+  "mysql/server/0002_add_server_connection_user_id.sql": "15a8ccae7136662d9c81a578093a17d6fdc6a3f4e34bc6516961efc9b258b2d8",
+  "postgres/server/0001_create_server_connection.sql": "30cf630b7be6302ac13af557f909155aae71e2c2a46e268b8e31bec2806112cd",
+  "postgres/server/0002_add_server_connection_user_id.sql": "351e9b6df751818078b1a9dedcde65167e04e1f14b4c54b565021331dfeb5f41",
+  "sqlite/server/0001_create_server_connection.sql": "41785abe1e91438ba0897689634e7040c7acc47c178cb95d366045dd70e21908",
+  "sqlite/server/0002_add_server_connection_user_id.sql": "351e9b6df751818078b1a9dedcde65167e04e1f14b4c54b565021331dfeb5f41"
+}

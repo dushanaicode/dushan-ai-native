@@ -1,0 +1,107 @@
+name: 缺陷报告（Bug Report）
+description: 报告可复现的程序缺陷或异常行为
+title: "[Bug]: "
+labels:
+  - "type:bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交前请务必确认：**
+        - **安全漏洞请勿发公开 Issue**：请通过仓库 Security 页的 **Report a vulnerability** 私密报告（仓库公开并开启该功能后可用），详见仓库根目录 `SECURITY.md`。
+        - **严禁提交敏感材料**：请勿在任何字段、日志或截图中粘贴真实密钥、访问令牌、私钥、个人信息、内网地址或生产数据。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属模块
+      description: 请选择问题主要发生的子项目或区域
+      options:
+        - dushan-backend（后端）
+        - dushan-frontend（Web 管理端）
+        - dushan-deskbase（桌面客户端）
+        - docker（容器部署与初始化）
+        - dushan-test（测试工具链）
+        - 其他 / 文档与治理
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本或提交号
+      description: 请填写版本号（如 v0.1.0）或 `git rev-parse --short HEAD` 的输出
+      placeholder: "v0.1.0 / commit abc1234"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: database
+    attributes:
+      label: 数据库类型（如涉及后端或部署）
+      options:
+        - 不涉及
+        - MySQL
+        - PostgreSQL
+        - TiDB
+        - OceanBase
+        - openGauss
+        - Kingbase（人大金仓）
+        - DM（达梦）
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 请填写操作系统、Python / Node.js / pnpm / Rust / 浏览器版本。DeskBase 问题可附“设置 → 关于 → 复制诊断信息”的脱敏文本（切勿粘贴未脱敏路径或凭据）。
+      placeholder: |
+        - 操作系统：
+        - 运行时版本：
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 请提供清晰、最小的复现步骤
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_and_actual
+    attributes:
+      label: 预期行为与实际行为
+      description: 说明你预期的结果以及实际发生的现象
+      placeholder: |
+        - 预期行为：
+        - 实际行为：
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏后的错误日志或补充信息
+      description: 仅粘贴完成脱敏的最小报错片段。切勿贴出密钥、令牌、私钥、个人信息、内网地址或生产库内容。
+      placeholder: "请粘贴脱敏后的报错片段（可选）"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我确认本问题不属于安全漏洞（安全漏洞请走私密报告）。
+          required: true
+        - label: 我已脱敏全部文字、日志与截图，不含密钥、令牌、私钥、个人信息或内网地址。
+          required: true
+        - label: 我已搜索既有 Issue 确认非重复提交，并同意遵守行为准则（CODE_OF_CONDUCT.md）。
+          required: true

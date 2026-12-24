@@ -1,0 +1,196 @@
+[
+  {
+    "method": "GET",
+    "path": "/app-api/pay/order/page",
+    "permissions": [],
+    "requestModel": "PayPageReqVO",
+    "responseModel": "PayPageRespVO[PayOrderRespVO]",
+    "request": {
+      "page": 1,
+      "pageSize": 10
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "9223372036854775805",
+            "subject": "课程报名",
+            "amountFen": 12345,
+            "currency": "CNY",
+            "state": "OPEN",
+            "expiresAt": "2026-12-20T11:15:00",
+            "paidAt": null,
+            "version": 1,
+            "products": [
+              "MOCK"
+            ],
+            "attemptId": null,
+            "attemptState": null,
+            "product": null,
+            "canSubmit": true,
+            "canClose": true,
+            "reviewRequired": false,
+            "refundId": null
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/app-api/pay/order/get",
+    "permissions": [],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayOrderRespVO",
+    "request": {
+      "id": "9223372036854775805"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775805",
+        "subject": "课程报名",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "OPEN",
+        "expiresAt": "2026-12-20T11:15:00",
+        "paidAt": null,
+        "version": 2,
+        "products": [],
+        "attemptId": "9223372036854775804",
+        "attemptState": "WAITING",
+        "product": "MOCK",
+        "canSubmit": false,
+        "canClose": true,
+        "reviewRequired": false,
+        "refundId": null
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/app-api/pay/order/submit",
+    "permissions": [],
+    "requestModel": "PaySubmitReqVO",
+    "responseModel": "PaySubmitRespVO",
+    "request": {
+      "orderId": "9223372036854775805",
+      "product": "MOCK",
+      "requestKey": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "version": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "orderId": "9223372036854775805",
+        "attemptId": "9223372036854775804",
+        "product": "MOCK",
+        "state": "OPEN",
+        "attemptState": "WAITING",
+        "version": 2,
+        "expiresAt": "2026-12-20T11:15:00",
+        "action": "MOCK",
+        "payload": "mockpay:9223372036854775804"
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/app-api/pay/order/sync",
+    "permissions": [],
+    "requestModel": "PayVersionReqVO",
+    "responseModel": "PayOrderRespVO",
+    "request": {
+      "id": "9223372036854775805",
+      "version": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775805",
+        "subject": "课程报名",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "PAID",
+        "expiresAt": "2026-12-20T11:15:00",
+        "paidAt": "2026-12-20T11:03:00",
+        "version": 3,
+        "products": [],
+        "attemptId": "9223372036854775804",
+        "attemptState": "PAID",
+        "product": "MOCK",
+        "canSubmit": false,
+        "canClose": false,
+        "reviewRequired": false,
+        "refundId": null
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/app-api/pay/order/close",
+    "permissions": [],
+    "requestModel": "PayVersionReqVO",
+    "responseModel": "PayOrderRespVO",
+    "request": {
+      "id": "9223372036854775805",
+      "version": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775805",
+        "subject": "课程报名",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "CLOSED",
+        "expiresAt": "2026-12-20T11:15:00",
+        "paidAt": null,
+        "version": 2,
+        "products": [],
+        "attemptId": null,
+        "attemptState": null,
+        "product": null,
+        "canSubmit": false,
+        "canClose": false,
+        "reviewRequired": false,
+        "refundId": null
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/app-api/pay/refund/get",
+    "permissions": [],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayRefundRespVO",
+    "request": {
+      "id": "9223372036854775803"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775803",
+        "orderId": "9223372036854775805",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "SUCCESS",
+        "refundedAt": "2026-12-20T11:04:00"
+      },
+      "error": null
+    }
+  }
+]

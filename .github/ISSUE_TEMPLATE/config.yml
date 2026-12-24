@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞报告（私密通道）
+    url: https://github.com/dushanaicode/dushan-ai-native/security/advisories/new
+    about: 安全问题请勿发公开 Issue。请通过 GitHub 私密漏洞报告提交（仓库公开并开启 Private vulnerability reporting 后可用），详见仓库根目录 SECURITY.md。
+  - name: 使用问答与讨论（GitHub Discussions）
+    url: https://github.com/dushanaicode/dushan-ai-native/discussions
+    about: 部署咨询、使用问题和开放性讨论请前往 GitHub Discussions（公开且启用后可用）。报告缺陷或提出功能建议可直接提交 Issue。
+  - name: MIT 许可证
+    url: https://github.com/dushanaicode/dushan-ai-native/blob/main/LICENSE
+    about: 查看仓库根目录 LICENSE 中的 MIT 许可全文。

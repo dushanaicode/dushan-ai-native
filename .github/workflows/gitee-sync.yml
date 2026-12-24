@@ -1,0 +1,484 @@
+name: Sync to Gitee
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+    branches:
+      - main
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Approved ref to mirror: main or vX.Y.Z'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  # Required to verify completed successful CI push runs and required CI jobs.
+  actions: read
+
+concurrency:
+  group: gitee-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Mirror verified ref to Gitee
+    if: >-
+      github.repository == 'dushanaicode/dushan-ai-native' &&
+      vars.GITEE_MIRROR_ENABLED == 'true' &&
+      (
+        (
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+          github.event.workflow_run.status == 'completed' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == 'dushanaicode/dushan-ai-native'
+        ) ||
+        (
+          github.event_name == 'push' &&
+          github.event.deleted != true &&
+          startsWith(github.ref, 'refs/tags/v')
+        ) ||
+        github.event_name == 'workflow_dispatch'
+      )
+    runs-on: ubuntu-latest
+    environment: gitee-mirror
+    timeout-minutes: 20
+    steps:
+      - name: Push verified ref to Gitee
+        id: mirror-ref
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_API_URL: ${{ github.api_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_EVENT_AFTER: ${{ github.event.after }}
+          GITHUB_EVENT_DELETED: ${{ github.event.deleted }}
+          WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_RUN_NAME: ${{ github.event.workflow_run.name }}
+          WORKFLOW_RUN_PATH: ${{ github.event.workflow_run.path }}
+          WORKFLOW_RUN_STATUS: ${{ github.event.workflow_run.status }}
+          WORKFLOW_RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          WORKFLOW_RUN_EVENT: ${{ github.event.workflow_run.event }}
+          WORKFLOW_RUN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WORKFLOW_RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WORKFLOW_RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          DISPATCH_REF: ${{ inputs.ref }}
+          GITEE_MIRROR_ENABLED: ${{ vars.GITEE_MIRROR_ENABLED }}
+          GITEE_SSH_PRIVATE_KEY: ${{ secrets.GITEE_SSH_PRIVATE_KEY }}
+          SOURCE_REMOTE_URL: https://github.com/dushanaicode/dushan-ai-native.git
+          TARGET_REMOTE_URL: git@gitee.com:dushan-ai/dushan-ai-native.git
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+
+          if [[ "${GITEE_MIRROR_ENABLED:-}" != "true" ]]; then
+            echo "Gitee mirror is disabled (GITEE_MIRROR_ENABLED != 'true'); skipping with zero writes."
+            exit 0
+          fi
+
+          if [[ "${GITHUB_REPOSITORY}" != "dushanaicode/dushan-ai-native" ]]; then
+            echo "::error::Unexpected repository: ${GITHUB_REPOSITORY}" >&2
+            exit 1
+          fi
+
+          if [[ -z "${GITEE_SSH_PRIVATE_KEY}" ]]; then
+            echo "::error::Missing GITEE_SSH_PRIVATE_KEY" >&2
+            exit 1
+          fi
+
+          if [[ -z "${SOURCE_REMOTE_URL}" || -z "${TARGET_REMOTE_URL}" ]]; then
+            echo "::error::SOURCE_REMOTE_URL and TARGET_REMOTE_URL must be set" >&2
+            exit 1
+          fi
+
+          ZERO_SHA="0000000000000000000000000000000000000000"
+          SEMVER_TAG_REGEX='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+
+          validate_sha() {
+            local label="$1"
+            local value="$2"
+            if [[ ! "$value" =~ ^[0-9a-f]{40}$ || "$value" == "$ZERO_SHA" ]]; then
+              echo "::error::Invalid ${label} SHA: ${value}" >&2
+              exit 1
+            fi
+          }
+
+          TARGET_REF=""
+          REF_KIND=""
+          EXPECTED_COMMIT_SHA=""
+          EXPECTED_RUN_ID=""
+          EXPECTED_EVENT_AFTER=""
+          EXPECTED_EVENT_SHA=""
+
+          case "${GITHUB_EVENT_NAME}" in
+            workflow_run)
+              if [[ "${WORKFLOW_RUN_NAME}" != "CI" || "${WORKFLOW_RUN_PATH}" != ".github/workflows/ci.yml" ]]; then
+                echo "::error::Only CI workflow runs are accepted (name=${WORKFLOW_RUN_NAME}, path=${WORKFLOW_RUN_PATH})" >&2
+                exit 1
+              fi
+              if [[ "${WORKFLOW_RUN_STATUS}" != "completed" ]]; then
+                echo "::error::CI workflow run has not completed (status=${WORKFLOW_RUN_STATUS})" >&2
+                exit 1
+              fi
+              if [[ "${WORKFLOW_RUN_CONCLUSION}" != "success" ]]; then
+                echo "::error::CI workflow run did not succeed (conclusion=${WORKFLOW_RUN_CONCLUSION})" >&2
+                exit 1
+              fi
+              if [[ "${WORKFLOW_RUN_EVENT}" != "push" ]]; then
+                echo "::error::CI workflow run event must be push (event=${WORKFLOW_RUN_EVENT})" >&2
+                exit 1
+              fi
+              if [[ "${WORKFLOW_RUN_HEAD_BRANCH}" != "main" ]]; then
+                echo "::error::CI workflow run branch must be main (branch=${WORKFLOW_RUN_HEAD_BRANCH})" >&2
+                exit 1
+              fi
+              if [[ "${WORKFLOW_RUN_HEAD_REPO}" != "dushanaicode/dushan-ai-native" ]]; then
+                echo "::error::CI workflow run repository mismatch (${WORKFLOW_RUN_HEAD_REPO})" >&2
+                exit 1
+              fi
+              if [[ ! "${WORKFLOW_RUN_ID}" =~ ^[1-9][0-9]*$ ]]; then
+                echo "::error::Invalid workflow_run.id: ${WORKFLOW_RUN_ID}" >&2
+                exit 1
+              fi
+              validate_sha "workflow_run.head_sha" "${WORKFLOW_RUN_HEAD_SHA}"
+              TARGET_REF="refs/heads/main"
+              REF_KIND="branch"
+              EXPECTED_COMMIT_SHA="${WORKFLOW_RUN_HEAD_SHA}"
+              EXPECTED_RUN_ID="${WORKFLOW_RUN_ID}"
+              ;;
+
+            push)
+              if [[ "${GITHUB_EVENT_DELETED}" == "true" ]]; then
+                echo "::error::Ref deletion events are not mirrored" >&2
+                exit 1
+              fi
+              if [[ "${GITHUB_REF}" != refs/tags/* ]]; then
+                echo "::error::Push trigger only accepts approved version tags (got ${GITHUB_REF})" >&2
+                exit 1
+              fi
+              tag_name="${GITHUB_REF#refs/tags/}"
+              if [[ ! "$tag_name" =~ $SEMVER_TAG_REGEX ]]; then
+                echo "::error::Tag '${tag_name}' does not match approved vX.Y.Z format" >&2
+                exit 1
+              fi
+              validate_sha "github.event.after" "${GITHUB_EVENT_AFTER}"
+              validate_sha "github.sha" "${GITHUB_SHA}"
+              TARGET_REF="refs/tags/${tag_name}"
+              REF_KIND="tag"
+              EXPECTED_EVENT_AFTER="${GITHUB_EVENT_AFTER}"
+              EXPECTED_EVENT_SHA="${GITHUB_SHA}"
+              ;;
+
+            workflow_dispatch)
+              if [[ "${DISPATCH_REF}" == "main" ]]; then
+                TARGET_REF="refs/heads/main"
+                REF_KIND="branch"
+              elif [[ "${DISPATCH_REF}" =~ $SEMVER_TAG_REGEX ]]; then
+                TARGET_REF="refs/tags/${DISPATCH_REF}"
+                REF_KIND="tag"
+              else
+                echo "::error::Manual mirror ref must be 'main' or 'vX.Y.Z' (got '${DISPATCH_REF}')" >&2
+                exit 1
+              fi
+              ;;
+
+            *)
+              echo "::error::Unsupported trigger event: ${GITHUB_EVENT_NAME}" >&2
+              exit 1
+              ;;
+          esac
+
+          BASE_TMP="$PWD/Temp/gitee-sync"
+          mkdir -p "$BASE_TMP"
+          RUN_DIR="$(mktemp -d "$BASE_TMP/run.XXXXXX")"
+          export TMPDIR="$RUN_DIR"
+          export TEMP="$RUN_DIR"
+          export TMP="$RUN_DIR"
+          trap 'rm -rf "$RUN_DIR"' EXIT
+
+          printf '%s\n' "$GITEE_SSH_PRIVATE_KEY" > "$RUN_DIR/key"
+          chmod 600 "$RUN_DIR/key"
+          printf '%s\n' 'gitee.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKxHSJ7084RmkJ4YdEi5tngynE8aZe2uEoVVsB/OvYN' > "$RUN_DIR/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i '$RUN_DIR/key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$RUN_DIR/known_hosts'"
+
+          declare -a GIT_AUTH_ARGS=()
+          if [[ "$SOURCE_REMOTE_URL" == https://github.com/* ]]; then
+            if [[ -z "${GITHUB_TOKEN}" ]]; then
+              echo "::error::Missing GITHUB_TOKEN for GitHub source access" >&2
+              exit 1
+            fi
+            AUTH_HEADER="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+            GIT_AUTH_ARGS=(-c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}")
+          fi
+
+          resolve_live_source_ref() {
+            local lines
+            lines="$(git "${GIT_AUTH_ARGS[@]}" ls-remote "$SOURCE_REMOTE_URL" "$TARGET_REF" "${TARGET_REF}^{}")"
+            LIVE_REF_SHA=""
+            LIVE_PEELED_SHA=""
+            while IFS=$'\t' read -r sha ref_name; do
+              if [[ "$ref_name" == "$TARGET_REF" ]]; then
+                LIVE_REF_SHA="$sha"
+              elif [[ "$ref_name" == "${TARGET_REF}^{}" ]]; then
+                LIVE_PEELED_SHA="$sha"
+              fi
+            done <<< "$lines"
+            if [[ -z "$LIVE_REF_SHA" ]]; then
+              echo "::error::Source ref '${TARGET_REF}' does not exist on ${SOURCE_REMOTE_URL}" >&2
+              exit 1
+            fi
+            validate_sha "live source ref" "$LIVE_REF_SHA"
+            if [[ -n "$LIVE_PEELED_SHA" ]]; then
+              validate_sha "live peeled commit" "$LIVE_PEELED_SHA"
+              LIVE_COMMIT_SHA="$LIVE_PEELED_SHA"
+            else
+              LIVE_COMMIT_SHA="$LIVE_REF_SHA"
+            fi
+          }
+
+          REPO_DIR="$RUN_DIR/repository.git"
+          git init --bare "$REPO_DIR" >/dev/null
+          LOCAL_STAGE_REF="refs/mirror-stage/target"
+          git -C "$REPO_DIR" "${GIT_AUTH_ARGS[@]}" fetch --no-tags "$SOURCE_REMOTE_URL" "${TARGET_REF}:${LOCAL_STAGE_REF}"
+
+          FETCHED_REF_SHA="$(git -C "$REPO_DIR" rev-parse --verify "$LOCAL_STAGE_REF")"
+          FETCHED_COMMIT_SHA="$(git -C "$REPO_DIR" rev-parse --verify "${LOCAL_STAGE_REF}^{commit}")"
+          validate_sha "fetched ref" "$FETCHED_REF_SHA"
+          validate_sha "fetched commit" "$FETCHED_COMMIT_SHA"
+
+          if [[ "$REF_KIND" == "branch" && "$FETCHED_REF_SHA" != "$FETCHED_COMMIT_SHA" ]]; then
+            echo "::error::Branch ref '${TARGET_REF}' must point directly to a commit" >&2
+            exit 1
+          fi
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            if [[ "$FETCHED_COMMIT_SHA" != "$EXPECTED_COMMIT_SHA" ]]; then
+              echo "::error::Concurrent change detected: source ${TARGET_REF} is at ${FETCHED_COMMIT_SHA}, verified CI commit was ${EXPECTED_COMMIT_SHA}" >&2
+              exit 1
+            fi
+          elif [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            if [[ "$FETCHED_REF_SHA" != "$EXPECTED_EVENT_AFTER" ]]; then
+              echo "::error::Concurrent tag change detected: source ${TARGET_REF} is at ${FETCHED_REF_SHA}, push event had ${EXPECTED_EVENT_AFTER}" >&2
+              exit 1
+            fi
+            if [[ "$EXPECTED_EVENT_SHA" != "$FETCHED_COMMIT_SHA" && "$EXPECTED_EVENT_SHA" != "$FETCHED_REF_SHA" ]]; then
+              echo "::error::Tag push event SHA ${EXPECTED_EVENT_SHA} does not match fetched commit ${FETCHED_COMMIT_SHA}" >&2
+              exit 1
+            fi
+          fi
+
+          if [[ -z "${GITHUB_API_URL}" || -z "${GITHUB_TOKEN}" ]]; then
+            echo "::error::GITHUB_API_URL and GITHUB_TOKEN are required to verify CI status" >&2
+            exit 1
+          fi
+          API_URL="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${FETCHED_COMMIT_SHA}&event=push&per_page=100"
+          API_BODY="$RUN_DIR/ci-runs.json"
+          curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$API_URL" > "$API_BODY"
+
+          VERIFIED_RUN_ID="$(python3 -c '
+          import json
+          import sys
+
+          expected_sha = sys.argv[1]
+          expected_repo = sys.argv[2]
+          expected_run_id = sys.argv[3]
+
+          try:
+              payload = json.loads(sys.stdin.read())
+          except json.JSONDecodeError as exc:
+              print(f"::error::Invalid GitHub Actions API response: {exc}", file=sys.stderr)
+              sys.exit(1)
+
+          if not isinstance(payload, dict):
+              print("::error::GitHub Actions API payload must be a JSON object", file=sys.stderr)
+              sys.exit(1)
+          if "total_count" not in payload or isinstance(payload["total_count"], bool) or not isinstance(payload["total_count"], int):
+              print("::error::GitHub Actions API payload missing integer total_count", file=sys.stderr)
+              sys.exit(1)
+          if "workflow_runs" not in payload or not isinstance(payload["workflow_runs"], list):
+              print("::error::GitHub Actions API payload missing workflow_runs array", file=sys.stderr)
+              sys.exit(1)
+          if payload["total_count"] > len(payload["workflow_runs"]):
+              print("::error::GitHub Actions API response truncated; refusing unverified mirror", file=sys.stderr)
+              sys.exit(1)
+
+          verified_runs = []
+          failed_runs = []
+          for run in payload["workflow_runs"]:
+              if not isinstance(run, dict):
+                  print("::error::GitHub Actions API workflow_runs contains non-object entry", file=sys.stderr)
+                  sys.exit(1)
+              if "path" not in run or run["path"] != ".github/workflows/ci.yml":
+                  continue
+              if "name" not in run or run["name"] != "CI":
+                  continue
+              if "event" not in run or run["event"] != "push":
+                  continue
+              if "head_branch" not in run or run["head_branch"] != "main":
+                  continue
+              if "head_sha" not in run or run["head_sha"] != expected_sha:
+                  continue
+              if "head_repository" not in run or not isinstance(run["head_repository"], dict):
+                  continue
+              head_repo = run["head_repository"]
+              if "full_name" not in head_repo or head_repo["full_name"] != expected_repo:
+                  continue
+              if "status" in run and run["status"] == "completed" and "conclusion" in run and run["conclusion"] == "success":
+                  verified_runs.append(run)
+              else:
+                  failed_runs.append(run)
+
+          if failed_runs:
+              print(
+                  f"::error::Commit {expected_sha} has non-successful CI push run(s) on main",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          if len(verified_runs) != 1:
+              print(
+                  f"::error::Commit {expected_sha} must have exactly 1 verified successful CI push run on main (found {len(verified_runs)})",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          if "id" not in verified_runs[0]:
+              print("::error::Verified CI run is missing id", file=sys.stderr)
+              sys.exit(1)
+          run_id = verified_runs[0]["id"]
+          if isinstance(run_id, bool) or not isinstance(run_id, int) or run_id <= 0:
+              print("::error::Verified CI run is missing a positive integer id", file=sys.stderr)
+              sys.exit(1)
+          if expected_run_id and str(run_id) != expected_run_id:
+              print(
+                  f"::error::Verified CI run id {run_id} does not match triggering workflow_run.id {expected_run_id}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          print(run_id)
+          ' "$FETCHED_COMMIT_SHA" "$GITHUB_REPOSITORY" "$EXPECTED_RUN_ID" < "$API_BODY")"
+
+          if [[ ! "${VERIFIED_RUN_ID}" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Invalid verified CI run id: ${VERIFIED_RUN_ID}" >&2
+            exit 1
+          fi
+
+          JOBS_URL="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${VERIFIED_RUN_ID}/jobs?filter=latest&per_page=100"
+          JOBS_BODY="$RUN_DIR/ci-jobs.json"
+          curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$JOBS_URL" > "$JOBS_BODY"
+
+          python3 -c '
+          import json
+          import sys
+
+          expected_sha = sys.argv[1]
+          expected_run_id = int(sys.argv[2])
+          required_jobs = ("CI Gate", "Secret scan / Gitleaks commit scan")
+
+          try:
+              payload = json.loads(sys.stdin.read())
+          except json.JSONDecodeError as exc:
+              print(f"::error::Invalid GitHub Actions Jobs API response: {exc}", file=sys.stderr)
+              sys.exit(1)
+
+          if not isinstance(payload, dict):
+              print("::error::GitHub Actions Jobs API payload must be a JSON object", file=sys.stderr)
+              sys.exit(1)
+          if "total_count" not in payload or isinstance(payload["total_count"], bool) or not isinstance(payload["total_count"], int):
+              print("::error::GitHub Actions Jobs API payload missing integer total_count", file=sys.stderr)
+              sys.exit(1)
+          if "jobs" not in payload or not isinstance(payload["jobs"], list):
+              print("::error::GitHub Actions Jobs API payload missing jobs array", file=sys.stderr)
+              sys.exit(1)
+          if payload["total_count"] > len(payload["jobs"]):
+              print("::error::GitHub Actions Jobs API response truncated; refusing unverified mirror", file=sys.stderr)
+              sys.exit(1)
+
+          jobs_by_name = {name: [] for name in required_jobs}
+          for job in payload["jobs"]:
+              if not isinstance(job, dict):
+                  print("::error::GitHub Actions Jobs API jobs contains non-object entry", file=sys.stderr)
+                  sys.exit(1)
+              if "name" in job and job["name"] in jobs_by_name:
+                  jobs_by_name[job["name"]].append(job)
+
+          for required_name in required_jobs:
+              matches = jobs_by_name[required_name]
+              if len(matches) != 1:
+                  print(
+                      f"::error::CI run {expected_run_id} must contain exactly 1 job named {required_name!r} (found {len(matches)})",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              job = matches[0]
+              if "run_id" not in job or isinstance(job["run_id"], bool) or job["run_id"] != expected_run_id:
+                  print(
+                      f"::error::Job {required_name!r} run_id mismatch for CI run {expected_run_id}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              if "head_sha" not in job or job["head_sha"] != expected_sha:
+                  print(
+                      f"::error::Job {required_name!r} head_sha does not match {expected_sha}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              if "status" not in job:
+                  print(
+                      f"::error::Job {required_name!r} is missing status",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              job_status = job["status"]
+              if job_status != "completed":
+                  print(
+                      f"::error::Job {required_name!r} has not completed (status={job_status!r})",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              if "conclusion" not in job:
+                  print(
+                      f"::error::Job {required_name!r} is missing conclusion",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              job_conclusion = job["conclusion"]
+              if job_conclusion != "success":
+                  print(
+                      f"::error::Job {required_name!r} did not succeed (conclusion={job_conclusion!r})",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+          ' "$FETCHED_COMMIT_SHA" "$VERIFIED_RUN_ID" < "$JOBS_BODY"
+
+          # Re-verify that the live source ref still points to the exact verified object right before pushing.
+          resolve_live_source_ref
+          if [[ "$LIVE_REF_SHA" != "$FETCHED_REF_SHA" || "$LIVE_COMMIT_SHA" != "$FETCHED_COMMIT_SHA" ]]; then
+            echo "::error::Concurrent change detected before push: ${TARGET_REF} moved from ${FETCHED_REF_SHA} (${FETCHED_COMMIT_SHA}) to ${LIVE_REF_SHA} (${LIVE_COMMIT_SHA})" >&2
+            exit 1
+          fi
+
+          PUSH_SPEC="${FETCHED_REF_SHA}:${TARGET_REF}"
+          echo "Pushing verified ref ${PUSH_SPEC} to ${TARGET_REMOTE_URL} (non-forced)."
+          git -C "$REPO_DIR" push "$TARGET_REMOTE_URL" "$PUSH_SPEC"

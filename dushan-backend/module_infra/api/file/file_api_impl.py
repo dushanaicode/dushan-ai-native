@@ -1,0 +1,128 @@
+from __future__ import annotations
+
+from typing import override
+
+from framework.starter_di.public import (
+    Inject,
+    service,
+)
+from module_infra.api.file.dto.file_upload_resp_dto import FileUploadRespDTO
+from module_infra.api.file.file_api import FileApi
+from module_infra.definitions.enums.file.file_visibility_enum import FileVisibilityEnum
+from module_infra.service.file.file_service import FileService
+
+
+@service(interface=FileApi)
+class FileApiImpl(FileApi):
+    """文件 API 实现类"""
+
+    file_service: FileService = Inject()
+
+    @override
+    async def create_file(
+        self,
+        content: bytes,
+        visibility: FileVisibilityEnum,
+        name: str | None = None,
+        directory: str | None = None,
+        type: str | None = None,
+    ) -> str:
+        """保存文件，并返回文件的访问路径"""
+        if not content:
+            raise ValueError("文件内容不能为空")
+        return await self.file_service.create_file(
+            content=content, visibility=visibility, name=name, directory=directory, type_hint=type
+        )
+
+    @override
+    async def presign_get_url(self, url: str, expiration_seconds: int | None = None) -> str:
+        """生成文件预签名地址，用于读取"""
+        if not url:
+            raise ValueError("URL 不能为空")
+        return await self.file_service.presign_get_url(url, expiration_seconds)
+
+    @override
+    async def delete_file(self, file_id: int) -> None:
+        """删除文件"""
+        if file_id is None or file_id <= 0:
+            raise ValueError("文件ID不能为空或小于等于0")
+        await self.file_service.delete_file(file_id)
+
+    @override
+    async def delete_file_by_storage_path(self, config_id: int, storage_path: str) -> bool:
+        """删除指定配置与路径的已登记文件，无元数据时返回 False。"""
+        if not storage_path:
+            return False
+        return await self.file_service.delete_file_by_storage_path(config_id, storage_path)
+
+    @override
+    async def create_file_with_id(
+        self,
+        content: bytes,
+        visibility: FileVisibilityEnum,
+        name: str | None = None,
+        directory: str | None = None,
+        type: str | None = None,
+    ) -> tuple[int, str]:
+        """保存文件，并返回文件ID和访问路径"""
+        if not content:
+            raise ValueError("文件内容不能为空")
+        return await self.file_service.create_file_with_id(
+            content=content, visibility=visibility, name=name, directory=directory, type_hint=type
+        )
+
+    @override
+    async def create_file_with_config(
+        self,
+        content: bytes,
+        visibility: FileVisibilityEnum,
+        config_id: int,
+        name: str | None = None,
+        directory: str | None = None,
+        type: str | None = None,
+    ) -> tuple[int, str]:
+        """使用指定存储配置保存文件，返回文件ID和访问路径"""
+        if not content:
+            raise ValueError("文件内容不能为空")
+        return await self.file_service.create_file_with_id(
+            content=content,
+            visibility=visibility,
+            name=name,
+            directory=directory,
+            type_hint=type,
+            config_id=config_id,
+        )
+
+    @override
+    async def upload_file(
+        self,
+        content: bytes,
+        visibility: FileVisibilityEnum,
+        name: str | None = None,
+        directory: str | None = None,
+        type: str | None = None,
+    ) -> FileUploadRespDTO:
+        """上传文件，返回完整的文件信息（含 config_id 和 storage_path）"""
+        if not content:
+            raise ValueError("文件内容不能为空")
+        file_id, url, config_id, storage_path = await self.file_service.create_file_full(
+            content=content, visibility=visibility, name=name, directory=directory, type_hint=type
+        )
+        return FileUploadRespDTO(
+            file_id=file_id, url=url, config_id=config_id, storage_path=storage_path
+        )
+
+    @override
+    async def get_file_content(self, config_id: int, path: str) -> bytes:
+        """获取文件内容"""
+        if not path:
+            raise ValueError("文件路径不能为空")
+        file = await self.file_service.find_file(config_id, path, public_only=False)
+        if file is None:
+            raise FileNotFoundError(path)
+        return file.content
+
+    @override
+    async def is_public_image_url(self, url: str) -> bool:
+        """判断地址是否为已登记的公开图片文件。"""
+        return await self.file_service.is_public_image_url(url)

@@ -1,0 +1,131 @@
+{
+  "testKeyBytes": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+  ],
+  "channel": "sample:im:down:v1",
+  "app": "sample",
+  "nowMs": 1800000000000,
+  "samples": [
+    {
+      "name": "large-id",
+      "expected": "accept",
+      "tagHex": "69db05c851e5c87e93eb49a78d81548dc4f548212de434c22707c1afe5e460fa",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "invalidate",
+      "expected": "accept",
+      "tagHex": "575287aa6683a4d0edee8e0cb280d7e77b8bb141818e30c7adc7ac719ee51473",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"invalidate\",\"issuedAtMs\":1800000000000,\"familyTag\":\"6807c982cbc4c58744eb8c813c7becb171ba01bec55bd756bb3c935b2952a859\"}"
+    },
+    {
+      "name": "tampered",
+      "expected": "reject",
+      "tagHex": "69db05c851e5c87e93eb49a78d81548dc4f548212de434c22707c1afe5e460fb",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "clock--10001",
+      "expected": "reject",
+      "tagHex": "9601d6d47e28b5fc2aa6f26f32112f7c70ee64aefce17431e5a447b2d1a1fef6",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1799999989999,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "clock--10000",
+      "expected": "accept",
+      "tagHex": "add50cb9b71349e35aff5b4a79c5a654688101d75ffcc04da87713811c635c85",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1799999990000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "clock-+10000",
+      "expected": "accept",
+      "tagHex": "9a1a669e1c5f4875f12e4388bafdf83fd1785b96eec4d56ce70e38dfdf0842e2",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000010000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "clock-+10001",
+      "expected": "reject",
+      "tagHex": "2f114902f6bffe8913828d33a49908e0b45f45efef8735772da7458c05667ad7",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000010001,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "wrong-domain",
+      "expected": "reject",
+      "tagHex": "94a412166bf7a09fd61eb5f1c2f40d1c7bd96f82db9951606ec77e870689db22",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"member\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "wrong-application",
+      "expected": "reject",
+      "tagHex": "addf253b5813840d0ab5a6e1bed835a62753d4ad120e93c180ba967a501fe84f",
+      "utf8": "{\"v\":1,\"app\":\"other\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "duplicate",
+      "expected": "reject",
+      "tagHex": "13c8b05253150931392a46da01e5d9702e37daaa08a48ab1b62cd7fe601e4197",
+      "utf8": "{\"v\":1,\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "unknown-version",
+      "expected": "reject",
+      "tagHex": "fb6773920f4b16d76981bfd0412014a39ec78852391b38aaafb1ced5d9b77c47",
+      "utf8": "{\"v\":2,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "undeclared",
+      "expected": "reject",
+      "tagHex": "0fcb82b2609436f0a65a8889df179352aa0e551a96e66776eee0b490b0eead2b",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9007199254740993\",\"extra\":true}"
+    },
+    {
+      "name": "numeric-id",
+      "expected": "reject",
+      "tagHex": "ae13c039f6539d8ca0b186c2d4e8188b4d8f2d47e74a9583e4b866daeb6a0bce",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":9223372036854775807,\"seq\":\"9007199254740993\"}"
+    },
+    {
+      "name": "overflow",
+      "expected": "reject",
+      "tagHex": "532129595ad03c4b30a450700b5dd0e395f1a97d86d8661f7bea34e9253f29c3",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"9223372036854775808\"}"
+    },
+    {
+      "name": "zero",
+      "expected": "reject",
+      "tagHex": "f2f4bf953a3ba0f1c128657b5263c45d487e28f2db1a342b22c4c1ef2929fdbb",
+      "utf8": "{\"v\":1,\"app\":\"sample\",\"action\":\"deliver\",\"issuedAtMs\":1800000000000,\"target\":{\"domain\":\"admin\",\"accountId\":\"9223372036854775807\",\"audience\":\"im\"},\"conversationId\":\"9223372036854775806\",\"seq\":\"0\"}"
+    }
+  ]
+}

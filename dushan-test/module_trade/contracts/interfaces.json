@@ -1,0 +1,244 @@
+{
+  "types": {
+    "Identifier": "int[1..9223372036854775807]",
+    "Version": "int >= 1",
+    "Quantity": "int[1..99]，MANUAL 只允许 1",
+    "AmountFen": "int[1..9999999999]",
+    "Currency": "Literal['CNY']",
+    "RequestKey": "str ^[0-9A-F]{32}$",
+    "FulfillmentType": [
+      "MANUAL",
+      "EXPRESS"
+    ],
+    "AppCode": [
+      "DEMO",
+      "TRADE"
+    ],
+    "UtcTime": "datetime，UTC 无偏移，秒精度",
+    "Subject": "TRADE 固定为 '商城订单' + biz_no，最多 127 UTF-8 字节",
+    "OrderState": "module_pay.definitions.enums.order_state_enum.OrderState",
+    "RefundState": "module_pay.definitions.enums.refund_state_enum.RefundState",
+    "RefundReason": [
+      "CUSTOMER_REQUEST",
+      "ORDER_ERROR"
+    ]
+  },
+  "ProductStockApi": {
+    "reserve": {
+      "params": {
+        "spu_id": "Identifier",
+        "sku_id": "Identifier",
+        "spu_version": "Version",
+        "expected_unit_price_fen": "AmountFen",
+        "quantity": "Quantity",
+        "fulfillment_type": "FulfillmentType"
+      },
+      "returns": "ProductStockRespDTO",
+      "requires": "启用会员新购。SPU → SKU 锁内核真实从属、上架、分类、品牌、封面、规格、版本、方式、数量、正价、总额和可售量，reserved_stock += quantity。",
+      "failures": "不存在或不可售用 product.NOT_FOUND，版本或报价、方式变化用 product.VERSION_CONFLICT，数量、总额或余量不满足用 product.STATE_INVALID。交易新购映射为 PRODUCT_UNAVAILABLE，整笔回滚。"
+    },
+    "release": {
+      "params": {
+        "spu_id": "Identifier",
+        "sku_id": "Identifier",
+        "quantity": "Quantity"
+      },
+      "returns": "None",
+      "requires": "交易首次确认关闭或交付前全退成功。按原 ID 核从属和 reserved_stock >= quantity，仅扣占用。",
+      "failures": "原行不存在用 product.NOT_FOUND，不足或更新行数异常用 product.STATE_INVALID，整笔回滚并核账。"
+    },
+    "consume": {
+      "params": {
+        "spu_id": "Identifier",
+        "sku_id": "Identifier",
+        "quantity": "Quantity"
+      },
+      "returns": "None",
+      "requires": "当前领取人首次登记整单发货或开通。按原 ID 核从属、实有与占用均足够，同时扣减两列。",
+      "failures": "原行不存在用 product.NOT_FOUND，不足或更新行数异常用 product.STATE_INVALID，整笔回滚，按原单核实已交付结果。"
+    }
+  },
+  "ProductStockRespDTO": {
+    "spu_id": "Identifier",
+    "sku_id": "Identifier",
+    "spu_version": "Version",
+    "product_name": "str[1..128]",
+    "spec_key": "str[1..120]",
+    "spec_text": "str[1..512] | None",
+    "fulfillment_type": "FulfillmentType",
+    "quantity": "Quantity",
+    "unit_price_fen": "AmountFen",
+    "amount_fen": "AmountFen"
+  },
+  "PayOrderApi": {
+    "lock_business": {
+      "params": {
+        "app_code": "AppCode",
+        "biz_no": "RequestKey"
+      },
+      "returns": "PayOrderRespDTO | None",
+      "requires": "写事务中先锁应用，再按业务号锁原单。仅无原单时返回 None，保留应用锁。归属错误或孤单拒绝。"
+    },
+    "create_order": {
+      "params": {
+        "app_code": "AppCode",
+        "biz_no": "RequestKey",
+        "member_id": "Identifier",
+        "subject": "Subject",
+        "amount_fen": "AmountFen",
+        "currency": "Currency"
+      },
+      "returns": "PayOrderRespDTO",
+      "requires": "加入调用方写事务。DEMO 验原员工权限，TRADE 验启用会员本人。先查重放，新单再核应用启用且渠道可用。"
+    },
+    "get_order": {
+      "params": {
+        "app_code": "AppCode",
+        "order_id": "Identifier",
+        "lock": "bool"
+      },
+      "returns": "PayOrderRespDTO",
+      "requires": "主库按应用、用途和身份核归属，lock=True 必须有写事务，锁主单后重读。"
+    },
+    "close_order": {
+      "params": {
+        "app_code": "AppCode",
+        "order_id": "Identifier",
+        "version": "Version"
+      },
+      "returns": "PayOrderRespDTO",
+      "requires": "无外层事务，核应用、本人或员工关单权限与主单版本。CLOSING 只查原号。"
+    }
+  },
+  "PayOrderRespDTO": {
+    "order_id": "Identifier",
+    "app_code": "AppCode",
+    "biz_no": "RequestKey",
+    "member_id": "Identifier",
+    "amount_fen": "AmountFen",
+    "currency": "Currency",
+    "state": "OrderState",
+    "version": "Version",
+    "expires_at": "UtcTime",
+    "paid_at": "UtcTime | None",
+    "closed_at": "UtcTime | None",
+    "has_applied_receipt": "bool",
+    "review_required": "bool"
+  },
+  "PayRefundApi": {
+    "create_refund": {
+      "params": {
+        "app_code": "AppCode",
+        "order_id": "Identifier",
+        "biz_refund_no": "RequestKey",
+        "amount_fen": "AmountFen",
+        "reason_code": "RefundReason",
+        "version": "Version"
+      },
+      "returns": "PayRefundRespDTO",
+      "requires": "无外层事务。TRADE 核已批准意图及双域授权，DEMO 沿用示例资格。核付款已消费、APPLIED、未复核、原额。先查原号，再验主单版本。仅首次在插入 PREPARED、置 REFUNDING 前核验，发送事务领取前重验。",
+      "beforePrepare": "verify_refund_approval",
+      "beforeClaimSend": "verify_refund_approval"
+    },
+    "get_refund": {
+      "params": {
+        "app_code": "AppCode",
+        "refund_id": "Identifier"
+      },
+      "returns": "PayRefundRespDTO",
+      "requires": "按应用和支付退款 ID 核实可见性。"
+    },
+    "get_by_business": {
+      "params": {
+        "app_code": "AppCode",
+        "biz_refund_no": "RequestKey"
+      },
+      "returns": "PayRefundRespDTO | None",
+      "requires": "按应用和业务退款号查主库，核本人或授权员工。仅未找到返回 None，不能证明未发起。"
+    },
+    "retry_refund": {
+      "params": {
+        "app_code": "AppCode",
+        "refund_id": "Identifier",
+        "version": "Version"
+      },
+      "returns": "PayRefundRespDTO",
+      "requires": "无外层事务。核同一明确失败的支付退款 ID、最新退款版本及原号。TRADE 另核已批准申请和双域重试授权。用原退款行还原意图，核验后方可将主单置 REFUNDING 和领取发送。",
+      "beforeClaimSend": "verify_refund_approval"
+    }
+  },
+  "PayRefundRespDTO": {
+    "id": "Identifier",
+    "order_id": "Identifier",
+    "biz_refund_no": "RequestKey",
+    "amount_fen": "AmountFen",
+    "currency": "Currency",
+    "reason_code": "RefundReason",
+    "state": "RefundState",
+    "refunded_at": "UtcTime | None",
+    "version": "Version"
+  },
+  "PayNoticeHandler": {
+    "app_code": "AppCode",
+    "verify_refund_approval": {
+      "params": {
+        "order_id": "Identifier",
+        "biz_no": "RequestKey",
+        "member_id": "Identifier",
+        "biz_refund_no": "RequestKey",
+        "amount_fen": "AmountFen",
+        "currency": "Currency",
+        "reason_code": "RefundReason"
+      },
+      "returns": "None",
+      "paymentLocks": [
+        "pay_order",
+        "pay_attempt",
+        "pay_receipt",
+        "pay_refund (if present)"
+      ],
+      "tradeLocks": [
+        "trade_order",
+        "trade_refund"
+      ],
+      "requires": "按支付单应用选择唯一提供者。加入支付写事务，只锁行核对，不写、不提交、不外调。DEMO 核示例资格。TRADE 按支付单 ID 锁交易单，再锁该单原申请，核业务号、会员、已消费实收、APPROVED、同单同号、全额、币种、原因码及原审批交付凭据。通过才可继续。",
+      "failures": {
+        "NOT_REFUNDABLE": {
+          "code": 1006004000,
+          "when": "缺少批准、申请仍在审核或当前履约状态不可退。"
+        },
+        "FACT_MISMATCH": {
+          "code": 1006005003,
+          "when": "原单、会员、业务退款号、金额、币种、原因码或交付凭据与原审批不符。"
+        }
+      }
+    },
+    "is_applied": {
+      "params": {
+        "event": "PayEvent"
+      },
+      "returns": "bool",
+      "requires": "持资金锁时锁定业务行，只核对事件及完整事实，已应用返回 True，合法待消费返回 False，矛盾报 FACT_MISMATCH。"
+    },
+    "handle": {
+      "params": {
+        "event": "PayEvent"
+      },
+      "returns": "None",
+      "requires": "仅 module_pay / pay.notice.dispatch 写事务。PAID 或 REFUNDED 依序消费，同一事件同事实重放不再写。"
+    }
+  },
+  "PayEvent": {
+    "event_no": "str ^[A-Z0-9]{1,32}$",
+    "type": "Literal['PAID','REFUNDED']",
+    "app_code": "AppCode",
+    "biz_no": "RequestKey",
+    "order_id": "Identifier",
+    "member_id": "Identifier",
+    "amount_fen": "AmountFen",
+    "currency": "Currency",
+    "occurred_at": "UtcTime",
+    "refund_id": "Identifier | None",
+    "biz_refund_no": "RequestKey | None"
+  }
+}

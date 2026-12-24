@@ -1,0 +1,133 @@
+{
+  "pay.notify.lookup": {
+    "source": "module_pay",
+    "resources": {
+      "pay_app": [
+        "select"
+      ],
+      "pay_channel": [
+        "select"
+      ]
+    }
+  },
+  "pay.notify.accept": {
+    "source": "module_pay",
+    "resources": {
+      "pay_app": [
+        "select"
+      ],
+      "pay_channel": [
+        "select"
+      ],
+      "pay_order": [
+        "select",
+        "update"
+      ],
+      "pay_attempt": [
+        "select",
+        "update"
+      ],
+      "pay_receipt": [
+        "insert",
+        "select"
+      ],
+      "pay_notice": [
+        "insert",
+        "select"
+      ],
+      "pay_refund": [
+        "select",
+        "update"
+      ]
+    }
+  },
+  "pay.order.sync": {
+    "source": "module_pay",
+    "resources": {
+      "pay_app": [
+        "select"
+      ],
+      "pay_channel": [
+        "select"
+      ],
+      "pay_order": [
+        "select",
+        "update"
+      ],
+      "pay_attempt": [
+        "select",
+        "update"
+      ],
+      "pay_receipt": [
+        "insert",
+        "select"
+      ],
+      "pay_notice": [
+        "insert",
+        "select"
+      ]
+    }
+  },
+  "pay.refund.sync": {
+    "source": "module_pay",
+    "resources": {
+      "pay_app": [
+        "select"
+      ],
+      "pay_channel": [
+        "select"
+      ],
+      "pay_order": [
+        "select",
+        "update"
+      ],
+      "pay_attempt": [
+        "select"
+      ],
+      "pay_receipt": [
+        "select"
+      ],
+      "pay_refund": [
+        "select",
+        "update"
+      ],
+      "pay_notice": [
+        "insert",
+        "select"
+      ]
+    }
+  },
+  "pay.notice.dispatch": {
+    "source": "module_pay",
+    "resources": {
+      "pay_app": [
+        "select"
+      ],
+      "pay_order": [
+        "select"
+      ],
+      "pay_attempt": [
+        "select"
+      ],
+      "pay_receipt": [
+        "select"
+      ],
+      "pay_refund": [
+        "select"
+      ],
+      "pay_demo_order": [
+        "select",
+        "update"
+      ],
+      "pay_notice": [
+        "select",
+        "update"
+      ],
+      "pay_notice_log": [
+        "insert",
+        "select",
+        "update"
+      ]
+    }
+  }
+}

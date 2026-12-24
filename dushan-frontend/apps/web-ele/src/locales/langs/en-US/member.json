@@ -1,0 +1,10 @@
+{
+  "configTitle": "Member settings",
+  "retention": {
+    "title": "Account deletion records",
+    "days": "Retention period (days)",
+    "placeholder": "Enter the number of days",
+    "description": "The retention period starts when account deletion is complete and must be at least 180 days. A daily job then removes personal records linked to the member ID.",
+    "invalid": "Enter a whole number of at least 180 days."
+  }
+}

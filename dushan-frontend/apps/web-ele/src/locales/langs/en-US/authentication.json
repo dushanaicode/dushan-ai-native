@@ -1,0 +1,34 @@
+{
+  "passwordPolicy": {
+    "tooShort": "Password must be at least {0} characters",
+    "tooLong": "Password cannot exceed {0} bytes (a Chinese character takes about 3)"
+  },
+  "changePassword": {
+    "oldPassword": "Current password",
+    "oldPasswordTip": "Enter your current password",
+    "newPassword": "New password",
+    "newPasswordTip": "Enter a new password",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordTip": "Enter the new password again",
+    "userPassword": "User password",
+    "userPasswordTip": "Enter the user's password",
+    "sameAsOld": "The new password must differ from the current password",
+    "mismatch": "The passwords do not match",
+    "submit": "Change password",
+    "successRelogin": "Password changed successfully. Please sign in again."
+  },
+  "forceChangePassword": {
+    "title": "Change your password first",
+    "description": "To protect your account, set a new password. You will be signed in automatically after the change.",
+    "newPassword": "New password",
+    "newPasswordTip": "Enter a new password",
+    "confirmPassword": "Confirm new password",
+    "confirmPasswordTip": "Enter the new password again",
+    "confirmRequired": "Enter the new password again",
+    "mismatch": "The new passwords do not match",
+    "sameAsOld": "The new password must differ from the current password",
+    "confirm": "Change password and sign in",
+    "cancel": "Cancel"
+  },
+  "signOutUnconfirmed": "Could not confirm sign-out on the server."
+}

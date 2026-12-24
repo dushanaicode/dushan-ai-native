@@ -1,0 +1,99 @@
+{
+  "PayChannel": {
+    "submit": [
+      "request"
+    ],
+    "query": [
+      "request"
+    ],
+    "close": [
+      "request"
+    ],
+    "refund": [
+      "request"
+    ],
+    "query_refund": [
+      "request"
+    ],
+    "parse_notify": [
+      "request"
+    ]
+  },
+  "PayFactReceiver": {
+    "accept_payment": [
+      "fact"
+    ],
+    "accept_refund": [
+      "fact"
+    ]
+  },
+  "PayOrderApi": {
+    "lock_business": [
+      "app_code",
+      "biz_no"
+    ],
+    "create_order": [
+      "app_code",
+      "biz_no",
+      "member_id",
+      "subject",
+      "amount_fen",
+      "currency"
+    ],
+    "get_order": [
+      "app_code",
+      "order_id",
+      "lock"
+    ],
+    "close_order": [
+      "app_code",
+      "order_id",
+      "version"
+    ]
+  },
+  "PayRefundApi": {
+    "create_refund": [
+      "app_code",
+      "order_id",
+      "biz_refund_no",
+      "amount_fen",
+      "reason_code",
+      "version"
+    ],
+    "get_refund": [
+      "app_code",
+      "refund_id"
+    ],
+    "get_by_business": [
+      "app_code",
+      "biz_refund_no"
+    ],
+    "retry_refund": [
+      "app_code",
+      "refund_id",
+      "version"
+    ]
+  },
+  "PayNoticeHandler": {
+    "verify_refund_approval": [
+      "order_id",
+      "biz_no",
+      "member_id",
+      "biz_refund_no",
+      "amount_fen",
+      "currency",
+      "reason_code"
+    ],
+    "is_applied": [
+      "event"
+    ],
+    "handle": [
+      "event"
+    ]
+  },
+  "CredentialValidator": {
+    "validate_credentials": [
+      "credential"
+    ]
+  }
+}

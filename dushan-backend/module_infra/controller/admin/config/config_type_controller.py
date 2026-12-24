@@ -1,0 +1,165 @@
+from fastapi import APIRouter, Depends, Query
+from fastapi.responses import StreamingResponse
+
+from framework.common.contracts import SnowflakeIdStr
+from framework.common.exception import ServiceException
+from framework.common.page import PageResult
+from framework.common.schemas.request import IdListReqVO, IdReqVO, UpdateStatusReqVO
+from framework.common.utils import ConversionUtils
+from framework.starter_di.public import (
+    DiDependency,
+)
+from framework.starter_excel.public import (
+    ExcelWriter,
+)
+from framework.starter_security.public import (
+    SecurityRealm,
+)
+from framework.starter_web.public import (
+    FileResult,
+    Result,
+    RoutePolicy,
+)
+from module_infra.controller.admin.config.vo.type.config_type_export_req_vo import (
+    ConfigTypeExportReqVO,
+)
+from module_infra.controller.admin.config.vo.type.config_type_module_req_vo import (
+    ConfigTypeModuleReqVO,
+)
+from module_infra.controller.admin.config.vo.type.config_type_page_req_vo import ConfigTypePageReqVO
+from module_infra.controller.admin.config.vo.type.config_type_resp_vo import ConfigTypeRespVO
+from module_infra.controller.admin.config.vo.type.config_type_save_req_vo import ConfigTypeSaveReqVO
+from module_infra.controller.admin.config.vo.type.config_type_simple_resp_vo import (
+    ConfigTypeSimpleRespVO,
+)
+from module_infra.dal.dataobject.config.infra_config_type_do import InfraConfigTypeDO
+from module_infra.definitions.constants.error_code_constants import ErrorCodeConstants
+from module_infra.service.config.config_type_service import ConfigTypeService
+
+config_type_controller = APIRouter(prefix="/config/type", tags=["Infra - 配置类型管理"])
+
+
+class ConfigTypeController:
+    @staticmethod
+    @config_type_controller.post("/create", summary="创建配置类型")
+    @RoutePolicy(permissions=("infra:config:type:create",), realm=SecurityRealm.ACCOUNT)
+    async def create_config_type(
+        create_req_vo: ConfigTypeSaveReqVO,
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[SnowflakeIdStr]:
+        id = await config_type_service.create_config_type(create_req_vo)
+        return Result.success(data=id)
+
+    @staticmethod
+    @config_type_controller.put("/update", summary="修改配置类型")
+    @RoutePolicy(permissions=("infra:config:type:update",), realm=SecurityRealm.ACCOUNT)
+    async def update_config_type(
+        update_req_vo: ConfigTypeSaveReqVO,
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[bool]:
+        await config_type_service.update_config_type(update_req_vo)
+        return Result.success(data=True)
+
+    @staticmethod
+    @config_type_controller.put("/update-status", summary="修改配置类型状态")
+    @RoutePolicy(permissions=("infra:config:type:update",), realm=SecurityRealm.ACCOUNT)
+    async def update_config_type_status(
+        req_vo: UpdateStatusReqVO,
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[bool]:
+        await config_type_service.update_status(req_vo.id, req_vo.status)
+        return Result.success(data=True)
+
+    @staticmethod
+    @config_type_controller.delete("/delete", summary="删除配置类型")
+    @RoutePolicy(permissions=("infra:config:type:delete",), realm=SecurityRealm.ACCOUNT)
+    async def delete_config_type(
+        req_vo: IdReqVO = Query(),
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[bool]:
+        await config_type_service.delete_config_type(req_vo.id)
+        return Result.success(data=True)
+
+    @staticmethod
+    @config_type_controller.delete("/delete-list", summary="批量删除配置类型")
+    @RoutePolicy(permissions=("infra:config:type:delete",), realm=SecurityRealm.ACCOUNT)
+    async def delete_config_type_batch(
+        req_vo: IdListReqVO = Query(),
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[int]:
+        deleted_count = await config_type_service.delete_config_type_batch(req_vo.ids)
+        return Result.success(data=deleted_count)
+
+    @staticmethod
+    @config_type_controller.get("/page", summary="获得配置类型分页列表")
+    @RoutePolicy(permissions=("infra:config:type:query",), realm=SecurityRealm.ACCOUNT)
+    async def page_config_types(
+        page_req_vo: ConfigTypePageReqVO = Query(),
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[PageResult[ConfigTypeRespVO]]:
+        page_result: PageResult[InfraConfigTypeDO] = await config_type_service.get_config_type_page(
+            page_req_vo
+        )
+        resp_vo: PageResult[ConfigTypeRespVO] = page_result.convert(ConfigTypeRespVO)
+        return Result.success(data=resp_vo)
+
+    @staticmethod
+    @config_type_controller.get("/get", summary="查询配置类型详细")
+    @RoutePolicy(permissions=("infra:config:type:query",), realm=SecurityRealm.ACCOUNT)
+    async def get_config_type(
+        req_vo: IdReqVO = Query(),
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[ConfigTypeRespVO]:
+        config_type = await config_type_service.get_config_type_by_id(req_vo.id)
+        if config_type is None:
+            raise ServiceException(ErrorCodeConstants.CONFIG_TYPE_NOT_EXISTS)
+        resp = ConfigTypeRespVO.model_validate(config_type)
+        return Result.success(data=resp)
+
+    @staticmethod
+    @config_type_controller.get("/simple-list", summary="获得全部配置类型列表")
+    @RoutePolicy(realm=SecurityRealm.ACCOUNT)
+    async def get_simple_config_type_list(
+        req_vo: ConfigTypeModuleReqVO = Query(),
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+    ) -> Result[list[ConfigTypeSimpleRespVO]]:
+        if req_vo.module:
+            list_do = await config_type_service.get_config_types_by_module(req_vo.module.code)
+        else:
+            list_do = await config_type_service.get_config_type_list()
+        simple_list = [ConfigTypeSimpleRespVO.model_validate(item) for item in list_do]
+        return Result.success(data=simple_list)
+
+    @staticmethod
+    @config_type_controller.get("/export-fields", summary="获取配置类型可导出字段列表")
+    @RoutePolicy(permissions=("infra:config:type:export",), realm=SecurityRealm.ACCOUNT)
+    async def get_export_config_type_fields() -> Result[list[dict[str, str]]]:
+        export_fields = ExcelWriter.export_fields(ConfigTypeRespVO)
+        return Result.success(data=export_fields)
+
+    @staticmethod
+    @config_type_controller.get(
+        "/export-excel", summary="导出配置类型", response_class=StreamingResponse
+    )
+    @RoutePolicy(permissions=("infra:config:type:export",), realm=SecurityRealm.ACCOUNT)
+    async def export_config_type_excel(
+        page_req_vo: ConfigTypeExportReqVO = Query(),
+        config_type_service: ConfigTypeService = Depends(DiDependency(ConfigTypeService)),
+        excel_writer: ExcelWriter = Depends(DiDependency(ExcelWriter)),
+        files: FileResult = Depends(DiDependency(FileResult)),
+    ) -> StreamingResponse:
+        excel_writer.prepare_export_query(page_req_vo)
+        page_result: PageResult[InfraConfigTypeDO] = await config_type_service.get_config_type_page(
+            page_req_vo
+        )
+        excel_list: list[ConfigTypeRespVO] = ConversionUtils.list_to_vo_list(
+            page_result.items, ConfigTypeRespVO
+        )
+        filename = "配置类型"
+        file_data = await excel_writer.write(
+            "数据",
+            ConfigTypeRespVO,
+            excel_list,
+            fields=page_req_vo.fields,
+        )
+        return files.excel_stream(file_data, file_name=f"{filename}.xlsx")

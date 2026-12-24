@@ -1,0 +1,4 @@
+{
+  "monitor.init_failed": "追踪资源初始化失败",
+  "monitor.shutdown_failed": "追踪资源关闭失败"
+}

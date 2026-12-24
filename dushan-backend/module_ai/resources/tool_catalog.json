@@ -1,0 +1,6794 @@
+[
+  {
+    "method": "GET",
+    "path": "/admin-api/bpm/cc/my-page",
+    "name_en": "List approval results copied to me",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/bpm/instance/get",
+    "name_en": "View approval request",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "opinion",
+      "endReason"
+    ],
+    "rows": {
+      "resource": "/admin-api/bpm/instance",
+      "id": "instanceId"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/bpm/instance/my-page",
+    "name_en": "List my approval requests",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/bpm/instance",
+      "id": "instanceId"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/bpm/instance/terminate",
+    "name_en": "Terminate blocked approval request",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会直接终止审批，未处理的任务将失效。",
+    "reason_en": "This ends the approval and invalidates pending tasks.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "instanceId": "/admin-api/bpm/instance"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/bpm/instance/withdraw",
+    "name_en": "Withdraw approval request",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "撤回后审批会中断，应收款可能需要重新提交。",
+    "reason_en": "Withdrawal interrupts approval and may require resubmission.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "instanceId": "/admin-api/bpm/instance"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/bpm/rule/get",
+    "name_en": "View approval settings",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/bpm/rule/update",
+    "name_en": "Save approval settings",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变后续收款审批的金额门槛、审批人或抄送人。",
+    "reason_en": "This changes thresholds, approvers or copy recipients for future collections.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "firstUserIds": "/admin-api/system/user",
+      "secondUserIds": "/admin-api/system/user",
+      "ccUserIds": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/bpm/task/approve",
+    "name_en": "Approve request to mark receivable as received",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "同意后可能直接把应收款标记为已收。",
+    "reason_en": "Approval may immediately mark a receivable as collected.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "taskId": "/admin-api/bpm/task"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/bpm/task/done-page",
+    "name_en": "List my approval decisions",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "opinion"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/bpm/task/reject",
+    "name_en": "Reject request to mark receivable as received",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "拒绝后本次收款审批会结束，提交人可能要重新申请。",
+    "reason_en": "Rejection ends this approval and may require a new submission.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "taskId": "/admin-api/bpm/task"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/bpm/task/todo-page",
+    "name_en": "List my pending approvals",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "opinion"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/crm/contact/create",
+    "name_en": "Add contact",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "customerId": "/admin-api/crm/customer"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/crm/contact/update",
+    "name_en": "Edit contact",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "customerId": "/admin-api/crm/customer"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/crm/customer/convert",
+    "name_en": "Convert lead to customer",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/crm/customer/create",
+    "name_en": "Create lead",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/crm/customer/get",
+    "name_en": "View customer record",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "contactMethod"
+    ],
+    "free_text_fields": [
+      "source"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/crm/customer/page",
+    "name_en": "List customer records",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "source"
+    ],
+    "rows": {
+      "resource": "/admin-api/crm/customer"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/crm/customer/update",
+    "name_en": "Edit customer record",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/crm/follow-up/create",
+    "name_en": "Log customer follow-up",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "customerId": "/admin-api/crm/customer"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/crm/follow-up/page",
+    "name_en": "List customer follow-ups",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/crm/receivable/create",
+    "name_en": "Add receivable",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "customerId": "/admin-api/crm/customer"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/crm/receivable/page",
+    "name_en": "List receivables",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/crm/receivable/settle",
+    "name_en": "Mark receivable as received or submit for approval",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会发起审批或直接确认收款，误操作会让账面与实收不符。",
+    "reason_en": "This starts approval or records payment and can overstate actual collections.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "requestId": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/crm/receivable/void",
+    "name_en": "Void receivable",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "作废后这笔款项将不再列为待收。",
+    "reason_en": "Voiding removes this amount from outstanding receivables.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/config/get",
+    "name_en": "View IM settings",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/im/config/save",
+    "name_en": "Save IM settings",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变客服分配方式或接待上限，影响所有排队会话。",
+    "reason_en": "This changes routing or capacity for all queued conversations.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/conversation/open-direct",
+    "name_en": "Open direct conversation",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "peerId": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/conversation/page",
+    "name_en": "List conversations",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/im/conversation",
+      "id": "conversationId",
+      "name": "peerNickname"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/message/list",
+    "name_en": "List conversation messages",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "聊天原文可能包含客户联系方式或内部讨论内容。",
+    "reason_en": "Chat history can reveal customer contact details or private discussions.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "text"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/message/send",
+    "name_en": "Send text message",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "requestId": null,
+      "conversationId": "/admin-api/im/conversation"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/message/send-result",
+    "name_en": "Check whether my text message was sent",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/service/action-result",
+    "name_en": "Check service desk action result",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/service/agents",
+    "name_en": "List available agents for transfer",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/service/claim",
+    "name_en": "Claim next chat in the service queue",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "conversationId": "/admin-api/im/conversation",
+      "requestId": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/service/end",
+    "name_en": "End service chat",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "conversationId": "/admin-api/im/conversation",
+      "requestId": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/service/heartbeat",
+    "name_en": "Renew service agent session",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/service/message/list",
+    "name_en": "List service chat messages",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "聊天原文可能包含客户联系方式或内部讨论内容。",
+    "reason_en": "Chat history can reveal customer contact details or private discussions.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "text"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/service/message/send",
+    "name_en": "Send service chat message",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会直接向会员发送客服消息，发送前请核对收件人和内容。",
+    "reason_en": "Sends a support message directly to a member. Verify the recipient and content first.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "requestId": null,
+      "conversationId": "/admin-api/im/conversation"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/service/message/send-result",
+    "name_en": "Check whether the service chat message was sent",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/service/offline",
+    "name_en": "Go offline as a service agent",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/service/online",
+    "name_en": "Go online as a service agent",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/im/service/transfer",
+    "name_en": "Transfer service chat to another agent",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "conversationId": "/admin-api/im/conversation",
+      "requestId": null,
+      "targetAgentId": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/im/service/workbench",
+    "name_en": "Open service desk and requeue chats from inactive agents",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "打开工作台会回收过期坐席，可能把进行中的会话重新排队或分配。",
+    "reason_en": "Opening the workbench releases expired agents and can requeue or reassign active chats.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/get-monitor-info",
+    "name_en": "View Redis monitoring data",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/cache/monitor/cleanup-preset",
+    "name_en": "Run cache cleanup preset",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会成批清除缓存，可能中断会话或让大量请求同时回源。",
+    "reason_en": "Bulk cache removal can interrupt sessions or cause a surge of database reads.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/monitor/cleanup-presets",
+    "name_en": "List cache cleanup presets for the current connection",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/cache/monitor/clear-cache-all",
+    "name_en": "Clear all keys in the current Redis database",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会成批清除缓存，可能中断会话或让大量请求同时回源。",
+    "reason_en": "Bulk cache removal can interrupt sessions or cause a surge of database reads.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/cache/monitor/clear-cache-key",
+    "name_en": "Delete cache entry by exact key",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除指定缓存键可能让正在使用的会话或任务失效。",
+    "reason_en": "Deleting a cache key may invalidate an active session or job.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/cache/monitor/clear-cache-name",
+    "name_en": "Clear all entries in a named cache",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会成批清除缓存，可能中断会话或让大量请求同时回源。",
+    "reason_en": "Bulk cache removal can interrupt sessions or cause a surge of database reads.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/monitor/db-keys",
+    "name_en": "Scan keys in a Redis database",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "缓存键列表可能包含用户标识和内部业务编号。",
+    "reason_en": "Cache key lists can expose user identifiers and internal references.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/monitor/db-list",
+    "name_en": "List configured Redis databases",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/cache/monitor/delete-key",
+    "name_en": "Delete key from a Redis database",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除指定缓存键可能让正在使用的会话或任务失效。",
+    "reason_en": "Deleting a cache key may invalidate an active session or job.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/monitor/get-keys",
+    "name_en": "List keys in a named cache",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "缓存键列表可能包含用户标识和内部业务编号。",
+    "reason_en": "Cache key lists can expose user identifiers and internal references.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/monitor/get-names",
+    "name_en": "List cache names",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/monitor/get-value",
+    "name_en": "View cached value by key",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "缓存内容可能包含个人资料或尚未处理的业务数据。",
+    "reason_en": "Cached values can contain personal records or pending business data.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/cache/monitor/key-detail",
+    "name_en": "View Redis key details",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "缓存内容可能包含个人资料或尚未处理的业务数据。",
+    "reason_en": "Cached values can contain personal records or pending business data.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/codegen/create-list",
+    "name_en": "Import database tables for code generation",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "dataSourceConfigId": "/admin-api/infra/data-source"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/codegen/db/table/list",
+    "name_en": "List database tables available for import",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "comment"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/codegen/delete",
+    "name_en": "Delete code generation task",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/codegen/delete-list",
+    "name_en": "Delete selected code generation tasks",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会批量删除代码生成配置，重新生成时需要重建映射。",
+    "reason_en": "Bulk deletion removes mappings needed to regenerate code.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/codegen/detail",
+    "name_en": "View code generation settings",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "tableComment",
+      "classComment",
+      "remark",
+      "columnComment",
+      "example"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/codegen/download",
+    "name_en": "Download generated code",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "返回的是代码压缩包，无法作为普通工具结果读取。",
+    "reason_en": "The response is a code archive that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/codegen/preview",
+    "name_en": "Preview generated code",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "filePath"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/codegen/sync-from-db",
+    "name_en": "Sync table schema from database",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "tableId": "/admin-api/infra/codegen/table"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/codegen/table/list",
+    "name_en": "List code generation tasks for a data source",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "tableComment",
+      "classComment",
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/codegen/table/page",
+    "name_en": "List code generation tasks",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "tableComment",
+      "classComment",
+      "remark"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/codegen/update",
+    "name_en": "Edit code generation settings",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/config/create",
+    "name_en": "Create configuration setting",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "通用参数可写入 AI 自身的运行设置，可能改变当前限制。",
+    "reason_en": "Writing runtime parameters could change the AI's own operating limits.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/config/delete",
+    "name_en": "Delete configuration setting",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "删除通用参数可能移除 AI 正在使用的限制。",
+    "reason_en": "Deleting runtime parameters could remove limits used by the AI itself.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/config/delete-list",
+    "name_en": "Delete selected configuration settings",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "删除通用参数可能移除 AI 正在使用的限制。",
+    "reason_en": "Deleting runtime parameters could remove limits used by the AI itself.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/export-excel",
+    "name_en": "Export configuration settings",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/export-fields",
+    "name_en": "List exportable configuration setting fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/get",
+    "name_en": "View configuration setting",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "参数值可能含内部地址或不应外发的业务设置。",
+    "reason_en": "Parameter values may contain internal addresses or private business settings.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description",
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/get-value-by-key",
+    "name_en": "Look up configuration value by key",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "参数值可能含内部地址或不应外发的业务设置。",
+    "reason_en": "Parameter values may contain internal addresses or private business settings.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/page",
+    "name_en": "List configuration settings",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "参数值可能含内部地址或不应外发的业务设置。",
+    "reason_en": "Parameter values may contain internal addresses or private business settings.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description",
+      "remark"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/config/type/create",
+    "name_en": "Create configuration category",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/config/type/delete",
+    "name_en": "Delete configuration category",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/config/type/delete-list",
+    "name_en": "Delete selected configuration categories",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会一次删除多个空配置分类，其他人可能无法按原分类新增参数。",
+    "reason_en": "Deleting several empty groups removes destinations for new settings.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/type/export-excel",
+    "name_en": "Export configuration categories",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/type/export-fields",
+    "name_en": "List exportable configuration category fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/type/get",
+    "name_en": "View configuration category",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/type/page",
+    "name_en": "List configuration categories",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/config/type/simple-list",
+    "name_en": "List configuration category options",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/infra/config/type"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/config/type/update",
+    "name_en": "Edit configuration category",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "修改配置分类状态可能整组停用 AI 自身的运行设置。",
+    "reason_en": "Changing a configuration group can disable the AI's own settings together.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/config/type/update-status",
+    "name_en": "Enable or disable configuration category",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "修改配置分类状态可能整组停用 AI 自身的运行设置。",
+    "reason_en": "Changing a configuration group can disable the AI's own settings together.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/config/update",
+    "name_en": "Edit configuration setting",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "通用参数可写入 AI 自身的运行设置，可能改变当前限制。",
+    "reason_en": "Writing runtime parameters could change the AI's own operating limits.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/data-source/create",
+    "name_en": "Create data source",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "写入数据库连接地址时可能一并设置或替换连接密码。",
+    "reason_en": "Writing a database URL can set or replace its embedded password.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/data-source/delete",
+    "name_en": "Delete data source",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或切换数据源状态可能让依赖它的查询中断。",
+    "reason_en": "Removing or disabling a data source can interrupt dependent queries.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/data-source/export-excel",
+    "name_en": "Export data sources",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/data-source/export-fields",
+    "name_en": "List exportable data source fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/data-source/get",
+    "name_en": "View data source",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示内部数据源名称或数据库类型，可能暴露系统部署信息。",
+    "reason_en": "Data source names and database types can reveal deployment details.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/data-source/list",
+    "name_en": "List all data sources",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示内部数据源名称或数据库类型，可能暴露系统部署信息。",
+    "reason_en": "Data source names and database types can reveal deployment details.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/data-source/list-by-status",
+    "name_en": "List data sources by status",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示内部数据源名称或数据库类型，可能暴露系统部署信息。",
+    "reason_en": "Data source names and database types can reveal deployment details.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/infra/data-source"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/data-source/page",
+    "name_en": "List data sources by page",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示内部数据源名称或数据库类型，可能暴露系统部署信息。",
+    "reason_en": "Data source names and database types can reveal deployment details.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/data-source/test",
+    "name_en": "Test data source connection",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会向目标数据库发起真实连接，可能触发访问告警。",
+    "reason_en": "This opens a real database connection and may trigger access alerts.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/data-source/update",
+    "name_en": "Edit data source",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "写入数据库连接地址时可能一并设置或替换连接密码。",
+    "reason_en": "Writing a database URL can set or replace its embedded password.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/data-source/update-status",
+    "name_en": "Enable or disable data source",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或切换数据源状态可能让依赖它的查询中断。",
+    "reason_en": "Removing or disabling a data source can interrupt dependent queries.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/file/business-upload",
+    "name_en": "Upload file for a business record",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "需要提交实际文件，普通工具调用无法传递这类上传内容。",
+    "reason_en": "This requires a file upload that a JSON tool cannot submit.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/file/config/create",
+    "name_en": "Create storage configuration",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "存储配置可以写入文件服务器密码或对象存储密钥。",
+    "reason_en": "Storage settings can set a file server password or object storage keys.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/file/config/delete",
+    "name_en": "Delete storage configuration",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "移除或切换存储配置可能影响后续上传和已有文件访问。",
+    "reason_en": "Removing or switching storage can disrupt uploads or existing file access.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/file/config/delete-list",
+    "name_en": "Delete selected storage configurations",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "移除或切换存储配置可能影响后续上传和已有文件访问。",
+    "reason_en": "Removing or switching storage can disrupt uploads or existing file access.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/config/get",
+    "name_en": "View storage configuration",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "即使已剔除密钥，存储配置仍可能暴露内部地址和目录。",
+    "reason_en": "Storage settings can reveal internal locations and paths even after secrets are removed.",
+    "sensitive_fields": [
+      "basePath",
+      "domain",
+      "host",
+      "endpoint"
+    ],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/config/page",
+    "name_en": "List storage configurations",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "即使已剔除密钥，存储配置仍可能暴露内部地址和目录。",
+    "reason_en": "Storage settings can reveal internal locations and paths even after secrets are removed.",
+    "sensitive_fields": [
+      "basePath",
+      "domain",
+      "host",
+      "endpoint"
+    ],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/config/simple-list",
+    "name_en": "List storage configuration options",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/infra/file/config"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/file/config/test",
+    "name_en": "Test storage configuration",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "测试会实际写入并尝试清理探测文件，清理失败时会留下文件。",
+    "reason_en": "The test uploads a probe file that may remain if cleanup fails.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/file/config/update",
+    "name_en": "Edit storage configuration",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "存储配置可以写入文件服务器密码或对象存储密钥。",
+    "reason_en": "Storage settings can set a file server password or object storage keys.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/file/config/update-master",
+    "name_en": "Set default storage configuration",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "移除或切换存储配置可能影响后续上传和已有文件访问。",
+    "reason_en": "Removing or switching storage can disrupt uploads or existing file access.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/file/create-directory",
+    "name_en": "Create folder",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "configId": "/admin-api/infra/file/config"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/file/delete",
+    "name_en": "Delete file",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/file/delete-by-key",
+    "name_en": "Delete file or folder by storage key",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "按路径或批量删除文件可能让业务记录中的附件无法打开。",
+    "reason_en": "Path-based or bulk deletion can break attachments in business records.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "configId": "/admin-api/infra/file/config"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/file/delete-by-keys",
+    "name_en": "Delete selected files by storage key",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "按路径或批量删除文件可能让业务记录中的附件无法打开。",
+    "reason_en": "Path-based or bulk deletion can break attachments in business records.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "configId": "/admin-api/infra/file/config"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/file/delete-list",
+    "name_en": "Delete selected files",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "按路径或批量删除文件可能让业务记录中的附件无法打开。",
+    "reason_en": "Path-based or bulk deletion can break attachments in business records.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/list-objects",
+    "name_en": "List folder contents",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "key",
+      "url",
+      "currentPrefix",
+      "nextMarker"
+    ],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/page",
+    "name_en": "List files",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "path",
+      "url"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/private/{config_id}/{path:path}",
+    "name_en": "Read private file",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "接口直接返回文件内容，无法作为普通 JSON 工具结果读取。",
+    "reason_en": "This serves file bytes outside the JSON tool contract.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/file/rename",
+    "name_en": "Rename file or folder",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "目录改名会影响所有下级文件，已有链接可能失效。",
+    "reason_en": "Renaming a directory affects all descendants and may break existing links.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1001003005
+    ],
+    "references": {
+      "configId": "/admin-api/infra/file/config"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/search",
+    "name_en": "Search files",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "path",
+      "url"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/file/upload",
+    "name_en": "Upload file",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "需要提交实际文件，普通工具调用无法传递这类上传内容。",
+    "reason_en": "This requires a file upload that a JSON tool cannot submit.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/file/{config_id}/get/{path:path}",
+    "name_en": "Download file",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "接口直接返回文件内容，无法作为普通 JSON 工具结果读取。",
+    "reason_en": "This serves file bytes outside the JSON tool contract.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/job/create",
+    "name_en": "Create scheduled job",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变任务的执行时间或启停状态，可能重复执行或漏跑。",
+    "reason_en": "Schedule or status changes can cause missed or repeated runs.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/job/delete",
+    "name_en": "Delete scheduled job",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除调度任务后，对应业务将不再按时执行。",
+    "reason_en": "Deleting scheduled jobs stops their future runs.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/job/delete-list",
+    "name_en": "Delete selected scheduled jobs",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除调度任务后，对应业务将不再按时执行。",
+    "reason_en": "Deleting scheduled jobs stops their future runs.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/export-excel",
+    "name_en": "Export scheduled jobs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/export-fields",
+    "name_en": "List exportable scheduled job fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/get",
+    "name_en": "View scheduled job",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/get_next_times",
+    "name_en": "View upcoming job run times",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/log/export-excel",
+    "name_en": "Export job execution logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "result"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/log/export-fields",
+    "name_en": "List exportable job execution log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/log/get",
+    "name_en": "View job execution log",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "任务参数和执行结果可能含内部业务数据。",
+    "reason_en": "Job parameters and results may expose internal business data.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "result"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/log/page",
+    "name_en": "List job execution logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "任务参数和执行结果可能含内部业务数据。",
+    "reason_en": "Job parameters and results may expose internal business data.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "result"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/job/page",
+    "name_en": "List scheduled jobs",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/job/sync",
+    "name_en": "Sync scheduled jobs",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "同步会改动调度器中的任务安排，可能影响下一次执行。",
+    "reason_en": "Synchronizing the scheduler can change when jobs next run.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/job/trigger",
+    "name_en": "Run scheduled job now",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会立即执行后台任务，可能重复处理业务数据。",
+    "reason_en": "This starts a background job immediately and may repeat business operations.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/job/update",
+    "name_en": "Edit scheduled job",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变任务的执行时间或启停状态，可能重复执行或漏跑。",
+    "reason_en": "Schedule or status changes can cause missed or repeated runs.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/job/update-status",
+    "name_en": "Pause or resume scheduled job",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变任务的执行时间或启停状态，可能重复执行或漏跑。",
+    "reason_en": "Schedule or status changes can cause missed or repeated runs.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/logger/api-access-log/export-excel",
+    "name_en": "Export API access logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "userIp"
+    ],
+    "free_text_fields": [
+      "requestParams",
+      "responseBody",
+      "resultMsg"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/logger/api-access-log/export-fields",
+    "name_en": "List exportable API access log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/logger/api-access-log/page",
+    "name_en": "List API access logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "请求参数和响应正文可能包含用户资料或业务明细。",
+    "reason_en": "Request parameters and response bodies can contain personal or business details.",
+    "sensitive_fields": [
+      "userIp"
+    ],
+    "free_text_fields": [
+      "requestParams",
+      "responseBody",
+      "resultMsg"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/logger/api-error-log/export-excel",
+    "name_en": "Export API error logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "userIp",
+      "exceptionFileName"
+    ],
+    "free_text_fields": [
+      "requestParams",
+      "exceptionMessage",
+      "exceptionRootCauseMessage",
+      "exceptionStackTrace"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/logger/api-error-log/export-fields",
+    "name_en": "List exportable API error log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/logger/api-error-log/page",
+    "name_en": "List API error logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "错误详情可能暴露请求内容、内部路径和调用栈。",
+    "reason_en": "Error details can expose request data, internal paths and stack traces.",
+    "sensitive_fields": [
+      "userIp",
+      "exceptionFileName"
+    ],
+    "free_text_fields": [
+      "requestParams",
+      "exceptionMessage",
+      "exceptionRootCauseMessage",
+      "exceptionStackTrace"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/logger/api-error-log/update-status",
+    "name_en": "Update API error log status",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/consumers",
+    "name_en": "List deployed message consumers",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/mq/create",
+    "name_en": "Create message definition",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变队列消费方式，可能中断消息处理或导致重复处理。",
+    "reason_en": "Changing queue consumers can interrupt processing or repeat work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/mq/delete",
+    "name_en": "Delete message definition",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变队列消费方式，可能中断消息处理或导致重复处理。",
+    "reason_en": "Changing queue consumers can interrupt processing or repeat work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/export-excel",
+    "name_en": "Export message definitions",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/export-fields",
+    "name_en": "List exportable message definition fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/get",
+    "name_en": "View message definition",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/log/export-excel",
+    "name_en": "Export message consumption logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "result"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/log/export-fields",
+    "name_en": "List exportable message consumption log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/log/get",
+    "name_en": "View message consumption log",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "消息载荷和处理结果可能包含完整的业务记录。",
+    "reason_en": "Message payloads and results can include entire business records.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "result",
+      "payload"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/log/page",
+    "name_en": "List message consumption logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "消息载荷和处理结果可能包含完整的业务记录。",
+    "reason_en": "Message payloads and results can include entire business records.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "result",
+      "payload"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/mq/page",
+    "name_en": "List message definitions",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/infra/mq/update",
+    "name_en": "Edit message definition",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会改变队列消费方式，可能中断消息处理或导致重复处理。",
+    "reason_en": "Changing queue consumers can interrupt processing or repeat work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/infra/online/force-logout",
+    "name_en": "Force online user to sign out",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "强制下线会中断设备上的操作，未保存的内容可能丢失。",
+    "reason_en": "Forced sign-out interrupts device activity and can lose unsaved work.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "tokenId": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/online/list",
+    "name_en": "List online users",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "设备和登录记录会暴露会话标识、网络地址或登录位置。",
+    "reason_en": "Device records expose session identifiers, network addresses or sign-in locations.",
+    "sensitive_fields": [
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/server/list",
+    "name_en": "View server monitoring data",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "主机信息包含内部网络地址和服务器目录。",
+    "reason_en": "Host details include internal network addresses and server paths.",
+    "sensitive_fields": [
+      "computerIp",
+      "home",
+      "userDir",
+      "dirName"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/websocket/broadcast",
+    "name_en": "Broadcast WebSocket message to all online users",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "广播会立即把消息发给多个在线用户，发错后难以撤回。",
+    "reason_en": "Broadcasts reach multiple connected users immediately and are hard to retract.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/infra/websocket/send-to-user",
+    "name_en": "Send WebSocket message to a user",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "userId": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/infra/websocket/status",
+    "name_en": "View WebSocket connection status",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/address/list",
+    "name_en": "List shipping addresses for a member",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "收货地址包含收件人、电话和具体住址。",
+    "reason_en": "Delivery records contain recipient names, phone numbers and street addresses.",
+    "sensitive_fields": [
+      "mobile",
+      "detailAddress"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/config/get",
+    "name_en": "View member settings",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/config/save",
+    "name_en": "Save member settings",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会调整积分抵扣、有效期或注销数据保留期限，影响所有会员。",
+    "reason_en": "This changes point rules or data retention for all members.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/experience-record/get",
+    "name_en": "View member experience record",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/experience-record/page",
+    "name_en": "List member experience records",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/group/create",
+    "name_en": "Create member group",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/member/group/delete",
+    "name_en": "Delete member group",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/group/get",
+    "name_en": "View member group",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/group/page",
+    "name_en": "List member groups",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/group/simple-list",
+    "name_en": "List enabled member groups",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/member/group"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/group/update",
+    "name_en": "Edit member group",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/group/update-status",
+    "name_en": "Enable or disable member group",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/level-record/get",
+    "name_en": "View member level change",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark",
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/level-record/page",
+    "name_en": "List member level changes",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark",
+      "description"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/level/create",
+    "name_en": "Create member level",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/member/level/delete",
+    "name_en": "Delete member level",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/level/get",
+    "name_en": "View member level",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "icon",
+      "backgroundUrl"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/level/list",
+    "name_en": "List member levels",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "icon",
+      "backgroundUrl"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/level/simple-list",
+    "name_en": "List enabled member levels",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "icon"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/member/level"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/level/update",
+    "name_en": "Edit member level",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/level/update-status",
+    "name_en": "Enable or disable member level",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/point/record/page",
+    "name_en": "View member points history",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/profile-index/create",
+    "name_en": "Create profile metric",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/member/profile-index/delete",
+    "name_en": "Delete profile metric",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/profile-index/get",
+    "name_en": "View profile metric",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/profile-index/list",
+    "name_en": "List profile metrics by ID",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/profile-index/page",
+    "name_en": "List profile metrics",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/profile-index/update",
+    "name_en": "Edit profile metric",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/profile-index/update-status",
+    "name_en": "Enable or disable profile metric",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/segment/clear-cache",
+    "name_en": "Clear and rebuild member segment cache",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/segment/create",
+    "name_en": "Create member segment",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/member/segment/delete",
+    "name_en": "Delete member segment",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/segment/get",
+    "name_en": "View member segment",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "value"
+    ],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/segment/get-user-ids",
+    "name_en": "List member IDs in a segment",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "可按分群批量识别会员，可能泄露个人所属群体。",
+    "reason_en": "Member lists can reveal who belongs to a targeted segment.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/segment/page",
+    "name_en": "List member segments",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "value"
+    ],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/segment/update",
+    "name_en": "Edit member segment",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/segment/update-status",
+    "name_en": "Enable or disable member segment",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/segment/user-page",
+    "name_en": "List members in a segment",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "可按分群批量识别会员，可能泄露个人所属群体。",
+    "reason_en": "Member lists can reveal who belongs to a targeted segment.",
+    "sensitive_fields": [
+      "mobile"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/member/user",
+      "name": "nickname"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/sign-in/config/create",
+    "name_en": "Create check-in rule",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/member/sign-in/config/delete",
+    "name_en": "Delete check-in rule",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/sign-in/config/get",
+    "name_en": "View check-in rule",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/sign-in/config/list",
+    "name_en": "List check-in rules",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/sign-in/config/update",
+    "name_en": "Edit check-in rule",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/sign-in/config/update-status",
+    "name_en": "Enable or disable check-in rule",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/sign-in/record/page",
+    "name_en": "View member check-in history",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/tag/create",
+    "name_en": "Create member tag",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/member/tag/delete",
+    "name_en": "Delete member tag",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/tag/get",
+    "name_en": "View member tag",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/tag/list",
+    "name_en": "List member tags by ID",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/tag/page",
+    "name_en": "List member tags",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/tag/simple-list",
+    "name_en": "List all member tags",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/tag/update",
+    "name_en": "Edit member tag",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/member/tag/update-user-tag",
+    "name_en": "Add or remove tags for selected members",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "一次最多为 200 名会员增删 100 个标签。移除会解除所选会员与标签的关联。",
+    "reason_en": "Adds or removes up to 100 tags for up to 200 members. Removal unlinks the selected tags from those members.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "userIds": "/admin-api/member/user",
+      "tagIds": "/admin-api/member/tag"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/user/credentials",
+    "name_en": "View member sign-in methods and verification status",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示会员是否设置密码及绑定方式，可能暴露登录信息。",
+    "reason_en": "This reveals whether a password is set and which sign-in methods are linked.",
+    "sensitive_fields": [
+      "mobile"
+    ],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/user/get",
+    "name_en": "View member",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "mobile",
+      "email",
+      "avatar",
+      "registerIp",
+      "loginIp"
+    ],
+    "free_text_fields": [
+      "mark"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/member/user/online-devices",
+    "name_en": "Sign a member out of one device",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "强制下线会中断设备上的操作，未保存的内容可能丢失。",
+    "reason_en": "Forced sign-out interrupts device activity and can lose unsaved work.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "familyId": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/user/online-devices",
+    "name_en": "List online devices for a member",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "设备和登录记录会暴露会话标识、网络地址或登录位置。",
+    "reason_en": "Device records expose session identifiers, network addresses or sign-in locations.",
+    "sensitive_fields": [
+      "ipaddr"
+    ],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/user/page",
+    "name_en": "List members",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "mobile",
+      "email",
+      "avatar",
+      "registerIp",
+      "loginIp"
+    ],
+    "free_text_fields": [
+      "mark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/user/point-adjustment",
+    "name_en": "Check result of member points adjustment",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/user/simple-list-by-ids",
+    "name_en": "List member summaries by ID",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "mobile"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/member/user"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/member/user/simple-page",
+    "name_en": "List member summaries by page",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "mobile"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/member/user"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/user/update",
+    "name_en": "Edit member",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "修改会员联系方式或状态可能影响本人登录和接收通知。",
+    "reason_en": "Changing member contact details or status can affect sign-in and notifications.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "areaId": "/admin-api/system/area",
+      "tagIds": "/admin-api/member/tag",
+      "groupId": "/admin-api/member/group"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/user/update-level",
+    "name_en": "Adjust member level",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "直接调整会员等级会改变折扣和权益。",
+    "reason_en": "Changing membership level can alter discounts and benefits.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "levelId": "/admin-api/member/level"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/member/user/update-point",
+    "name_en": "Adjust member points",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会直接增减会员可用积分，影响可抵扣金额。",
+    "reason_en": "Adjusting a member's points changes their available spending credit.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "bizId": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/app/get",
+    "name_en": "View payment app",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/app/page",
+    "name_en": "List payment apps",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/app/update",
+    "name_en": "Update payment app",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "修改支付应用或停用它可能中断订单收款。",
+    "reason_en": "Changing or disabling a payment application may interrupt collections.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/app/update-status",
+    "name_en": "Enable or disable payment app",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "修改支付应用或停用它可能中断订单收款。",
+    "reason_en": "Changing or disabling a payment application may interrupt collections.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/channel/create",
+    "name_en": "Create payment channel",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "更换支付渠道绑定或状态可能让支付请求失败。",
+    "reason_en": "Changing a channel binding or status can cause payment requests to fail.",
+    "sensitive_fields": [
+      "merchantMask",
+      "gatewayAppMask"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ],
+    "references": {
+      "appId": "/admin-api/pay/app"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/channel/get",
+    "name_en": "View payment channel",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "merchantMask",
+      "gatewayAppMask"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/channel/page",
+    "name_en": "List payment channels",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "merchantMask",
+      "gatewayAppMask"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/channel/update",
+    "name_en": "Update payment channel",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "更换支付渠道绑定或状态可能让支付请求失败。",
+    "reason_en": "Changing a channel binding or status can cause payment requests to fail.",
+    "sensitive_fields": [
+      "merchantMask",
+      "gatewayAppMask"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/channel/update-status",
+    "name_en": "Enable or disable payment channel",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "更换支付渠道绑定或状态可能让支付请求失败。",
+    "reason_en": "Changing a channel binding or status can cause payment requests to fail.",
+    "sensitive_fields": [
+      "merchantMask",
+      "gatewayAppMask"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/demo-order/create",
+    "name_en": "Create demo order",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ],
+    "references": {
+      "memberId": "/admin-api/member/user"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/demo-order/get",
+    "name_en": "View demo order",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/demo-order/mock-pay",
+    "name_en": "Simulate demo order payment",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会把演示订单标记为已付款，测试记录可能被误当成实收。",
+    "reason_en": "This marks a demo order as paid and can be mistaken for a real collection.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ],
+    "references": {
+      "attemptId": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/demo-order/page",
+    "name_en": "List demo orders",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/demo-order/refund",
+    "name_en": "Refund demo order in full",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会发起或重试退款，款项可能实际退回付款人。",
+    "reason_en": "This starts or retries a refund and may send money back to the payer.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/notice/get",
+    "name_en": "View payment notification",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/notice/page",
+    "name_en": "List payment notifications",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/pay/notice"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/notice/retry",
+    "name_en": "Resend payment notification",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "重发支付通知可能触发下游再次处理订单。",
+    "reason_en": "Retrying a payment notice may cause downstream order processing to run again.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/order/close",
+    "name_en": "Close payment record",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "关单后买家可能无法继续付款。",
+    "reason_en": "Closing an order may prevent the buyer from paying.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/order/get",
+    "name_en": "View payment record",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/order/page",
+    "name_en": "List payment records",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/pay/order"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/order/sync",
+    "name_en": "Sync payment status",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "同步会按渠道结果更新本地账务状态，可能触发后续通知。",
+    "reason_en": "Reconciliation updates local financial status and may trigger notifications.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/refund/create",
+    "name_en": "Create refund",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会发起或重试退款，款项可能实际退回付款人。",
+    "reason_en": "This starts or retries a refund and may send money back to the payer.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ],
+    "resultNote": {
+      "zh-CN": "已提交，退款是否到账请到退款单核对。",
+      "en-US": "Submitted. Check the refund record to verify whether the funds have arrived."
+    },
+    "references": {
+      "orderId": "/admin-api/pay/order"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/refund/get",
+    "name_en": "View refund",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/refund/page",
+    "name_en": "List refunds",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/refund/retry",
+    "name_en": "Retry refund",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会发起或重试退款，款项可能实际退回付款人。",
+    "reason_en": "This starts or retries a refund and may send money back to the payer.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ],
+    "resultNote": {
+      "zh-CN": "已提交，退款是否到账请到退款单核对。",
+      "en-US": "Submitted. Check the refund record to verify whether the funds have arrived."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/refund/sync",
+    "name_en": "Sync refund status",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "同步会按渠道结果更新本地账务状态，可能触发后续通知。",
+    "reason_en": "Reconciliation updates local financial status and may trigger notifications.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/product/brand/create",
+    "name_en": "Create brand",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/product/brand/delete",
+    "name_en": "Delete brand",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/product/brand/page",
+    "name_en": "List brands",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/product/brand/update",
+    "name_en": "Edit brand",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/product/category/create",
+    "name_en": "Create product category",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "parentId": "/admin-api/product/category"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/product/category/delete",
+    "name_en": "Delete product category",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/product/category/list",
+    "name_en": "List product categories",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/product/category/update",
+    "name_en": "Edit product category",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/product/property/create",
+    "name_en": "Create product specification",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/product/property/delete",
+    "name_en": "Delete product specification",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/product/property/page",
+    "name_en": "List product specifications",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/product/property/update",
+    "name_en": "Edit product specification",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/product/spu/create",
+    "name_en": "Create product",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "categoryId": "/admin-api/product/category",
+      "brandId": "/admin-api/product/brand"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/product/spu/delete",
+    "name_en": "Delete product",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/product/spu/get",
+    "name_en": "View product",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "coverUrl"
+    ],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/product/spu/page",
+    "name_en": "List products",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "coverUrl"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/product/spu"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/product/spu/update",
+    "name_en": "Edit product",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会整体替换最多 100 个规格的价格和库存。未提交且未预占的规格会被删除。",
+    "reason_en": "Replaces prices and stock for up to 100 variants. Omitted variants without reservations are deleted.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "categoryId": "/admin-api/product/category",
+      "brandId": "/admin-api/product/brand"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/product/spu/update-status",
+    "name_en": "Publish or unpublish product",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/announcement/create",
+    "name_en": "Create announcement",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/announcement/delete",
+    "name_en": "Delete announcement",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/announcement/delete-list",
+    "name_en": "Delete selected announcements",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "批量删除会让员工无法再查阅这些公告。",
+    "reason_en": "Bulk deletion makes these announcements unavailable to staff.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/announcement/get",
+    "name_en": "View announcement",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/announcement/page",
+    "name_en": "List announcements",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/announcement/publish",
+    "name_en": "Publish announcement now",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "公告会在指定时间或立即对目标人群可见，误发可能扩散未确认的信息。",
+    "reason_en": "Immediate or scheduled publication can share unverified information with the audience.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/announcement/schedule-publish",
+    "name_en": "Schedule announcement for publication",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "公告会在指定时间或立即对目标人群可见，误发可能扩散未确认的信息。",
+    "reason_en": "Immediate or scheduled publication can share unverified information with the audience.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/announcement/update",
+    "name_en": "Edit announcement",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/area/get-by-ip",
+    "name_en": "Look up region by IP address",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/area/tree",
+    "name_en": "View region tree",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/bind-mobile",
+    "name_en": "Link mobile number",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "绑定手机需要本人完成验证，代办可能把登录方式关联到错误号码。",
+    "reason_en": "Phone binding requires personal verification and could link the wrong number.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/auth/codes",
+    "name_en": "List my permission codes",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/auth/get-permission-info",
+    "name_en": "View my permissions",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "email",
+      "avatar"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/login",
+    "name_en": "Sign in with username and password",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "该流程会建立或刷新登录会话并返回访问令牌。",
+    "reason_en": "This flow starts or refreshes a sign-in session and returns an access token.",
+    "sensitive_fields": [
+      "accessToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/logout",
+    "name_en": "Sign out",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会撤销当前浏览器的登录会话并清除登录凭据。",
+    "reason_en": "This revokes the browser session and clears sign-in credentials.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/auth/password-policy",
+    "name_en": "View password policy",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/qr-login/cancel",
+    "name_en": "Cancel QR code sign-in",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "扫码登录依赖本人设备和一次性票据，代办可能取消或确认错误的登录。",
+    "reason_en": "QR sign-in depends on a personal device and one-time ticket and could affect the wrong session.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/qr-login/confirm",
+    "name_en": "Approve or reject QR code sign-in",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "扫码登录依赖本人设备和一次性票据，代办可能取消或确认错误的登录。",
+    "reason_en": "QR sign-in depends on a personal device and one-time ticket and could affect the wrong session.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/qr-login/consume",
+    "name_en": "Complete QR code sign-in",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "该流程会建立或刷新登录会话并返回访问令牌。",
+    "reason_en": "This flow starts or refreshes a sign-in session and returns an access token.",
+    "sensitive_fields": [
+      "accessToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/qr-login/create",
+    "name_en": "Generate sign-in QR code",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "扫码登录依赖本人设备和一次性票据，代办可能取消或确认错误的登录。",
+    "reason_en": "QR sign-in depends on a personal device and one-time ticket and could affect the wrong session.",
+    "sensitive_fields": [
+      "ticket",
+      "code"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/auth/qr-login/enabled",
+    "name_en": "Check if QR code sign-in is enabled",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/qr-login/poll",
+    "name_en": "Check QR code sign-in status",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "轮询要核对发起扫码的浏览器和票据，工具无法代替原浏览器。",
+    "reason_en": "Polling depends on the original browser binding and QR sign-in ticket.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/qr-login/scan",
+    "name_en": "Scan sign-in QR code",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "扫码登录依赖本人设备和一次性票据，代办可能取消或确认错误的登录。",
+    "reason_en": "QR sign-in depends on a personal device and one-time ticket and could affect the wrong session.",
+    "sensitive_fields": [
+      "code",
+      "ip"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/refresh-token",
+    "name_en": "Refresh sign-in token",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "该流程会建立或刷新登录会话并返回访问令牌。",
+    "reason_en": "This flow starts or refreshes a sign-in session and returns an access token.",
+    "sensitive_fields": [
+      "accessToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/register",
+    "name_en": "Register account",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "该流程会建立或刷新登录会话并返回访问令牌。",
+    "reason_en": "This flow starts or refreshes a sign-in session and returns an access token.",
+    "sensitive_fields": [
+      "accessToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/auth/registration-enabled",
+    "name_en": "Check if registration is open",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/reset-password",
+    "name_en": "Reset forgotten password",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会直接修改登录密码，可能导致本人无法登录。",
+    "reason_en": "This directly changes a password and may lock its owner out.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/send-bind-mobile-code",
+    "name_en": "Send verification code to link mobile number",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "绑定手机需要本人完成验证，代办可能把登录方式关联到错误号码。",
+    "reason_en": "Phone binding requires personal verification and could link the wrong number.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/send-password-reset-code",
+    "name_en": "Send password reset code",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会向登录或找回密码所用的联系方式发送一次性验证码。",
+    "reason_en": "This sends a one-time code for sign-in or password recovery.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/send-sms-code",
+    "name_en": "Send SMS verification code",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会向登录或找回密码所用的联系方式发送一次性验证码。",
+    "reason_en": "This sends a one-time code for sign-in or password recovery.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/sms-login",
+    "name_en": "Sign in with SMS verification code",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "该流程会建立或刷新登录会话并返回访问令牌。",
+    "reason_en": "This flow starts or refreshes a sign-in session and returns an access token.",
+    "sensitive_fields": [
+      "accessToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/social-auth-redirect",
+    "name_en": "Get social sign-in authorization URL",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会为当前浏览器创建第三方登录状态并返回授权地址。",
+    "reason_en": "This creates browser-bound sign-in state and returns an authorization URL.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/auth/social-callback",
+    "name_en": "Receive social sign-in result via redirect",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会消耗一次性登录状态并转交授权码，代办会打断浏览器登录。",
+    "reason_en": "This consumes one-time state and forwards a code, which can interrupt browser sign-in.",
+    "sensitive_fields": [
+      "Location"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/social-callback",
+    "name_en": "Receive social sign-in result via form submission",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会消耗一次性登录状态并转交授权码，代办会打断浏览器登录。",
+    "reason_en": "This consumes one-time state and forwards a code, which can interrupt browser sign-in.",
+    "sensitive_fields": [
+      "Location"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/social-login",
+    "name_en": "Sign in with social account",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "该流程会建立或刷新登录会话并返回访问令牌。",
+    "reason_en": "This flow starts or refreshes a sign-in session and returns an access token.",
+    "sensitive_fields": [
+      "accessToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/auth/social-providers",
+    "name_en": "List available social sign-in providers",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/auth/websocket-ticket",
+    "name_en": "Get WebSocket ticket",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "返回可用于建立实时连接的一次性登录票据。",
+    "reason_en": "This returns a one-time ticket for opening a live connection.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/captcha/check",
+    "name_en": "Verify CAPTCHA",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "人机验证需要本人完成，响应中含挑战令牌或验证凭证。",
+    "reason_en": "Human verification returns a challenge token or proof meant for the user.",
+    "sensitive_fields": [
+      "verification"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/captcha/config",
+    "name_en": "View CAPTCHA settings",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/captcha/get",
+    "name_en": "Generate CAPTCHA",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "人机验证需要本人完成，响应中含挑战令牌或验证凭证。",
+    "reason_en": "Human verification returns a challenge token or proof meant for the user.",
+    "sensitive_fields": [
+      "token",
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/dept/create",
+    "name_en": "Create department",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "parentId": "/admin-api/system/dept",
+      "leaderUserId": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dept/delete",
+    "name_en": "Delete department",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dept/delete-list",
+    "name_en": "Delete selected departments",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "批量删除部门或岗位会改变组织结构和人员配置。",
+    "reason_en": "Bulk deletion changes the organizational structure or available posts.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/get",
+    "name_en": "View department",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "phone",
+      "email"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/list",
+    "name_en": "List departments",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "phone",
+      "email"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/dept/post/create",
+    "name_en": "Create position",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dept/post/delete",
+    "name_en": "Delete position",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dept/post/delete-list",
+    "name_en": "Delete selected positions",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "批量删除部门或岗位会改变组织结构和人员配置。",
+    "reason_en": "Bulk deletion changes the organizational structure or available posts.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/post/export-excel",
+    "name_en": "Export positions",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/post/export-fields",
+    "name_en": "List exportable position fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/post/get",
+    "name_en": "View position",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/post/page",
+    "name_en": "List positions",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/post/simple-list",
+    "name_en": "List enabled positions",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/dept/post"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dept/post/update",
+    "name_en": "Edit position",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dept/post/update-status",
+    "name_en": "Enable or disable position",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dept/simple-list",
+    "name_en": "List enabled departments",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/dept"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dept/update",
+    "name_en": "Edit department",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "parentId": "/admin-api/system/dept",
+      "leaderUserId": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dept/update-status",
+    "name_en": "Enable or disable department",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/dict/data/create",
+    "name_en": "Create dictionary entry",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dict/data/delete",
+    "name_en": "Delete dictionary entry",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dict/data/delete-list",
+    "name_en": "Delete selected dictionary entries",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "批量删除字典可能让多个业务页面丢失选项或显示错误。",
+    "reason_en": "Bulk dictionary deletion can break choices or labels across business screens.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/data/export-excel",
+    "name_en": "Export dictionary entries",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/data/export-fields",
+    "name_en": "List exportable dictionary entry fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/data/get",
+    "name_en": "View dictionary entry",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/data/page",
+    "name_en": "List dictionary entries",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/data/simple-list",
+    "name_en": "List enabled dictionary entries",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dict/data/update",
+    "name_en": "Edit dictionary entry",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dict/data/update-status",
+    "name_en": "Enable or disable dictionary entry",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/dict/type/create",
+    "name_en": "Create dictionary type",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dict/type/delete",
+    "name_en": "Delete dictionary type",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/dict/type/delete-list",
+    "name_en": "Delete selected dictionary types",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "批量删除字典可能让多个业务页面丢失选项或显示错误。",
+    "reason_en": "Bulk dictionary deletion can break choices or labels across business screens.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/type/export-excel",
+    "name_en": "Export dictionary types",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/type/export-fields",
+    "name_en": "List exportable dictionary type fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/type/get",
+    "name_en": "View dictionary type",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/type/page",
+    "name_en": "List dictionary types",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/dict/type/simple-list",
+    "name_en": "List dictionary type options",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/dict/type"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dict/type/update",
+    "name_en": "Edit dictionary type",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/dict/type/update-status",
+    "name_en": "Enable or disable dictionary type",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/logger/login-log/export-excel",
+    "name_en": "Export login logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "userIp"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/logger/login-log/export-fields",
+    "name_en": "List exportable login log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/logger/login-log/page",
+    "name_en": "List login logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "审计记录可能暴露员工身份、访问地址和具体操作。",
+    "reason_en": "Audit records can expose staff identities, network addresses and activities.",
+    "sensitive_fields": [
+      "userIp"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/logger/operate-log/export-excel",
+    "name_en": "Export operation logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "userIp",
+      "location"
+    ],
+    "free_text_fields": [
+      "action"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/logger/operate-log/export-fields",
+    "name_en": "List exportable operation log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/logger/operate-log/page",
+    "name_en": "List operation logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "审计记录可能暴露员工身份、访问地址和具体操作。",
+    "reason_en": "Audit records can expose staff identities, network addresses and activities.",
+    "sensitive_fields": [
+      "userIp",
+      "location"
+    ],
+    "free_text_fields": [
+      "action",
+      "extra"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/mail/account/create",
+    "name_en": "Create email account",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会设置或替换发件邮箱的登录密码。",
+    "reason_en": "This can set or replace the outgoing mail account password.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/mail/account/delete",
+    "name_en": "Delete email account",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除发件邮箱可能中断验证码或业务邮件的发送。",
+    "reason_en": "Removing sending accounts can interrupt verification or business email.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/mail/account/delete-list",
+    "name_en": "Delete selected email accounts",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除发件邮箱可能中断验证码或业务邮件的发送。",
+    "reason_en": "Removing sending accounts can interrupt verification or business email.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/account/export-excel",
+    "name_en": "Export email accounts",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "mail",
+      "username",
+      "host"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/account/export-fields",
+    "name_en": "List exportable email account fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/account/get",
+    "name_en": "View email account",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示发件账号和内部邮件服务器信息。",
+    "reason_en": "This reveals sender accounts and mail server details.",
+    "sensitive_fields": [
+      "mail",
+      "username",
+      "host"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/account/page",
+    "name_en": "List email accounts",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示发件账号和内部邮件服务器信息。",
+    "reason_en": "This reveals sender accounts and mail server details.",
+    "sensitive_fields": [
+      "mail",
+      "username",
+      "host"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/account/simple-list",
+    "name_en": "List email account options",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "mail"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/mail/account"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/mail/account/update",
+    "name_en": "Edit email account",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会设置或替换发件邮箱的登录密码。",
+    "reason_en": "This can set or replace the outgoing mail account password.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/log/export-excel",
+    "name_en": "Export email logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "toMail",
+      "ccMail",
+      "bccMail",
+      "fromMail"
+    ],
+    "free_text_fields": [
+      "templateContent",
+      "templateParams",
+      "sendException"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/log/export-fields",
+    "name_en": "List exportable email log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/log/get",
+    "name_en": "View email log",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "邮件记录包含收件地址、正文和模板参数，可能泄露私人通信。",
+    "reason_en": "Recipient addresses, message bodies and parameters can reveal private correspondence.",
+    "sensitive_fields": [
+      "toMail",
+      "ccMail",
+      "bccMail",
+      "fromMail"
+    ],
+    "free_text_fields": [
+      "templateContent",
+      "templateParams",
+      "sendException"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/log/page",
+    "name_en": "List email logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "邮件记录包含收件地址、正文和模板参数，可能泄露私人通信。",
+    "reason_en": "Recipient addresses, message bodies and parameters can reveal private correspondence.",
+    "sensitive_fields": [
+      "toMail",
+      "ccMail",
+      "bccMail",
+      "fromMail"
+    ],
+    "free_text_fields": [
+      "templateContent",
+      "templateParams",
+      "sendException"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/mail/template/create",
+    "name_en": "Create email template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "accountId": "/admin-api/system/mail/account"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/mail/template/delete",
+    "name_en": "Delete email template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/mail/template/delete-list",
+    "name_en": "Delete selected email templates",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "批量删除模板可能使依赖它们的通知无法发送。",
+    "reason_en": "Bulk template deletion can stop dependent notifications.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/template/export-excel",
+    "name_en": "Export email templates",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content",
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/template/export-fields",
+    "name_en": "List exportable email template fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/template/get",
+    "name_en": "View email template",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content",
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/template/page",
+    "name_en": "List email templates",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content",
+      "remark"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/mail/template/send-mail",
+    "name_en": "Send email using template",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "邮件可能发往多个收件人，误发后无法保证撤回。",
+    "reason_en": "Email may reach multiple recipients and cannot reliably be recalled.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/mail/template/simple-list",
+    "name_en": "List email template options",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/mail/template"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/mail/template/update",
+    "name_en": "Edit email template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "accountId": "/admin-api/system/mail/account"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/mail/template/update-status",
+    "name_en": "Enable or disable email template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/notification/create",
+    "name_en": "Create notification",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "mailAccountId": "/admin-api/system/mail/account"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/notification/delete",
+    "name_en": "Delete notification",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/notification/delete-list",
+    "name_en": "Delete selected notifications",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会批量移除通知定义，可能影响后续推送。",
+    "reason_en": "Removing multiple notice definitions may disrupt future delivery.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/get",
+    "name_en": "View notification",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/log/get",
+    "name_en": "View notification log and message details",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "推送记录会暴露收件范围和发布人的登录信息。",
+    "reason_en": "Delivery records reveal recipient groups and publisher sign-in details.",
+    "sensitive_fields": [
+      "avatar",
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/log/page",
+    "name_en": "List notification logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "推送记录会暴露收件范围和发布人的登录信息。",
+    "reason_en": "Delivery records reveal recipient groups and publisher sign-in details.",
+    "sensitive_fields": [
+      "avatar",
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/notification/log"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/message/get",
+    "name_en": "View inbox message",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "管理视图可读取其他人的站内信正文和发布人信息。",
+    "reason_en": "The administrative view can expose other people's messages and publisher details.",
+    "sensitive_fields": [
+      "avatar",
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": [
+      "noticeContent"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/message/get-my",
+    "name_en": "View my inbox message",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "avatar",
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": [
+      "noticeContent"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/message/get-unread-count",
+    "name_en": "Count my unread inbox messages",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/message/get-unread-list",
+    "name_en": "List my latest unread inbox messages",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "avatar",
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": [
+      "noticeContent"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/message/my-page",
+    "name_en": "List my inbox messages",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "avatar",
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": [
+      "noticeContent"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/message/page",
+    "name_en": "List inbox messages",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "管理视图可读取其他人的站内信正文和发布人信息。",
+    "reason_en": "The administrative view can expose other people's messages and publisher details.",
+    "sensitive_fields": [
+      "avatar",
+      "ipaddr",
+      "loginLocation"
+    ],
+    "free_text_fields": [
+      "noticeContent"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/notification/message/update-all-read",
+    "name_en": "Mark all my inbox messages as read",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/notification/message/update-read",
+    "name_en": "Mark selected messages in my inbox as read",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/notification/page",
+    "name_en": "List notifications",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/notification/push-targets",
+    "name_en": "Send notification to selected recipients",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会向指定人群实际推送通知，可能同时触发短信或邮件。",
+    "reason_en": "This sends real notifications and may also trigger text messages or email.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "userIds": "/admin-api/system/user",
+      "deptIds": "/admin-api/system/dept"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/notification/update",
+    "name_en": "Edit notification",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "mailAccountId": "/admin-api/system/mail/account"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/notification/update-status",
+    "name_en": "Enable or disable notification",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/oauth2/client/create",
+    "name_en": "Create OAuth2 client",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "可设置或替换第三方应用用于认证的客户端密钥。",
+    "reason_en": "This can set or replace a third-party application's client secret.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/oauth2/client/delete",
+    "name_en": "Delete OAuth2 client",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用授权应用可能中断正在使用的集成。",
+    "reason_en": "Removing or disabling a client can interrupt active integrations.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/oauth2/client/delete-list",
+    "name_en": "Delete selected OAuth2 clients",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用授权应用可能中断正在使用的集成。",
+    "reason_en": "Removing or disabling a client can interrupt active integrations.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/oauth2/client/get",
+    "name_en": "View OAuth2 client and credential version",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示应用授权范围、回调地址和附加配置。",
+    "reason_en": "This reveals client scopes, redirect addresses and supplementary settings.",
+    "sensitive_fields": [
+      "clientId",
+      "logo"
+    ],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/oauth2/client/page",
+    "name_en": "List OAuth2 clients",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会显示应用授权范围、回调地址和附加配置。",
+    "reason_en": "This reveals client scopes, redirect addresses and supplementary settings.",
+    "sensitive_fields": [
+      "clientId",
+      "logo"
+    ],
+    "free_text_fields": [
+      "description"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/oauth2/client/update",
+    "name_en": "Replace OAuth2 client settings after version check",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "可设置或替换第三方应用用于认证的客户端密钥。",
+    "reason_en": "This can set or replace a third-party application's client secret.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/oauth2/client/update-status",
+    "name_en": "Enable or disable OAuth2 client",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用授权应用可能中断正在使用的集成。",
+    "reason_en": "Removing or disabling a client can interrupt active integrations.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/oauth2/open/authorize",
+    "name_en": "View OAuth2 authorization request",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "这是本人核对授权范围的交互页面数据，工具不应代替用户完成授权流程。",
+    "reason_en": "This supplies an interactive consent step that must stay with the user.",
+    "sensitive_fields": [
+      "logo"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/oauth2/open/authorize",
+    "name_en": "Approve or deny OAuth2 authorization",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "同意授权会把授权码或访问令牌交给第三方应用。",
+    "reason_en": "Granting consent can deliver a code or access token to a third-party application.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/oauth2/open/check-token",
+    "name_en": "Validate OAuth2 access token",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "校验结果会原样返回被检查的访问令牌。",
+    "reason_en": "The response echoes the access token being checked.",
+    "sensitive_fields": [
+      "clientId",
+      "accessToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/oauth2/open/token",
+    "name_en": "Revoke OAuth2 access token",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会直接撤销访问令牌，正在使用的应用可能立即失去访问权。",
+    "reason_en": "Revoking access tokens can immediately disconnect active applications.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/oauth2/open/token",
+    "name_en": "Get OAuth2 access token",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "令牌交换会返回访问令牌和刷新令牌。",
+    "reason_en": "This exchange returns access and refresh tokens.",
+    "sensitive_fields": [
+      "accessToken",
+      "refreshToken"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/oauth2/token/delete",
+    "name_en": "Delete OAuth2 access token",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会直接撤销访问令牌，正在使用的应用可能立即失去访问权。",
+    "reason_en": "Revoking access tokens can immediately disconnect active applications.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/oauth2/token/delete-list",
+    "name_en": "Delete selected OAuth2 access tokens",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会直接撤销访问令牌，正在使用的应用可能立即失去访问权。",
+    "reason_en": "Revoking access tokens can immediately disconnect active applications.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/oauth2/token/page",
+    "name_en": "List OAuth2 access tokens",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "列表包含令牌记录编号、会话关联和授权范围。",
+    "reason_en": "The list reveals token record identifiers, linked sessions and scopes.",
+    "sensitive_fields": [
+      "clientId"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/oauth2/user/get",
+    "name_en": "View user profile via OAuth2",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "员工资料包含登录名、手机号和邮箱等个人信息。",
+    "reason_en": "Staff profiles contain sign-in names, phone numbers and email addresses.",
+    "sensitive_fields": [
+      "mobile",
+      "email",
+      "avatar"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/oauth2/user/update",
+    "name_en": "Edit user profile via OAuth2",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/permission/assign-role-data-scope",
+    "name_en": "Assign data access to role",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会整体替换该角色的数据范围，没列出的部门将看不到。",
+    "reason_en": "This will replace the role’s entire data scope. Departments not listed here will no longer be visible.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "roleId": "/admin-api/system/permission/role",
+      "dataScopeDeptIds": "/admin-api/system/dept"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/permission/assign-role-menu",
+    "name_en": "Assign menus to role",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会用这里列出的菜单替换该角色原来的全部菜单权限，没列出的会被收回。",
+    "reason_en": "These menus will replace all current menu permissions for this role. Access to any menu not listed here will be revoked.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "roleId": "/admin-api/system/permission/role",
+      "menuIds": "/admin-api/system/permission/menu"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/permission/assign-user-role",
+    "name_en": "Assign roles to user",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会用这里列出的角色替换该员工原来的全部角色，没列出的会被收回。",
+    "reason_en": "These roles will replace all of the employee’s current roles. Any role not listed here will be revoked.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "userId": "/admin-api/system/user",
+      "roleIds": "/admin-api/system/permission/role"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/list-role-menus",
+    "name_en": "List menu IDs and permission version for a role",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/list-role-menus-by-ids",
+    "name_en": "List menu IDs for selected roles",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/list-user-roles",
+    "name_en": "List role IDs and permission version for a user",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/permission/menu/create",
+    "name_en": "Create menu",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "调整菜单或权限标识可能改变员工可见页面和可执行操作。",
+    "reason_en": "Menu or permission changes can alter available pages and actions.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "parentId": "/admin-api/system/permission/menu"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/permission/menu/delete",
+    "name_en": "Delete menu",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "调整菜单或权限标识可能改变员工可见页面和可执行操作。",
+    "reason_en": "Menu or permission changes can alter available pages and actions.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/permission/menu/delete-list",
+    "name_en": "Delete selected menus",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "调整菜单或权限标识可能改变员工可见页面和可执行操作。",
+    "reason_en": "Menu or permission changes can alter available pages and actions.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/menu/get",
+    "name_en": "View menu",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/menu/list",
+    "name_en": "List menus",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/menu/simple-list",
+    "name_en": "List enabled menus",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/permission/menu"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/permission/menu/update",
+    "name_en": "Edit menu",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "调整菜单或权限标识可能改变员工可见页面和可执行操作。",
+    "reason_en": "Menu or permission changes can alter available pages and actions.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "parentId": "/admin-api/system/permission/menu"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/permission/menu/update-status",
+    "name_en": "Enable or disable menu",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "调整菜单或权限标识可能改变员工可见页面和可执行操作。",
+    "reason_en": "Menu or permission changes can alter available pages and actions.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/permission/role/create",
+    "name_en": "Create role",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "增删或调整角色会影响权限分配，可能中断员工工作。",
+    "reason_en": "Role changes affect access assignments and can disrupt staff work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/permission/role/delete",
+    "name_en": "Delete role",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "增删或调整角色会影响权限分配，可能中断员工工作。",
+    "reason_en": "Role changes affect access assignments and can disrupt staff work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/permission/role/delete-list",
+    "name_en": "Delete selected roles",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "增删或调整角色会影响权限分配，可能中断员工工作。",
+    "reason_en": "Role changes affect access assignments and can disrupt staff work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/role/export-excel",
+    "name_en": "Export roles",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/role/export-fields",
+    "name_en": "List exportable role fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/role/get",
+    "name_en": "View role",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/role/page",
+    "name_en": "List roles",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ],
+    "rows": {
+      "resource": "/admin-api/system/permission/role"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/permission/role/simple-list",
+    "name_en": "List enabled roles",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "remark"
+    ],
+    "rows": {
+      "resource": "/admin-api/system/permission/role"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/permission/role/update",
+    "name_en": "Edit role",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "增删或调整角色会影响权限分配，可能中断员工工作。",
+    "reason_en": "Role changes affect access assignments and can disrupt staff work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/permission/role/update-status",
+    "name_en": "Enable or disable role",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "增删或调整角色会影响权限分配，可能中断员工工作。",
+    "reason_en": "Role changes affect access assignments and can disrupt staff work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/sms/callback",
+    "name_en": "Receive SMS delivery report",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "这是短信服务商专用回执，代发可能错误更新短信送达状态。",
+    "reason_en": "This provider-only callback can incorrectly update delivery status if invoked as a tool.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/channel/callback-url",
+    "name_en": "Get SMS channel callback URL",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "返回的短信回执地址包含验证回执所用的令牌。",
+    "reason_en": "The returned callback URL embeds the token used to validate delivery reports.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/sms/channel/create",
+    "name_en": "Create SMS channel",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "短信渠道配置可以写入服务商的 API 认证密钥。",
+    "reason_en": "Channel settings can write the SMS provider's API credentials.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/sms/channel/delete",
+    "name_en": "Delete SMS channel",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "移除或停用渠道可能中断短信通知和验证码发送。",
+    "reason_en": "Removing or disabling a channel can interrupt SMS alerts and verification codes.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/sms/channel/delete-list",
+    "name_en": "Delete selected SMS channels",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "移除或停用渠道可能中断短信通知和验证码发送。",
+    "reason_en": "Removing or disabling a channel can interrupt SMS alerts and verification codes.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/channel/get",
+    "name_en": "View SMS channel",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "渠道设置可能暴露内部回调地址或其中的验证参数。",
+    "reason_en": "Channel settings may expose private callback addresses or verification parameters.",
+    "sensitive_fields": [
+      "callbackUrl"
+    ],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/channel/page",
+    "name_en": "List SMS channels",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "渠道设置可能暴露内部回调地址或其中的验证参数。",
+    "reason_en": "Channel settings may expose private callback addresses or verification parameters.",
+    "sensitive_fields": [
+      "callbackUrl"
+    ],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/channel/simple-list",
+    "name_en": "List SMS channel options",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/sms/channel"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/sms/channel/update",
+    "name_en": "Edit SMS channel",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "短信渠道配置可以写入服务商的 API 认证密钥。",
+    "reason_en": "Channel settings can write the SMS provider's API credentials.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/sms/channel/update-status",
+    "name_en": "Enable or disable SMS channel",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "移除或停用渠道可能中断短信通知和验证码发送。",
+    "reason_en": "Removing or disabling a channel can interrupt SMS alerts and verification codes.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/log/export-excel",
+    "name_en": "Export SMS logs",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "mobile"
+    ],
+    "free_text_fields": [
+      "templateContent",
+      "templateParams",
+      "apiSendMsg",
+      "apiReceiveMsg"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/log/export-fields",
+    "name_en": "List exportable SMS log fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/log/page",
+    "name_en": "List SMS logs",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "短信日志包含手机号、短信正文及模板参数。",
+    "reason_en": "SMS logs include phone numbers, message bodies and template parameters.",
+    "sensitive_fields": [
+      "mobile"
+    ],
+    "free_text_fields": [
+      "templateContent",
+      "templateParams",
+      "apiSendMsg",
+      "apiReceiveMsg"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/sms/template/create",
+    "name_en": "Create SMS template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "apiTemplateId": null,
+      "channelId": "/admin-api/system/sms/channel"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/sms/template/delete",
+    "name_en": "Delete SMS template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/sms/template/delete-list",
+    "name_en": "Delete selected SMS templates",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "批量删除模板可能使依赖它们的通知无法发送。",
+    "reason_en": "Bulk template deletion can stop dependent notifications.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/template/export-excel",
+    "name_en": "Export SMS templates",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content",
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/template/export-fields",
+    "name_en": "List exportable SMS template fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/template/get",
+    "name_en": "View SMS template",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content",
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/template/page",
+    "name_en": "List SMS templates",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [
+      "content",
+      "remark"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/sms/template/send-sms",
+    "name_en": "Send SMS using template",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "会向真实号码发送短信，可能打扰收件人并产生费用。",
+    "reason_en": "This sends a real text message and may disturb the recipient or incur charges.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/sms/template/simple-list",
+    "name_en": "List SMS template options",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/sms/template"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/sms/template/update",
+    "name_en": "Edit SMS template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "apiTemplateId": null,
+      "channelId": "/admin-api/system/sms/channel"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/sms/template/update-status",
+    "name_en": "Enable or disable SMS template",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/social/client/create",
+    "name_en": "Create social client",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会写入第三方登录应用密钥或认证配置中的私密参数。",
+    "reason_en": "This can write a social sign-in client secret or private authentication settings.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/social/client/delete",
+    "name_en": "Delete social client",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用第三方登录配置可能导致已绑定用户无法登录。",
+    "reason_en": "Removing or disabling an identity provider can block sign-in for linked users.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/social/client/delete-list",
+    "name_en": "Delete selected social clients",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用第三方登录配置可能导致已绑定用户无法登录。",
+    "reason_en": "Removing or disabling an identity provider can block sign-in for linked users.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/social/client/get",
+    "name_en": "View social client",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "登录应用配置可能暴露外部应用标识和内部跳转地址。",
+    "reason_en": "Sign-in settings can reveal external application identifiers and redirect addresses.",
+    "sensitive_fields": [
+      "clientId",
+      "agentId"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/social/client/page",
+    "name_en": "List social clients",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "登录应用配置可能暴露外部应用标识和内部跳转地址。",
+    "reason_en": "Sign-in settings can reveal external application identifiers and redirect addresses.",
+    "sensitive_fields": [
+      "clientId",
+      "agentId"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/social/client/send-subscribe-message",
+    "name_en": "Send subscription message",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "订阅消息会实际发送给外部用户，误发后难以撤回。",
+    "reason_en": "Subscription messages reach external users and are hard to retract.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "userId": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/social/client/types",
+    "name_en": "List supported social sign-in channels",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/social/client/update",
+    "name_en": "Edit social client",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会写入第三方登录应用密钥或认证配置中的私密参数。",
+    "reason_en": "This can write a social sign-in client secret or private authentication settings.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/social/client/update-status",
+    "name_en": "Enable or disable social client",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用第三方登录配置可能导致已绑定用户无法登录。",
+    "reason_en": "Removing or disabling an identity provider can block sign-in for linked users.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/social/user/bind",
+    "name_en": "Link social account using authorization code",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "绑定会消费第三方授权码并关联当前身份，必须由本人完成。",
+    "reason_en": "Binding uses a one-time code to link a sign-in identity and requires the account owner.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/social/user/get",
+    "name_en": "View social user",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会暴露第三方用户标识、昵称和头像，可能关联不同平台的身份。",
+    "reason_en": "External identifiers, names and avatars can link identities across platforms.",
+    "sensitive_fields": [
+      "openid",
+      "avatar"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/social/user/get-bind-list",
+    "name_en": "List linked social accounts",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "openid",
+      "avatar"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/social/user/page",
+    "name_en": "List social users",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "会暴露第三方用户标识、昵称和头像，可能关联不同平台的身份。",
+    "reason_en": "External identifiers, names and avatars can link identities across platforms.",
+    "sensitive_fields": [
+      "openid",
+      "avatar"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/social/user/unbind",
+    "name_en": "Unlink social account",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "解绑可能使本人无法继续使用原来的第三方登录方式。",
+    "reason_en": "Unlinking may remove the user's existing sign-in method.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/user/create",
+    "name_en": "Create staff user",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "新增员工时需要设置初始密码，工具不应接收密码。",
+    "reason_en": "Creating a staff account involves setting an initial password outside the tool.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/user/delete",
+    "name_en": "Delete staff user",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用员工会影响登录和在办工作。",
+    "reason_en": "Removing or disabling staff accounts can interrupt sign-in and ongoing work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/user/delete-list",
+    "name_en": "Delete selected staff users",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用员工会影响登录和在办工作。",
+    "reason_en": "Removing or disabling staff accounts can interrupt sign-in and ongoing work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/export-excel",
+    "name_en": "Export staff users",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "会批量下载 Excel 文件，普通工具调用无法接收文件流。",
+    "reason_en": "This downloads a bulk spreadsheet as a file stream that a JSON tool cannot consume.",
+    "sensitive_fields": [
+      "email",
+      "mobile",
+      "avatar",
+      "loginIp"
+    ],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/export-fields",
+    "name_en": "List exportable staff fields",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/get",
+    "name_en": "View staff user",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "email",
+      "mobile",
+      "avatar",
+      "loginIp"
+    ],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/get-import-template",
+    "name_en": "Download staff import template",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "导入模板以 Excel 文件流下载，无法直接作为工具结果读取。",
+    "reason_en": "The import template is a spreadsheet stream outside the JSON tool contract.",
+    "sensitive_fields": [
+      "email",
+      "mobile"
+    ],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/system/user/import",
+    "name_en": "Import staff users",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "需要提交实际文件，普通工具调用无法传递这类上传内容。",
+    "reason_en": "This requires a file upload that a JSON tool cannot submit.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/page",
+    "name_en": "List staff users",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "email",
+      "mobile",
+      "avatar",
+      "loginIp"
+    ],
+    "free_text_fields": [
+      "remark"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/profile/get",
+    "name_en": "View my profile",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "员工资料包含登录名、手机号和邮箱等个人信息。",
+    "reason_en": "Staff profiles contain sign-in names, phone numbers and email addresses.",
+    "sensitive_fields": [
+      "email",
+      "mobile",
+      "avatar",
+      "loginIp",
+      "address"
+    ],
+    "free_text_fields": [
+      "bio",
+      "workScope",
+      "expertise",
+      "communicationStyle"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/profile/online-devices",
+    "name_en": "List my online devices",
+    "effect": "read",
+    "advice": "not_recommended",
+    "reason_zh": "设备和登录记录会暴露会话标识、网络地址或登录位置。",
+    "reason_en": "Device records expose session identifiers, network addresses or sign-in locations.",
+    "sensitive_fields": [
+      "ipAddress",
+      "loginLocation"
+    ],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/system/user/profile/online-devices/{tokenId}",
+    "name_en": "Sign out one of my devices",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "强制下线会中断设备上的操作，未保存的内容可能丢失。",
+    "reason_en": "Forced sign-out interrupts device activity and can lose unsaved work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/user/profile/update",
+    "name_en": "Edit my profile",
+    "effect": "write",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/user/profile/update-password",
+    "name_en": "Change my password",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会直接修改登录密码，可能导致本人无法登录。",
+    "reason_en": "This directly changes a password and may lock its owner out.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/simple-list",
+    "name_en": "List enabled staff users",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/simple-list-by-ids",
+    "name_en": "List staff summaries by ID",
+    "effect": "read",
+    "advice": "optional",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/system/user/simple-page",
+    "name_en": "Search staff by name or account",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/system/user"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/user/update",
+    "name_en": "Edit staff user",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "改动员工联系方式、部门或岗位可能改变通知去向和数据范围。",
+    "reason_en": "Changing employee contacts or assignments may affect notifications and data access.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "references": {
+      "deptId": "/admin-api/system/dept",
+      "postIds": "/admin-api/system/dept/post"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/user/update-password",
+    "name_en": "Reset staff user password",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "会直接修改登录密码，可能导致本人无法登录。",
+    "reason_en": "This directly changes a password and may lock its owner out.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/system/user/update-status",
+    "name_en": "Enable or disable staff user",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "删除或停用员工会影响登录和在办工作。",
+    "reason_en": "Removing or disabling staff accounts can interrupt sign-in and ongoing work.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/order/mock-pay",
+    "name_en": "Mark payment attempt as paid in mock mode",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "模拟付款会改变订单状态，测试入账可能被误当成实收。",
+    "reason_en": "Simulated payment changes the order state. A test payment may be mistaken for a real collection.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1006001003
+    ],
+    "references": {
+      "attemptId": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/provider/protocol-list",
+    "name_en": "List supported AI provider protocols",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/provider/page",
+    "name_en": "List AI providers",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/ai/provider/create",
+    "name_en": "Create AI provider",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/ai/provider/update",
+    "name_en": "Edit AI provider",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/ai/provider/update-status",
+    "name_en": "Enable or disable AI provider",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/ai/provider/rotate-key",
+    "name_en": "Change AI provider URL and key",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/model/page",
+    "name_en": "List AI models",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/ai/model/create",
+    "name_en": "Create AI model",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/ai/model/update",
+    "name_en": "Edit AI model",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/ai/model/update-status",
+    "name_en": "Enable or disable AI model",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/tool/list",
+    "name_en": "View API catalog and permissions for AI",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/ai/tool/update",
+    "name_en": "Replace all API permissions for AI",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/chat/options",
+    "name_en": "List available AI models for chat",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/ai/chat/create",
+    "name_en": "Create AI conversation",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/chat/page",
+    "name_en": "List my AI conversations",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/chat/message-page",
+    "name_en": "List messages in my AI conversation",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/chat/turn",
+    "name_en": "View response and status for my AI request",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/ai/chat/stream",
+    "name_en": "Send message in AI conversation",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/chat/action",
+    "name_en": "View my AI action",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/ai/chat/reject",
+    "name_en": "Reject proposed AI action",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/ai/chat/confirm",
+    "name_en": "Approve proposed AI action",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin-api/ai/chat/delete",
+    "name_en": "Delete my AI conversation",
+    "effect": "write",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/usage/page",
+    "name_en": "List AI calls",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": []
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/ai/usage/summary",
+    "name_en": "View AI usage summary",
+    "effect": "read",
+    "advice": "locked",
+    "reason_zh": "AI 自身接口禁止作为工具调用。",
+    "reason_en": "The assistant cannot invoke its own endpoints as tools.",
+    "sensitive_fields": [],
+    "free_text_fields": [],
+    "rows": null
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/claim",
+    "name_en": "Claim store order",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/release",
+    "name_en": "Release or take over store order",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/ship",
+    "name_en": "Record shipment for store order",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/complete",
+    "name_en": "Record activation for store order",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/order/cancel",
+    "name_en": "Cancel store order",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/refund/review",
+    "name_en": "Approve or reject store refund request",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003,
+      1006001003
+    ],
+    "resultNote": {
+      "zh-CN": "已提交，退款是否到账请到退款单核对。",
+      "en-US": "Submitted. Check the refund record to verify whether the funds have arrived."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/refund/resume",
+    "name_en": "Check refund and issue it under the same number if missing",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003,
+      1006001003
+    ],
+    "resultNote": {
+      "zh-CN": "已提交，退款是否到账请到退款单核对。",
+      "en-US": "Submitted. Check the refund record to verify whether the funds have arrived."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/trade/refund/retry",
+    "name_en": "Retry failed store refund",
+    "effect": "write",
+    "advice": "not_recommended",
+    "reason_zh": "涉及订单履约、库存或资金。请在原业务页核对订单和版本。",
+    "reason_en": "May change fulfillment, inventory or funds. Verify the order and version in the original system.",
+    "sensitive_fields": [
+      "data"
+    ],
+    "free_text_fields": [],
+    "unknownCodes": [
+      1008001003,
+      1006001003
+    ],
+    "resultNote": {
+      "zh-CN": "已提交，退款是否到账请到退款单核对。",
+      "en-US": "Submitted. Check the refund record to verify whether the funds have arrived."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/order/get",
+    "name_en": "View store order",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "memberId",
+      "deliveryTarget",
+      "receiver",
+      "trackingNo",
+      "deliveryNote",
+      "deliveryRef",
+      "reason",
+      "eventNo"
+    ],
+    "free_text_fields": [
+      "productName",
+      "specText",
+      "carrier"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/order/page",
+    "name_en": "List store orders",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "memberId"
+    ],
+    "free_text_fields": [
+      "productName",
+      "specText"
+    ],
+    "rows": {
+      "resource": "/admin-api/trade/order"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/refund/get",
+    "name_en": "View store refund request",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "memberId",
+      "trackingNo",
+      "deliveryRef",
+      "evidenceRef",
+      "reason",
+      "reviewNote"
+    ],
+    "free_text_fields": [
+      "carrier"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/trade/refund/page",
+    "name_en": "List store refund requests",
+    "effect": "read",
+    "advice": "recommended",
+    "reason_zh": "",
+    "reason_en": "",
+    "sensitive_fields": [
+      "memberId"
+    ],
+    "free_text_fields": [],
+    "rows": {
+      "resource": "/admin-api/trade/refund"
+    }
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "product": {
+    "error": {
+      "not_found": "记录不存在或不可见，请刷新列表",
+      "version_conflict": "记录已更新，请重新加载后核对修改",
+      "name_exists": "名称已存在，请修改名称",
+      "in_use": "记录仍在使用中，请先解除引用",
+      "parent_invalid": "请选择已启用的一级分类",
+      "category_invalid": "请选择已启用且父级可用的二级分类",
+      "brand_invalid": "品牌不可用，请重新选择或清除",
+      "value_invalid": "规格或规格值无效，请重新选择",
+      "image_invalid": "图片不可用，请重新上传公开图片",
+      "sku_required": "至少保留一行 SKU",
+      "spec_invalid": "规格维度不一致或重复，请重新选择",
+      "spec_duplicate": "规格组合重复，请合并或删除重复行",
+      "sku_id_invalid": "SKU 编号与原组合不符，请重新加载",
+      "barcode_exists": "条码重复或已被使用，请核对条码",
+      "state_invalid": "当前状态不允许此操作，请刷新后重试",
+      "cover_required": "在售商品必须有主图，请上传商品图"
+    }
+  },
+  "validation": {
+    "product": {
+      "duplicate_image": "商品图不能重复"
+    }
+  },
+  "menu": {
+    "group": {
+      "/product": "商品中心"
+    },
+    "page": {
+      "ProductCategory": "商品分类",
+      "ProductBrand": "品牌",
+      "ProductProperty": "规格属性",
+      "ProductSpu": "商品列表"
+    },
+    "action": {
+      "product:category:query": "查询",
+      "product:category:create": "新增",
+      "product:category:update": "编辑",
+      "product:category:delete": "删除",
+      "product:brand:query": "查询",
+      "product:brand:create": "新增",
+      "product:brand:update": "编辑",
+      "product:brand:delete": "删除",
+      "product:property:query": "查询",
+      "product:property:create": "新增",
+      "product:property:update": "编辑",
+      "product:property:delete": "删除",
+      "product:spu:query": "查询",
+      "product:spu:create": "新增",
+      "product:spu:update": "编辑",
+      "product:spu:delete": "删除",
+      "product:spu:update-status": "上下架"
+    }
+  }
+}

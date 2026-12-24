@@ -1,0 +1,15 @@
+[project]
+name = "module-crm"
+version = "0.1.0"
+description = "dushan-ai-native 客户跟进与应收款模块"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = []
+
+[tool.poetry]
+packages = [{ include = "module_crm", from = ".." }]
+exclude = ["**/Temp/**", "**/.docs/**", "**/.venv/**", "pyproject.toml"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

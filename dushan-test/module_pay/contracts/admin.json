@@ -1,0 +1,1125 @@
+[
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/app/page",
+    "permissions": [
+      "pay:app:query"
+    ],
+    "requestModel": "PayAppPageReqVO",
+    "responseModel": "PayPageRespVO[PayAppRespVO]",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "name": "示例",
+      "status": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "9223372036854775807",
+            "appCode": "DEMO",
+            "name": "示例订单 / Demo orders",
+            "status": 1,
+            "version": 2
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/app/get",
+    "permissions": [
+      "pay:app:query"
+    ],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayAppRespVO",
+    "request": {
+      "id": "9223372036854775807"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775807",
+        "appCode": "DEMO",
+        "name": "示例订单 / Demo orders",
+        "status": 1,
+        "version": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/app/update",
+    "permissions": [
+      "pay:app:query",
+      "pay:app:update"
+    ],
+    "requestModel": "PayAppUpdateReqVO",
+    "responseModel": "PayAppRespVO",
+    "request": {
+      "id": "9223372036854775807",
+      "version": 2,
+      "name": "报名 / Registration"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775807",
+        "appCode": "DEMO",
+        "name": "报名 / Registration",
+        "status": 1,
+        "version": 3
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/app/update-status",
+    "permissions": [
+      "pay:app:query",
+      "pay:app:update-status"
+    ],
+    "requestModel": "PayStatusReqVO",
+    "responseModel": "PayAppRespVO",
+    "request": {
+      "id": "9223372036854775807",
+      "version": 1,
+      "status": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775807",
+        "appCode": "DEMO",
+        "name": "示例订单 / Demo orders",
+        "status": 1,
+        "version": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/channel/page",
+    "permissions": [
+      "pay:channel:query"
+    ],
+    "requestModel": "PayChannelPageReqVO",
+    "responseModel": "PayChannelPageRespVO",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "appId": "9223372036854775807",
+      "product": "MOCK",
+      "status": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "9223372036854775806",
+            "appId": "9223372036854775807",
+            "appName": "示例订单 / Demo orders",
+            "product": "MOCK",
+            "merchantMask": "M**K",
+            "gatewayAppMask": "M**K",
+            "bindingValid": true,
+            "status": 1,
+            "version": 2
+          }
+        ],
+        "total": 1,
+        "availableProducts": [
+          "MOCK"
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/channel/get",
+    "permissions": [
+      "pay:channel:query"
+    ],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayChannelRespVO",
+    "request": {
+      "id": "9223372036854775806"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775806",
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "product": "MOCK",
+        "merchantMask": "M**K",
+        "gatewayAppMask": "M**K",
+        "bindingValid": true,
+        "status": 1,
+        "version": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/channel/create",
+    "permissions": [
+      "pay:channel:query",
+      "pay:channel:create",
+      "pay:app:query"
+    ],
+    "requestModel": "PayChannelCreateReqVO",
+    "responseModel": "PayChannelRespVO",
+    "request": {
+      "appId": "9223372036854775807",
+      "product": "MOCK",
+      "credentialRef": "LOCAL_MOCK"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775806",
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "product": "MOCK",
+        "merchantMask": "M**K",
+        "gatewayAppMask": "M**K",
+        "bindingValid": true,
+        "status": 0,
+        "version": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/channel/update",
+    "permissions": [
+      "pay:channel:query",
+      "pay:channel:update",
+      "pay:app:query"
+    ],
+    "requestModel": "PayChannelUpdateReqVO",
+    "responseModel": "PayChannelRespVO",
+    "request": {
+      "id": "9223372036854775806",
+      "version": 2,
+      "credentialRef": "LOCAL_MOCK_V2"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775806",
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "product": "MOCK",
+        "merchantMask": "M**K",
+        "gatewayAppMask": "M**K",
+        "bindingValid": true,
+        "status": 1,
+        "version": 3
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin-api/pay/channel/update-status",
+    "permissions": [
+      "pay:channel:query",
+      "pay:channel:update-status"
+    ],
+    "requestModel": "PayStatusReqVO",
+    "responseModel": "PayChannelRespVO",
+    "request": {
+      "id": "9223372036854775806",
+      "version": 1,
+      "status": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775806",
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "product": "MOCK",
+        "merchantMask": "M**K",
+        "gatewayAppMask": "M**K",
+        "bindingValid": true,
+        "status": 1,
+        "version": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/order/page",
+    "permissions": [
+      "pay:order:query"
+    ],
+    "requestModel": "PayOrderPageReqVO",
+    "responseModel": "PayPageRespVO[PayOrderSummaryRespVO]",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "appId": "9223372036854775807",
+      "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+      "outTradeNo": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+      "state": "PAID",
+      "reviewRequired": false,
+      "createTime": [
+        "2026-12-20T11:00:00",
+        "2026-12-20T11:15:00"
+      ]
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "9223372036854775805",
+            "appId": "9223372036854775807",
+            "appName": "示例订单 / Demo orders",
+            "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+            "memberId": "9223372036854775801",
+            "memberNickname": "渡山",
+            "subject": "课程报名",
+            "amountFen": 12345,
+            "currency": "CNY",
+            "state": "PAID",
+            "expiresAt": "2026-12-20T11:15:00",
+            "attemptCount": 1,
+            "paidSeq": 1,
+            "paidAt": "2026-12-20T11:03:00",
+            "closedAt": null,
+            "reviewRequired": false,
+            "version": 3,
+            "createTime": "2026-12-20T11:00:00"
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/order/get",
+    "permissions": [
+      "pay:order:query"
+    ],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayOrderDetailRespVO",
+    "request": {
+      "id": "9223372036854775805"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775805",
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "subject": "课程报名",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "PAID",
+        "expiresAt": "2026-12-20T11:15:00",
+        "attemptCount": 1,
+        "paidSeq": 1,
+        "paidAt": "2026-12-20T11:03:00",
+        "closedAt": null,
+        "reviewRequired": false,
+        "version": 3,
+        "createTime": "2026-12-20T11:00:00",
+        "attempts": [
+          {
+            "id": "9223372036854775804",
+            "seqNo": 1,
+            "channelId": "9223372036854775806",
+            "product": "MOCK",
+            "outTradeNo": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+            "state": "PAID",
+            "expiresAt": "2026-12-20T11:15:00",
+            "nextCheckAt": null,
+            "checkCount": 1,
+            "lastCode": null,
+            "version": 4,
+            "createTime": "2026-12-20T11:00:00"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "9223372036854775800",
+            "attemptId": "9223372036854775804",
+            "provider": "MOCK",
+            "tradeNo": "M9223372036854775804",
+            "amountFen": 12345,
+            "currency": "CNY",
+            "paidAt": "2026-12-20T11:03:00",
+            "disposition": "APPLIED",
+            "reasonCode": null
+          }
+        ],
+        "refund": null,
+        "reviewCode": null
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/order/sync",
+    "permissions": [
+      "pay:order:query",
+      "pay:order:sync"
+    ],
+    "requestModel": "PayVersionReqVO",
+    "responseModel": "PayOrderDetailRespVO",
+    "request": {
+      "id": "9223372036854775805",
+      "version": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775805",
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "subject": "课程报名",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "PAID",
+        "expiresAt": "2026-12-20T11:15:00",
+        "attemptCount": 1,
+        "paidSeq": 1,
+        "paidAt": "2026-12-20T11:03:00",
+        "closedAt": null,
+        "reviewRequired": false,
+        "version": 3,
+        "createTime": "2026-12-20T11:00:00",
+        "attempts": [
+          {
+            "id": "9223372036854775804",
+            "seqNo": 1,
+            "channelId": "9223372036854775806",
+            "product": "MOCK",
+            "outTradeNo": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+            "state": "PAID",
+            "expiresAt": "2026-12-20T11:15:00",
+            "nextCheckAt": null,
+            "checkCount": 1,
+            "lastCode": null,
+            "version": 4,
+            "createTime": "2026-12-20T11:00:00"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "9223372036854775800",
+            "attemptId": "9223372036854775804",
+            "provider": "MOCK",
+            "tradeNo": "M9223372036854775804",
+            "amountFen": 12345,
+            "currency": "CNY",
+            "paidAt": "2026-12-20T11:03:00",
+            "disposition": "APPLIED",
+            "reasonCode": null
+          }
+        ],
+        "refund": null,
+        "reviewCode": null
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/order/close",
+    "permissions": [
+      "pay:order:query",
+      "pay:order:close"
+    ],
+    "requestModel": "PayVersionReqVO",
+    "responseModel": "PayOrderDetailRespVO",
+    "request": {
+      "id": "9223372036854775805",
+      "version": 1
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775805",
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "subject": "课程报名",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "CLOSED",
+        "expiresAt": "2026-12-20T11:15:00",
+        "attemptCount": 0,
+        "paidSeq": null,
+        "paidAt": null,
+        "closedAt": "2026-12-20T11:03:00",
+        "reviewRequired": false,
+        "version": 2,
+        "createTime": "2026-12-20T11:00:00",
+        "attempts": [],
+        "receipts": [],
+        "refund": null,
+        "reviewCode": null
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/refund/page",
+    "permissions": [
+      "pay:refund:query"
+    ],
+    "requestModel": "PayRefundPageReqVO",
+    "responseModel": "PayPageRespVO[PayRefundDetailRespVO]",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "orderId": "9223372036854775805",
+      "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "outRefundNo": "R123456",
+      "state": "SUCCESS",
+      "createTime": [
+        "2026-12-20T11:00:00",
+        "2026-12-20T11:15:00"
+      ]
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "9223372036854775803",
+            "orderId": "9223372036854775805",
+            "amountFen": 12345,
+            "currency": "CNY",
+            "state": "SUCCESS",
+            "refundedAt": "2026-12-20T11:04:00",
+            "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+            "version": 3,
+            "appId": "9223372036854775807",
+            "appName": "示例订单 / Demo orders",
+            "memberId": "9223372036854775801",
+            "memberNickname": "渡山",
+            "receiptId": "9223372036854775800",
+            "outRefundNo": "R123456",
+            "reasonCode": "CUSTOMER_REQUEST",
+            "channelRefundNo": null,
+            "nextCheckAt": null,
+            "checkCount": 1,
+            "lastCode": null,
+            "createTime": "2026-12-20T11:03:00"
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/refund/get",
+    "permissions": [
+      "pay:refund:query"
+    ],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayRefundDetailRespVO",
+    "request": {
+      "id": "9223372036854775803"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775803",
+        "orderId": "9223372036854775805",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "SUCCESS",
+        "refundedAt": "2026-12-20T11:04:00",
+        "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "version": 3,
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "receiptId": "9223372036854775800",
+        "outRefundNo": "R123456",
+        "reasonCode": "CUSTOMER_REQUEST",
+        "channelRefundNo": null,
+        "nextCheckAt": null,
+        "checkCount": 1,
+        "lastCode": null,
+        "createTime": "2026-12-20T11:03:00"
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/refund/create",
+    "permissions": [
+      "pay:refund:query",
+      "pay:refund:create",
+      "pay:order:query"
+    ],
+    "requestModel": "PayRefundCreateReqVO",
+    "responseModel": "PayRefundDetailRespVO",
+    "request": {
+      "orderId": "9223372036854775805",
+      "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "amountFen": 12345,
+      "reasonCode": "CUSTOMER_REQUEST",
+      "version": 3
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775803",
+        "orderId": "9223372036854775805",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "SUCCESS",
+        "refundedAt": "2026-12-20T11:04:00",
+        "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "version": 3,
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "receiptId": "9223372036854775800",
+        "outRefundNo": "R123456",
+        "reasonCode": "CUSTOMER_REQUEST",
+        "channelRefundNo": null,
+        "nextCheckAt": null,
+        "checkCount": 1,
+        "lastCode": null,
+        "createTime": "2026-12-20T11:03:00"
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/refund/sync",
+    "permissions": [
+      "pay:refund:query",
+      "pay:refund:sync"
+    ],
+    "requestModel": "PayVersionReqVO",
+    "responseModel": "PayRefundDetailRespVO",
+    "request": {
+      "id": "9223372036854775803",
+      "version": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775803",
+        "orderId": "9223372036854775805",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "SUCCESS",
+        "refundedAt": "2026-12-20T11:04:00",
+        "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "version": 3,
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "receiptId": "9223372036854775800",
+        "outRefundNo": "R123456",
+        "reasonCode": "CUSTOMER_REQUEST",
+        "channelRefundNo": null,
+        "nextCheckAt": null,
+        "checkCount": 1,
+        "lastCode": null,
+        "createTime": "2026-12-20T11:03:00"
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/refund/retry",
+    "permissions": [
+      "pay:refund:query",
+      "pay:refund:retry"
+    ],
+    "requestModel": "PayVersionReqVO",
+    "responseModel": "PayRefundDetailRespVO",
+    "request": {
+      "id": "9223372036854775803",
+      "version": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775803",
+        "orderId": "9223372036854775805",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "SUCCESS",
+        "refundedAt": "2026-12-20T11:04:00",
+        "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "version": 3,
+        "appId": "9223372036854775807",
+        "appName": "示例订单 / Demo orders",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "receiptId": "9223372036854775800",
+        "outRefundNo": "R123456",
+        "reasonCode": "CUSTOMER_REQUEST",
+        "channelRefundNo": null,
+        "nextCheckAt": null,
+        "checkCount": 1,
+        "lastCode": null,
+        "createTime": "2026-12-20T11:03:00"
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/notice/page",
+    "permissions": [
+      "pay:notice:query"
+    ],
+    "requestModel": "PayNoticePageReqVO",
+    "responseModel": "PayPageRespVO[PayNoticeRespVO]",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "eventNo": "N00001",
+      "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+      "eventType": "PAID",
+      "state": "DONE",
+      "createTime": [
+        "2026-12-20T11:00:00",
+        "2026-12-20T11:15:00"
+      ]
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "9223372036854775799",
+            "eventNo": "N00001",
+            "orderId": "9223372036854775805",
+            "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+            "refundId": null,
+            "eventType": "PAID",
+            "state": "DONE",
+            "attempts": 1,
+            "nextAt": null,
+            "lastCode": null,
+            "doneAt": "2026-12-20T11:03:00",
+            "version": 3,
+            "createTime": "2026-12-20T11:03:00"
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/notice/get",
+    "permissions": [
+      "pay:notice:query"
+    ],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayNoticeDetailRespVO",
+    "request": {
+      "id": "9223372036854775799"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775799",
+        "eventNo": "N00001",
+        "orderId": "9223372036854775805",
+        "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+        "refundId": null,
+        "eventType": "PAID",
+        "state": "DONE",
+        "attempts": 1,
+        "nextAt": null,
+        "lastCode": null,
+        "doneAt": "2026-12-20T11:03:00",
+        "version": 3,
+        "createTime": "2026-12-20T11:03:00",
+        "logs": [
+          {
+            "id": "9223372036854775798",
+            "attemptNo": 1,
+            "startedAt": "2026-12-20T11:03:00",
+            "finishedAt": "2026-12-20T11:03:00",
+            "outcome": "committed",
+            "resultCode": null
+          }
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/notice/retry",
+    "permissions": [
+      "pay:notice:query",
+      "pay:notice:retry"
+    ],
+    "requestModel": "PayVersionReqVO",
+    "responseModel": "PayNoticeRespVO",
+    "request": {
+      "id": "9223372036854775799",
+      "version": 3
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775799",
+        "eventNo": "N00001",
+        "orderId": "9223372036854775805",
+        "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+        "refundId": null,
+        "eventType": "PAID",
+        "state": "RETRY",
+        "attempts": 1,
+        "nextAt": "2026-12-20T11:04:00",
+        "lastCode": null,
+        "doneAt": null,
+        "version": 4,
+        "createTime": "2026-12-20T11:03:00"
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/demo-order/page",
+    "permissions": [
+      "pay:demo-order:query"
+    ],
+    "requestModel": "PayDemoOrderPageReqVO",
+    "responseModel": "PayPageRespVO[PayDemoOrderRespVO]",
+    "request": {
+      "page": 1,
+      "pageSize": 10,
+      "memberId": "9223372036854775801",
+      "payOrderId": "9223372036854775805",
+      "paid": false,
+      "refunded": false,
+      "createTime": [
+        "2026-12-20T11:00:00",
+        "2026-12-20T11:15:00"
+      ]
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "items": [
+          {
+            "id": "9223372036854775802",
+            "memberId": "9223372036854775801",
+            "memberNickname": "渡山",
+            "title": "课程报名",
+            "amountFen": 12345,
+            "payOrderId": "9223372036854775805",
+            "paid": false,
+            "refunded": false,
+            "version": 1,
+            "createTime": "2026-12-20T11:00:00",
+            "orderState": "OPEN",
+            "orderVersion": 2,
+            "attemptId": "9223372036854775804",
+            "product": "MOCK",
+            "reviewRequired": false,
+            "refundId": null,
+            "canMockPay": true,
+            "canRefund": false
+          }
+        ],
+        "total": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/admin-api/pay/demo-order/get",
+    "permissions": [
+      "pay:demo-order:query"
+    ],
+    "requestModel": "PayIdReqVO",
+    "responseModel": "PayDemoOrderRespVO",
+    "request": {
+      "id": "9223372036854775802"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775802",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "title": "课程报名",
+        "amountFen": 12345,
+        "payOrderId": "9223372036854775805",
+        "paid": false,
+        "refunded": false,
+        "version": 1,
+        "createTime": "2026-12-20T11:00:00",
+        "orderState": "OPEN",
+        "orderVersion": 2,
+        "attemptId": "9223372036854775804",
+        "product": "MOCK",
+        "reviewRequired": false,
+        "refundId": null,
+        "canMockPay": true,
+        "canRefund": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/demo-order/create",
+    "permissions": [
+      "pay:demo-order:query",
+      "pay:demo-order:create"
+    ],
+    "requestModel": "PayDemoOrderCreateReqVO",
+    "responseModel": "PayDemoOrderRespVO",
+    "request": {
+      "requestKey": "1234567890ABCDEF1234567890ABCDEF",
+      "memberId": "9223372036854775801",
+      "title": "课程报名",
+      "amountFen": 12345
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775802",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "title": "课程报名",
+        "amountFen": 12345,
+        "payOrderId": "9223372036854775805",
+        "paid": false,
+        "refunded": false,
+        "version": 1,
+        "createTime": "2026-12-20T11:00:00",
+        "orderState": "OPEN",
+        "orderVersion": 1,
+        "attemptId": null,
+        "product": null,
+        "reviewRequired": false,
+        "refundId": null,
+        "canMockPay": false,
+        "canRefund": false
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/demo-order/refund",
+    "permissions": [
+      "pay:demo-order:query",
+      "pay:refund:query",
+      "pay:refund:create"
+    ],
+    "requestModel": "PayDemoOrderRefundReqVO",
+    "responseModel": "PayRefundSummaryRespVO",
+    "request": {
+      "id": "9223372036854775802",
+      "version": 2,
+      "orderVersion": 3,
+      "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "reasonCode": "CUSTOMER_REQUEST"
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775803",
+        "appName": "示例订单 / Demo orders",
+        "memberNickname": "渡山",
+        "orderId": "9223372036854775805",
+        "amountFen": 12345,
+        "currency": "CNY",
+        "state": "SUCCESS",
+        "refundedAt": "2026-12-20T11:04:00",
+        "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "version": 3
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/demo-order/mock-pay",
+    "permissions": [
+      "pay:demo-order:query",
+      "pay:demo-order:mock-pay"
+    ],
+    "requestModel": "PayDemoOrderMockPayReqVO",
+    "responseModel": "PayDemoOrderRespVO",
+    "request": {
+      "id": "9223372036854775802",
+      "version": 1,
+      "attemptId": "9223372036854775804",
+      "orderVersion": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "9223372036854775802",
+        "memberId": "9223372036854775801",
+        "memberNickname": "渡山",
+        "title": "课程报名",
+        "amountFen": 12345,
+        "payOrderId": "9223372036854775805",
+        "paid": true,
+        "refunded": false,
+        "version": 2,
+        "createTime": "2026-12-20T11:00:00",
+        "orderState": "PAID",
+        "orderVersion": 3,
+        "attemptId": "9223372036854775804",
+        "product": "MOCK",
+        "reviewRequired": false,
+        "refundId": null,
+        "canMockPay": false,
+        "canRefund": true
+      },
+      "error": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin-api/pay/order/mock-pay",
+    "permissions": [
+      "pay:order:query",
+      "pay:order:mock-pay"
+    ],
+    "requestModel": "MockPayReqVO",
+    "responseModel": "PayOrderDetailRespVO",
+    "request": {
+      "id": "830000000000000002",
+      "attemptId": "840000000000000001",
+      "version": 2
+    },
+    "response": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "id": "830000000000000002",
+        "appId": "10800000020001",
+        "appName": "商城 / Mall",
+        "bizNo": "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "memberId": "810000000000000001",
+        "memberNickname": "渡山",
+        "subject": "商城订单A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+        "amountFen": 2500,
+        "currency": "CNY",
+        "state": "PAID",
+        "expiresAt": "2026-12-22T10:15:00",
+        "attemptCount": 1,
+        "paidSeq": 1,
+        "paidAt": "2026-12-22T10:03:00",
+        "closedAt": null,
+        "reviewRequired": false,
+        "version": 3,
+        "createTime": "2026-12-22T10:00:00",
+        "attempts": [
+          {
+            "id": "840000000000000001",
+            "seqNo": 1,
+            "channelId": "870000000000000001",
+            "product": "MOCK",
+            "outTradeNo": "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4",
+            "state": "PAID",
+            "expiresAt": "2026-12-22T10:15:00",
+            "nextCheckAt": null,
+            "checkCount": 1,
+            "lastCode": null,
+            "version": 4,
+            "createTime": "2026-12-22T10:01:00"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "880000000000000001",
+            "attemptId": "840000000000000001",
+            "provider": "MOCK",
+            "tradeNo": "M840000000000000001",
+            "amountFen": 2500,
+            "currency": "CNY",
+            "paidAt": "2026-12-22T10:03:00",
+            "disposition": "APPLIED",
+            "reasonCode": null
+          }
+        ],
+        "refund": null,
+        "reviewCode": null
+      },
+      "error": null
+    }
+  }
+]

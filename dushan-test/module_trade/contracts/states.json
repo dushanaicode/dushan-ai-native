@@ -1,0 +1,343 @@
+{
+  "FulfillmentType": [
+    "MANUAL",
+    "EXPRESS"
+  ],
+  "ActorType": [
+    "MEMBER",
+    "ADMIN",
+    "JOB",
+    "PAY_NOTICE"
+  ],
+  "common": [
+    "匹配身份、归属或能力，员工按接口及锁内条件验全部权限",
+    "主库锁内核应用、业务号、会员、金额、币种、状态和各自版本",
+    "资金需复核、结果未知或关联矛盾时冻结推进，先核原单",
+    "新转换才写日志并推进订单版本，申请变化同时推进自身版本；同一事件和完整事实重放不增版"
+  ],
+  "order": {
+    "states": [
+      "WAIT_PAY",
+      "TO_FULFILL",
+      "FULFILLING",
+      "SHIPPED",
+      "COMPLETED",
+      "CANCELLED",
+      "REFUNDED"
+    ],
+    "initial": "WAIT_PAY",
+    "terminal": [
+      "CANCELLED",
+      "REFUNDED"
+    ],
+    "transitions": [
+      {
+        "from": null,
+        "to": "WAIT_PAY",
+        "event": "CREATE",
+        "actors": [
+          "MEMBER"
+        ],
+        "preconditions": [
+          "启用会员、新 requestKey、应用可收款",
+          "锁内可售、版本与正价一致、数量及交付信息匹配",
+          "同事务写占用、支付单、订单快照与首条日志"
+        ],
+        "stock": "reserve"
+      },
+      {
+        "from": "WAIT_PAY",
+        "to": "CANCELLED",
+        "event": "CANCEL",
+        "actors": [
+          "MEMBER",
+          "ADMIN",
+          "JOB"
+        ],
+        "preconditions": [
+          "pay=CLOSED",
+          "无已应用实收",
+          "锁内确认关闭，按支付关闭时间记取消"
+        ],
+        "stock": "release"
+      },
+      {
+        "from": "WAIT_PAY",
+        "to": "TO_FULFILL",
+        "event": "PAID",
+        "actors": [
+          "PAY_NOTICE"
+        ],
+        "preconditions": [
+          "pay=PAID，已应用实收且付款事件全字段匹配",
+          "先于关单成功的实收有效，记录事件和付款时间"
+        ],
+        "stock": null
+      },
+      {
+        "from": "TO_FULFILL",
+        "to": "FULFILLING",
+        "event": "CLAIM",
+        "actors": [
+          "ADMIN"
+        ],
+        "preconditions": [
+          "pay=PAID 且实收已应用、付款已入账",
+          "无 REQUESTED/APPROVED",
+          "有对应发货或开通权限，登记领取人和时间，成功后方可实际交付"
+        ],
+        "stock": null,
+        "blockedRefundStates": [
+          "REQUESTED",
+          "APPROVED"
+        ]
+      },
+      {
+        "from": "FULFILLING",
+        "to": "TO_FULFILL",
+        "event": "RELEASE",
+        "actors": [
+          "ADMIN"
+        ],
+        "preconditions": [
+          "pay=PAID 且实收已应用、付款已入账",
+          "无 REQUESTED/APPROVED",
+          "仅未登记发货或开通时可解除，必填原因。本人解除回到待领取",
+          "他人接手另验 trade:order:handover 和领取所需权限，同一事务先解除再由接手人领取，记录原因并提示核对寄送。原领取人停用时同样办理"
+        ],
+        "stock": null
+      },
+      {
+        "from": "FULFILLING",
+        "to": "SHIPPED",
+        "event": "SHIP",
+        "actors": [
+          "ADMIN"
+        ],
+        "preconditions": [
+          "pay=PAID 且实收已应用、付款已入账",
+          "无 REQUESTED/APPROVED",
+          "当前领取人，核对领取后版本，只允许首次登记",
+          "EXPRESS，整单已寄出，承运方与运单号齐全，登记发货时间与自动确认期限"
+        ],
+        "stock": "consume",
+        "blockedRefundStates": [
+          "REQUESTED",
+          "APPROVED"
+        ]
+      },
+      {
+        "from": "FULFILLING",
+        "to": "COMPLETED",
+        "event": "COMPLETE",
+        "actors": [
+          "ADMIN"
+        ],
+        "preconditions": [
+          "pay=PAID 且实收已应用、付款已入账",
+          "无 REQUESTED/APPROVED",
+          "当前领取人，核对领取后版本，只允许首次登记",
+          "MANUAL，已核实开通，必填凭据号和说明，记录完成时间"
+        ],
+        "stock": "consume",
+        "blockedRefundStates": [
+          "REQUESTED",
+          "APPROVED"
+        ]
+      },
+      {
+        "from": "SHIPPED",
+        "to": "COMPLETED",
+        "event": "RECEIVE",
+        "actors": [
+          "MEMBER"
+        ],
+        "preconditions": [
+          "pay=PAID 且实收已应用、付款已入账",
+          "无 REQUESTED/APPROVED",
+          "EXPRESS，本人确认收货"
+        ],
+        "stock": null
+      },
+      {
+        "from": "SHIPPED",
+        "to": "COMPLETED",
+        "event": "AUTO_RECEIVE",
+        "actors": [
+          "JOB"
+        ],
+        "preconditions": [
+          "pay=PAID 且实收已应用、付款已入账",
+          "无 REQUESTED/APPROVED",
+          "EXPRESS，trade.order.receive，按 shipped_at + 当前 trade.auto_receive_days 天判断，调短时不得受旧游标限制"
+        ],
+        "stock": null,
+        "blockedRefundStates": [
+          "REQUESTED",
+          "APPROVED"
+        ]
+      },
+      {
+        "from": "TO_FULFILL",
+        "to": "REFUNDED",
+        "event": "REFUNDED",
+        "actors": [
+          "PAY_NOTICE"
+        ],
+        "preconditions": [
+          "pay=REFUNDED",
+          "申请 APPROVED 且付款通知 DONE",
+          "核对原实收、申请号、退款 ID、币种、全额和成功时间，同事务使申请 SUCCESS"
+        ],
+        "stock": "release"
+      },
+      {
+        "from": "SHIPPED",
+        "to": "REFUNDED",
+        "event": "REFUNDED",
+        "actors": [
+          "PAY_NOTICE"
+        ],
+        "preconditions": [
+          "pay=REFUNDED",
+          "申请 APPROVED 且付款通知 DONE",
+          "核对原实收、申请号、退款 ID、币种、全额和成功时间，同事务使申请 SUCCESS"
+        ],
+        "stock": null
+      },
+      {
+        "from": "COMPLETED",
+        "to": "REFUNDED",
+        "event": "REFUNDED",
+        "actors": [
+          "PAY_NOTICE"
+        ],
+        "preconditions": [
+          "pay=REFUNDED",
+          "申请 APPROVED 且付款通知 DONE",
+          "核对原实收、申请号、退款 ID、币种、全额和成功时间，同事务使申请 SUCCESS"
+        ],
+        "stock": null
+      }
+    ]
+  },
+  "refund": {
+    "states": [
+      "REQUESTED",
+      "APPROVED",
+      "REJECTED",
+      "SUCCESS"
+    ],
+    "initial": "REQUESTED",
+    "terminal": [
+      "REJECTED",
+      "SUCCESS"
+    ],
+    "transitions": [
+      {
+        "from": null,
+        "to": "REQUESTED",
+        "event": "APPLY",
+        "actors": [
+          "MEMBER"
+        ],
+        "preconditions": [
+          "pay=PAID 且实收已应用、付款已入账",
+          "无 REQUESTED/APPROVED",
+          "本人新 applyKey，原因必填，无成功申请",
+          "TO_FULFILL、SHIPPED 或 COMPLETED；完成后限 now < completed_at + 当前 trade.self_refund_days 天",
+          "冻结领取、交付和确认收货，金额只取原实收"
+        ],
+        "stock": null
+      },
+      {
+        "from": "REQUESTED",
+        "to": "REJECTED",
+        "event": "REJECT",
+        "actors": [
+          "ADMIN"
+        ],
+        "preconditions": [
+          "原申请和订单版本有效，驳回理由必填",
+          "解除冻结，订单进度不变，期限内新键可再申请"
+        ],
+        "stock": null
+      },
+      {
+        "from": "REQUESTED",
+        "to": "APPROVED",
+        "event": "APPROVE",
+        "actors": [
+          "ADMIN"
+        ],
+        "preconditions": [
+          "双域权限、支付版本有效，PAID、实收已应用且付款通知 DONE",
+          "待履约核未交付；已寄出核退回验收，已开通核撤权，后两者必须登记凭据",
+          "先提交批准人、时间、理由码、支付版本和固定退款意图，再在事务外发起全退"
+        ],
+        "stock": null
+      },
+      {
+        "from": "APPROVED",
+        "to": "SUCCESS",
+        "event": "REFUNDED",
+        "actors": [
+          "PAY_NOTICE"
+        ],
+        "preconditions": [
+          "对应订单同时转 REFUNDED，核相同资金事实，记录支付退款 ID 和时间"
+        ],
+        "stock": null
+      }
+    ]
+  },
+  "unchanged": [
+    {
+      "state": "WAIT_PAY",
+      "event": "REQUEST_CLOSE",
+      "actors": [
+        "MEMBER",
+        "ADMIN",
+        "JOB"
+      ],
+      "preconditions": [
+        "未复核的 OPEN 原单，本人或员工核版本后交支付关单，超时由 pay.order.sync 处理",
+        "CLOSING、未知或待通知均保留占用，只有核到 CLOSED 且无实收、无复核后才允许 CANCEL"
+      ]
+    },
+    {
+      "state": "APPROVED",
+      "event": "RESUME",
+      "actors": [
+        "ADMIN"
+      ],
+      "preconditions": [
+        "双域权限，员工确认按原号继续退款，核当前订单和申请版本、批准日志及原额",
+        "支付主库按原号 biz_refund_no 已有记录只核对，含未知和在途。查询异常不得发起",
+        "仅查无记录且 PAID、实收时间一致、无复核、请求支付版本等于当前及批准版本时，退出交易事务后按原支付主单、原号、原额、批准原因码和批准支付版本继续首次建退",
+        "重读详情，以通知提交的终态为准"
+      ]
+    },
+    {
+      "state": "APPROVED",
+      "event": "RETRY",
+      "actors": [
+        "ADMIN"
+      ],
+      "preconditions": [
+        "双域重试权限，FAILED + PAID，无复核，核最新支付退款版本",
+        "仅按原号 biz_refund_no 和 out_refund_no 重试，重验已批准意图"
+      ]
+    },
+    {
+      "state": "APPROVED",
+      "event": "SYNC",
+      "actors": [
+        "JOB"
+      ],
+      "preconditions": [
+        "pay.refund.sync 按原号查退，不重发出款；失败、未决、到账待通知均保持冻结"
+      ]
+    }
+  ]
+}

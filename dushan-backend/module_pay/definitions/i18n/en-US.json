@@ -1,0 +1,70 @@
+{
+  "pay": {
+    "config": {
+      "invalid": "Invalid payment configuration. Check {}."
+    },
+    "error": {
+      "not_found": "Payment record not found or unavailable",
+      "version_conflict": "The record changed. Refresh and try again.",
+      "key_conflict": "The request key was already used with different details.",
+      "result_unknown": "The result is unknown. Check the original transaction first.",
+      "app_disabled": "The payment app is disabled.",
+      "channel_unavailable": "The payment channel is unavailable.",
+      "binding_invalid": "Invalid payment channel binding.",
+      "environment_denied": "This operation is unavailable in this environment.",
+      "product_already_bound": "This payment product is already linked to this app.",
+      "invalid_amount": "Invalid amount or currency.",
+      "order_expired": "The order has expired.",
+      "not_payable": "This order cannot be paid now.",
+      "attempt_active": "A payment attempt is still active.",
+      "not_cancellable": "This order cannot be cancelled now.",
+      "review_required": "This transaction requires review.",
+      "not_refundable": "This order cannot be refunded.",
+      "refund_exists": "A refund already exists for this receipt.",
+      "retry_denied": "This refund cannot be retried now.",
+      "notice_retry_denied": "This notification cannot be rescheduled now.",
+      "protocol_invalid": "Payment protocol validation failed.",
+      "provider_unavailable": "The payment provider is temporarily unavailable.",
+      "provider_rejected": "The payment provider declined the request.",
+      "fact_mismatch": "The transaction does not match the original record.",
+      "member_unavailable": "The member does not exist or is disabled.",
+      "demo_conflict": "The demo order conflicts with its payment order.",
+      "mock_mark_denied": "This attempt cannot be marked as paid in simulation."
+    }
+  },
+  "menu": {
+    "group": {
+      "/pay": "Payments"
+    },
+    "page": {
+      "PayApp": "Apps",
+      "PayChannel": "Channels",
+      "PayOrder": "Orders",
+      "PayRefund": "Refunds",
+      "PayNotice": "Notifications",
+      "PayDemoOrder": "Demo orders"
+    },
+    "action": {
+      "pay:app:query": "View",
+      "pay:app:update": "Edit",
+      "pay:app:update-status": "Change status",
+      "pay:channel:query": "View",
+      "pay:channel:create": "Create",
+      "pay:channel:update": "Edit",
+      "pay:channel:update-status": "Change status",
+      "pay:order:query": "View",
+      "pay:order:sync": "Sync",
+      "pay:order:close": "Close",
+      "pay:order:mock-pay": "Mock payment",
+      "pay:refund:query": "View",
+      "pay:refund:create": "Create",
+      "pay:refund:sync": "Sync",
+      "pay:refund:retry": "Retry",
+      "pay:notice:query": "View",
+      "pay:notice:retry": "Retry",
+      "pay:demo-order:query": "View",
+      "pay:demo-order:create": "Create",
+      "pay:demo-order:mock-pay": "Mark as paid"
+    }
+  }
+}

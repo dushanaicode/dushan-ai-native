@@ -1,0 +1,1 @@
+CREATE TABLE "server_connection" ( "owner_id" varchar(36) NOT NULL PRIMARY KEY, "server_url" varchar(512) NOT NULL, "username" varchar(128) NOT NULL, "auto_connect" boolean NOT NULL, "updated_at" integer NOT NULL );

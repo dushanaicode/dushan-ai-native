@@ -1,0 +1,272 @@
+[
+  {
+    "id": "10000000500001",
+    "parentId": "0",
+    "name": "支付",
+    "kind": "group",
+    "path": "/pay",
+    "component": "",
+    "componentName": "",
+    "permission": ""
+  },
+  {
+    "id": "10000000500101",
+    "parentId": "10000000500001",
+    "name": "应用",
+    "kind": "page",
+    "path": "app",
+    "component": "pay/app/index",
+    "componentName": "PayApp",
+    "permission": ""
+  },
+  {
+    "id": "10000000500102",
+    "parentId": "10000000500101",
+    "name": "查询",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:app:query"
+  },
+  {
+    "id": "10000000500103",
+    "parentId": "10000000500101",
+    "name": "编辑",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:app:update"
+  },
+  {
+    "id": "10000000500104",
+    "parentId": "10000000500101",
+    "name": "启停",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:app:update-status"
+  },
+  {
+    "id": "10000000500201",
+    "parentId": "10000000500001",
+    "name": "渠道",
+    "kind": "page",
+    "path": "channel",
+    "component": "pay/channel/index",
+    "componentName": "PayChannel",
+    "permission": ""
+  },
+  {
+    "id": "10000000500202",
+    "parentId": "10000000500201",
+    "name": "查询",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:channel:query"
+  },
+  {
+    "id": "10000000500203",
+    "parentId": "10000000500201",
+    "name": "创建",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:channel:create"
+  },
+  {
+    "id": "10000000500204",
+    "parentId": "10000000500201",
+    "name": "编辑",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:channel:update"
+  },
+  {
+    "id": "10000000500205",
+    "parentId": "10000000500201",
+    "name": "启停",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:channel:update-status"
+  },
+  {
+    "id": "10000000500301",
+    "parentId": "10000000500001",
+    "name": "订单",
+    "kind": "page",
+    "path": "order",
+    "component": "pay/order/index",
+    "componentName": "PayOrder",
+    "permission": ""
+  },
+  {
+    "id": "10000000500302",
+    "parentId": "10000000500301",
+    "name": "查询",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:order:query"
+  },
+  {
+    "id": "10000000500303",
+    "parentId": "10000000500301",
+    "name": "同步",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:order:sync"
+  },
+  {
+    "id": "10000000500304",
+    "parentId": "10000000500301",
+    "name": "关单",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:order:close"
+  },
+  {
+    "id": "10000000500305",
+    "parentId": "10000000500301",
+    "name": "模拟付款",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:order:mock-pay"
+  },
+  {
+    "id": "10000000500401",
+    "parentId": "10000000500001",
+    "name": "退款",
+    "kind": "page",
+    "path": "refund",
+    "component": "pay/refund/index",
+    "componentName": "PayRefund",
+    "permission": ""
+  },
+  {
+    "id": "10000000500402",
+    "parentId": "10000000500401",
+    "name": "查询",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:refund:query"
+  },
+  {
+    "id": "10000000500403",
+    "parentId": "10000000500401",
+    "name": "创建",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:refund:create"
+  },
+  {
+    "id": "10000000500404",
+    "parentId": "10000000500401",
+    "name": "同步",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:refund:sync"
+  },
+  {
+    "id": "10000000500405",
+    "parentId": "10000000500401",
+    "name": "重试",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:refund:retry"
+  },
+  {
+    "id": "10000000500501",
+    "parentId": "10000000500001",
+    "name": "通知记录",
+    "kind": "page",
+    "path": "notice",
+    "component": "pay/notice/index",
+    "componentName": "PayNotice",
+    "permission": ""
+  },
+  {
+    "id": "10000000500502",
+    "parentId": "10000000500501",
+    "name": "查询",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:notice:query"
+  },
+  {
+    "id": "10000000500503",
+    "parentId": "10000000500501",
+    "name": "重试",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:notice:retry"
+  },
+  {
+    "id": "10000000500601",
+    "parentId": "10000000500001",
+    "name": "示例订单",
+    "kind": "page",
+    "path": "demo-order",
+    "component": "pay/demo-order/index",
+    "componentName": "PayDemoOrder",
+    "permission": ""
+  },
+  {
+    "id": "10000000500602",
+    "parentId": "10000000500601",
+    "name": "查询",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:demo-order:query"
+  },
+  {
+    "id": "10000000500603",
+    "parentId": "10000000500601",
+    "name": "创建",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:demo-order:create"
+  },
+  {
+    "id": "10000000500604",
+    "parentId": "10000000500601",
+    "name": "标记已支付",
+    "kind": "action",
+    "path": "",
+    "component": "",
+    "componentName": "",
+    "permission": "pay:demo-order:mock-pay"
+  }
+]

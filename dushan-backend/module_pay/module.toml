@@ -1,0 +1,15 @@
+name = "pay"
+package = "module_pay"
+scan_roots = [
+    "definitions.constants", "config", "dal", "api", "service", "job",
+    "spi.workload", "spi.demo", "channel", "controller.admin.notify",
+]
+definitions = []
+routers = ["router:routers"]
+requires = ["framework", "system", "infra", "member"]
+required_message_keys = ["pay.config.invalid"]
+
+[[resource_roots]]
+path = "definitions/i18n"
+scope = "pay"
+required = true

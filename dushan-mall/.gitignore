@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+*.local
+.vite/
+uni_modules/
+unpackage/

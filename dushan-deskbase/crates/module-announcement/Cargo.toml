@@ -1,0 +1,24 @@
+[package]
+name = "deskbase-module-announcement"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+deskbase-backend.workspace = true
+deskbase-framework.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+deskbase-framework = { workspace = true, features = ["test-support"] }
+secrecy.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "io-util"] }
+
+[lints]
+workspace = true

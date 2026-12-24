@@ -1,0 +1,184 @@
+[
+  {
+    "code": 1006001000,
+    "name": "NOT_FOUND",
+    "messageKey": "pay.error.not_found",
+    "zhCN": "支付记录不存在或不可见",
+    "enUS": "Payment record not found or unavailable"
+  },
+  {
+    "code": 1006001001,
+    "name": "VERSION_CONFLICT",
+    "messageKey": "pay.error.version_conflict",
+    "zhCN": "记录已更新，请刷新后再操作",
+    "enUS": "The record changed. Refresh and try again."
+  },
+  {
+    "code": 1006001002,
+    "name": "KEY_CONFLICT",
+    "messageKey": "pay.error.key_conflict",
+    "zhCN": "同一请求键对应的内容不一致",
+    "enUS": "The request key was already used with different details."
+  },
+  {
+    "code": 1006001003,
+    "name": "RESULT_UNKNOWN",
+    "messageKey": "pay.error.result_unknown",
+    "zhCN": "处理结果未明，请先查询原单",
+    "enUS": "The result is unknown. Check the original transaction first."
+  },
+  {
+    "code": 1006002000,
+    "name": "APP_DISABLED",
+    "messageKey": "pay.error.app_disabled",
+    "zhCN": "支付应用已停用",
+    "enUS": "The payment app is disabled."
+  },
+  {
+    "code": 1006002001,
+    "name": "CHANNEL_UNAVAILABLE",
+    "messageKey": "pay.error.channel_unavailable",
+    "zhCN": "支付渠道不可用",
+    "enUS": "The payment channel is unavailable."
+  },
+  {
+    "code": 1006002002,
+    "name": "BINDING_INVALID",
+    "messageKey": "pay.error.binding_invalid",
+    "zhCN": "支付渠道绑定无效",
+    "enUS": "Invalid payment channel binding."
+  },
+  {
+    "code": 1006002003,
+    "name": "ENVIRONMENT_DENIED",
+    "messageKey": "pay.error.environment_denied",
+    "zhCN": "当前环境不允许该操作",
+    "enUS": "This operation is unavailable in this environment."
+  },
+  {
+    "code": 1006002004,
+    "name": "PRODUCT_ALREADY_BOUND",
+    "messageKey": "pay.error.product_already_bound",
+    "zhCN": "这个应用已经绑定过该支付产品",
+    "enUS": "This payment product is already linked to this app."
+  },
+  {
+    "code": 1006003000,
+    "name": "INVALID_AMOUNT",
+    "messageKey": "pay.error.invalid_amount",
+    "zhCN": "金额或币种无效",
+    "enUS": "Invalid amount or currency."
+  },
+  {
+    "code": 1006003001,
+    "name": "ORDER_EXPIRED",
+    "messageKey": "pay.error.order_expired",
+    "zhCN": "订单已过期",
+    "enUS": "The order has expired."
+  },
+  {
+    "code": 1006003002,
+    "name": "NOT_PAYABLE",
+    "messageKey": "pay.error.not_payable",
+    "zhCN": "订单当前不可支付",
+    "enUS": "This order cannot be paid now."
+  },
+  {
+    "code": 1006003003,
+    "name": "ATTEMPT_ACTIVE",
+    "messageKey": "pay.error.attempt_active",
+    "zhCN": "已有未结束的支付尝试",
+    "enUS": "A payment attempt is still active."
+  },
+  {
+    "code": 1006003004,
+    "name": "NOT_CANCELLABLE",
+    "messageKey": "pay.error.not_cancellable",
+    "zhCN": "订单当前不可取消",
+    "enUS": "This order cannot be cancelled now."
+  },
+  {
+    "code": 1006003005,
+    "name": "REVIEW_REQUIRED",
+    "messageKey": "pay.error.review_required",
+    "zhCN": "资金记录需要复核",
+    "enUS": "This transaction requires review."
+  },
+  {
+    "code": 1006004000,
+    "name": "NOT_REFUNDABLE",
+    "messageKey": "pay.error.not_refundable",
+    "zhCN": "订单不可退款",
+    "enUS": "This order cannot be refunded."
+  },
+  {
+    "code": 1006004001,
+    "name": "REFUND_EXISTS",
+    "messageKey": "pay.error.refund_exists",
+    "zhCN": "该笔收款已有退款记录",
+    "enUS": "A refund already exists for this receipt."
+  },
+  {
+    "code": 1006004002,
+    "name": "RETRY_DENIED",
+    "messageKey": "pay.error.retry_denied",
+    "zhCN": "当前不可重试退款",
+    "enUS": "This refund cannot be retried now."
+  },
+  {
+    "code": 1006004003,
+    "name": "NOTICE_RETRY_DENIED",
+    "messageKey": "pay.error.notice_retry_denied",
+    "zhCN": "通知当前不可重排",
+    "enUS": "This notification cannot be rescheduled now."
+  },
+  {
+    "code": 1006005000,
+    "name": "PROTOCOL_INVALID",
+    "messageKey": "pay.error.protocol_invalid",
+    "zhCN": "渠道协议校验失败",
+    "enUS": "Payment protocol validation failed."
+  },
+  {
+    "code": 1006005001,
+    "name": "PROVIDER_UNAVAILABLE",
+    "messageKey": "pay.error.provider_unavailable",
+    "zhCN": "支付机构暂不可用",
+    "enUS": "The payment provider is temporarily unavailable."
+  },
+  {
+    "code": 1006005002,
+    "name": "PROVIDER_REJECTED",
+    "messageKey": "pay.error.provider_rejected",
+    "zhCN": "支付机构已明确拒绝请求",
+    "enUS": "The payment provider declined the request."
+  },
+  {
+    "code": 1006005003,
+    "name": "FACT_MISMATCH",
+    "messageKey": "pay.error.fact_mismatch",
+    "zhCN": "资金事实与原记录不符",
+    "enUS": "The transaction does not match the original record."
+  },
+  {
+    "code": 1006006000,
+    "name": "MEMBER_UNAVAILABLE",
+    "messageKey": "pay.error.member_unavailable",
+    "zhCN": "会员不存在或已停用",
+    "enUS": "The member does not exist or is disabled."
+  },
+  {
+    "code": 1006006001,
+    "name": "DEMO_CONFLICT",
+    "messageKey": "pay.error.demo_conflict",
+    "zhCN": "示例订单与支付订单关联冲突",
+    "enUS": "The demo order conflicts with its payment order."
+  },
+  {
+    "code": 1006006002,
+    "name": "MOCK_MARK_DENIED",
+    "messageKey": "pay.error.mock_mark_denied",
+    "zhCN": "当前尝试不可标记为模拟已支付",
+    "enUS": "This attempt cannot be marked as paid in simulation."
+  }
+]

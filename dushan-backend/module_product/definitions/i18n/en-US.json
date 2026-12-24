@@ -1,0 +1,57 @@
+{
+  "product": {
+    "error": {
+      "not_found": "Record unavailable. Refresh the list.",
+      "version_conflict": "The record changed. Reload it and check your changes.",
+      "name_exists": "This name is taken. Choose a different name.",
+      "in_use": "This record is in use. Remove its associations first.",
+      "parent_invalid": "Select an enabled top-level category.",
+      "category_invalid": "Select an enabled subcategory with an enabled parent.",
+      "brand_invalid": "Brand unavailable. Choose another brand or clear it.",
+      "value_invalid": "Invalid specification or value. Select it again.",
+      "image_invalid": "Image unavailable. Upload a public image again.",
+      "sku_required": "Keep at least one SKU.",
+      "spec_invalid": "Specification dimensions must be consistent and distinct.",
+      "spec_duplicate": "Duplicate combination. Merge or remove the duplicate rows.",
+      "sku_id_invalid": "The SKU ID does not match the original combination. Reload the product.",
+      "barcode_exists": "Duplicate or occupied barcode. Check the assigned barcodes.",
+      "state_invalid": "This action is unavailable in the current state. Refresh and try again.",
+      "cover_required": "A published product needs a cover. Upload a product image."
+    }
+  },
+  "validation": {
+    "product": {
+      "duplicate_image": "Product images must be distinct."
+    }
+  },
+  "menu": {
+    "group": {
+      "/product": "Products"
+    },
+    "page": {
+      "ProductCategory": "Categories",
+      "ProductBrand": "Brands",
+      "ProductProperty": "Specifications",
+      "ProductSpu": "Products"
+    },
+    "action": {
+      "product:category:query": "View",
+      "product:category:create": "Create",
+      "product:category:update": "Edit",
+      "product:category:delete": "Delete",
+      "product:brand:query": "View",
+      "product:brand:create": "Create",
+      "product:brand:update": "Edit",
+      "product:brand:delete": "Delete",
+      "product:property:query": "View",
+      "product:property:create": "Create",
+      "product:property:update": "Edit",
+      "product:property:delete": "Delete",
+      "product:spu:query": "View",
+      "product:spu:create": "Create",
+      "product:spu:update": "Edit",
+      "product:spu:delete": "Delete",
+      "product:spu:update-status": "Publish or unpublish"
+    }
+  }
+}

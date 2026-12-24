@@ -1,0 +1,12 @@
+name = "trade"
+package = "module_trade"
+scan_roots = ["definitions.constants", "dal", "service", "job", "spi.notice", "spi.workload"]
+definitions = []
+routers = ["router:routers"]
+requires = ["framework", "system", "infra", "member", "product", "pay"]
+required_message_keys = []
+
+[[resource_roots]]
+path = "definitions/i18n"
+scope = "trade"
+required = true

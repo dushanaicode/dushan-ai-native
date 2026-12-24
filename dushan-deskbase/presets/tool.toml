@@ -1,0 +1,71 @@
+# 新状态目录的配置种子，复制为 <状态目录>/config.toml。
+# pnpm preset tool；已有配置文件时 pnpm preset 会拒绝。
+[auth]
+mode = "none"
+
+[window]
+restore_state = true
+titlebar = "native"
+close_action = "ask"
+
+[tray]
+enabled = true
+
+[modules.account]
+enabled = true
+
+[modules.notify]
+enabled = true
+
+[modules.files]
+enabled = false
+
+[modules.devtools]
+enabled = false
+
+[ui]
+language = "zh-CN"
+theme = "system"
+theme_style = "standard"
+accent = "neutral"
+density = "comfortable"
+motion = "system"
+developer_mode = false
+
+[autostart]
+enabled = false
+
+[shortcuts]
+show_main = ""
+
+[network]
+proxy_mode = "direct"
+proxy_endpoint = ""
+proxy_auth = false
+
+[modules.demo]
+enabled = false
+
+[modules.server]
+enabled = false
+
+[modules.profile]
+enabled = false
+
+[modules.inbox]
+enabled = false
+
+[modules.announcement]
+enabled = false
+
+[modules.customerservice]
+enabled = false
+
+[modules.pay]
+enabled = false
+
+[modules.trade]
+enabled = false
+
+[updater]
+check_on_start = false

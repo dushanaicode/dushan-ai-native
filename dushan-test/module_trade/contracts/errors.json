@@ -1,0 +1,93 @@
+[
+  {
+    "code": 1008001000,
+    "name": "NOT_FOUND",
+    "messageKey": "trade.error.not_found",
+    "zhCN": "交易记录不存在或不可见",
+    "enUS": "Trade record not found or unavailable."
+  },
+  {
+    "code": 1008001001,
+    "name": "VERSION_CONFLICT",
+    "messageKey": "trade.error.version_conflict",
+    "zhCN": "记录已更新，请刷新后重试",
+    "enUS": "The record changed. Refresh and try again."
+  },
+  {
+    "code": 1008001002,
+    "name": "KEY_CONFLICT",
+    "messageKey": "trade.error.key_conflict",
+    "zhCN": "同一请求键对应的内容不一致",
+    "enUS": "This request key was used with different details."
+  },
+  {
+    "code": 1008001003,
+    "name": "RESULT_UNKNOWN",
+    "messageKey": "trade.error.result_unknown",
+    "zhCN": "处理结果未明，请先查询原单",
+    "enUS": "The outcome is unknown. Check the original record first."
+  },
+  {
+    "code": 1008002000,
+    "name": "ORDER_STATE_INVALID",
+    "messageKey": "trade.error.order_state_invalid",
+    "zhCN": "当前订单状态不允许此操作",
+    "enUS": "The order does not allow this action in its current state."
+  },
+  {
+    "code": 1008002001,
+    "name": "PRODUCT_UNAVAILABLE",
+    "messageKey": "trade.error.product_unavailable",
+    "zhCN": "商品已变更或可售库存不足，请重新确认",
+    "enUS": "The product changed or there is insufficient stock. Check the item again."
+  },
+  {
+    "code": 1008002002,
+    "name": "CLAIM_CONFLICT",
+    "messageKey": "trade.error.claim_conflict",
+    "zhCN": "请核对履约领取人及交接记录",
+    "enUS": "Check the assigned employee and handover details."
+  },
+  {
+    "code": 1008002003,
+    "name": "REFUND_ACTIVE",
+    "messageKey": "trade.error.refund_active",
+    "zhCN": "售后处理中，暂时不能履约或确认收货",
+    "enUS": "Fulfillment and receipt confirmation are on hold during a refund request."
+  },
+  {
+    "code": 1008003000,
+    "name": "REFUND_WINDOW_CLOSED",
+    "messageKey": "trade.error.refund_window_closed",
+    "zhCN": "已超过自助退款期限，请联系客服",
+    "enUS": "The self-service refund period has ended. Contact support."
+  },
+  {
+    "code": 1008003001,
+    "name": "REFUND_STATE_INVALID",
+    "messageKey": "trade.error.refund_state_invalid",
+    "zhCN": "当前售后状态不允许此操作",
+    "enUS": "This action is unavailable for the current refund status."
+  },
+  {
+    "code": 1008003002,
+    "name": "EVIDENCE_REQUIRED",
+    "messageKey": "trade.error.evidence_required",
+    "zhCN": "请先登记退回验收或撤权凭据",
+    "enUS": "Record proof of return inspection or access revocation first."
+  },
+  {
+    "code": 1008004000,
+    "name": "FACT_MISMATCH",
+    "messageKey": "trade.error.fact_mismatch",
+    "zhCN": "交易与支付记录不一致，请核账",
+    "enUS": "Trade and payment records do not match. Reconcile the original records."
+  },
+  {
+    "code": 1008004001,
+    "name": "REVIEW_REQUIRED",
+    "messageKey": "trade.error.review_required",
+    "zhCN": "资金记录待复核，请先核实原单",
+    "enUS": "Payment review is required. Check the original order first."
+  }
+]

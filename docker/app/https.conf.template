@@ -1,0 +1,109 @@
+# 只有入口容器本机的握手探测能看到实际转发地址。外部响应不携带该头。
+map "$remote_addr:$uri" $im_probe_target {
+    default "";
+    "127.0.0.1:/api/ws" $upstream_addr;
+}
+map $args $ws_group {
+    default invalid;
+    "~^(ticket=[A-Za-z0-9_-]{16,512}&audience=(im|im-service|im-member)|audience=(im|im-service|im-member)&ticket=[A-Za-z0-9_-]{16,512})$" im;
+    "~^(ticket=[A-Za-z0-9_-]{16,512}&audience=(system|infra)|audience=(system|infra)&ticket=[A-Za-z0-9_-]{16,512})$" native;
+}
+map "${NATIVE_IM_WS_MODE}:$ws_group" $ws_upstream {
+    default "";
+    direct:im native_python;
+    direct:native native_python;
+    gateway:native native_python;
+    gateway:im im_gateway;
+}
+upstream native_python {
+    server backend:48080;
+}
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    '' close;
+}
+map $upstream_http_x_content_type_options $resp_x_content_type_options {
+    '' 'nosniff';
+    default '';
+}
+map $upstream_http_x_frame_options $resp_x_frame_options {
+    '' 'DENY';
+    default '';
+}
+map $upstream_http_referrer_policy $resp_referrer_policy {
+    '' 'strict-origin-when-cross-origin';
+    default '';
+}
+server {
+    listen 80;
+    server_name ${NATIVE_SERVER_NAME};
+    access_log off;
+    error_log /dev/null;
+    location = /api/ws { return 403; }
+    location ^~ /internal/ { return 404; }
+    location / { return 301 ${NATIVE_PUBLIC_ORIGIN}$request_uri; }
+}
+server {
+    listen 443 ssl;
+    underscores_in_headers on;
+    add_header X-IM-Probe-Target $im_probe_target always;
+    server_name ${NATIVE_SERVER_NAME};
+    ssl_certificate /etc/nginx/tls/fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    # 不默认启用 includeSubDomains/preload：会影响同域其他站点，需部署者主动决定。
+    add_header Strict-Transport-Security "max-age=${NATIVE_HSTS_MAX_AGE}" always;
+    # 上游未返回基础安全响应头时由 HTTPS 入口补齐，避免与上游更严格策略重复冲突。
+    add_header X-Content-Type-Options $resp_x_content_type_options always;
+    add_header X-Frame-Options $resp_x_frame_options always;
+    add_header Referrer-Policy $resp_referrer_policy always;
+    client_max_body_size 51m;
+    proxy_http_version 1.1;
+    proxy_set_header X-IM-Gateway-Token "";
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_redirect off;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+    # 上游失败也会附带原始请求行，包含查询参数。仅保留进程启动诊断。
+    access_log off;
+    error_log /dev/null;
+    location / {
+        proxy_pass http://frontend:8080;
+    }
+    location = /admin-api {
+        return 308 ${NATIVE_PUBLIC_ORIGIN}/admin-api/;
+    }
+    location ^~ /admin-api/ {
+        proxy_pass http://backend:48080;
+    }
+    location = /app-api {
+        return 308 ${NATIVE_PUBLIC_ORIGIN}/app-api/;
+    }
+    location ^~ /app-api/ {
+        proxy_pass http://backend:48080;
+    }
+    location ^~ /internal/ { return 404; }
+    location = /api/ws {
+        access_log off;
+        error_log /dev/null;
+        proxy_hide_header X-IM-Probe-Target;
+        if ($ws_upstream = "") { return 403; }
+        if ($http_x_im_gateway_token != "") { return 403; }
+        proxy_next_upstream off;
+        proxy_connect_timeout 2s;
+        proxy_intercept_errors on;
+        error_page 502 504 =503 @ws_unavailable;
+        proxy_pass http://$ws_upstream;
+    }
+    location @ws_unavailable { return 503; }
+    location ^~ /api/ {
+        proxy_pass http://backend:48080;
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "passwordPolicy": {
+    "tooShort": "密码长度不能少于 {0} 位",
+    "tooLong": "密码不能超过 {0} 个字节（一个汉字约占 3 个字节）"
+  },
+  "changePassword": {
+    "oldPassword": "旧密码",
+    "oldPasswordTip": "请输入旧密码",
+    "newPassword": "新密码",
+    "newPasswordTip": "请输入新密码",
+    "confirmPassword": "确认密码",
+    "confirmPasswordTip": "请再次输入新密码",
+    "userPassword": "用户密码",
+    "userPasswordTip": "请输入用户密码",
+    "sameAsOld": "新密码不能与旧密码相同",
+    "mismatch": "两次输入的密码不一致",
+    "submit": "修改密码",
+    "successRelogin": "密码修改成功，请重新登录"
+  },
+  "forceChangePassword": {
+    "title": "请先修改密码",
+    "description": "为保障账号安全，请设置新密码。修改成功后将自动登录。",
+    "newPassword": "新密码",
+    "newPasswordTip": "请输入新密码",
+    "confirmPassword": "确认新密码",
+    "confirmPasswordTip": "请再次输入新密码",
+    "confirmRequired": "请再次输入新密码",
+    "mismatch": "两次输入的新密码不一致",
+    "sameAsOld": "新密码不能与旧密码相同",
+    "confirm": "修改密码并登录",
+    "cancel": "取消"
+  },
+  "signOutUnconfirmed": "远端注销结果未确认"
+}

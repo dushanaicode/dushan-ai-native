@@ -1,0 +1,70 @@
+{
+  "pay": {
+    "config": {
+      "invalid": "支付配置无效，请检查 {}"
+    },
+    "error": {
+      "not_found": "支付记录不存在或不可见",
+      "version_conflict": "记录已更新，请刷新后再操作",
+      "key_conflict": "同一请求键对应的内容不一致",
+      "result_unknown": "处理结果未明，请先查询原单",
+      "app_disabled": "支付应用已停用",
+      "channel_unavailable": "支付渠道不可用",
+      "binding_invalid": "支付渠道绑定无效",
+      "environment_denied": "当前环境不允许该操作",
+      "product_already_bound": "这个应用已经绑定过该支付产品",
+      "invalid_amount": "金额或币种无效",
+      "order_expired": "订单已过期",
+      "not_payable": "订单当前不可支付",
+      "attempt_active": "已有未结束的支付尝试",
+      "not_cancellable": "订单当前不可取消",
+      "review_required": "资金记录需要复核",
+      "not_refundable": "订单不可退款",
+      "refund_exists": "该笔收款已有退款记录",
+      "retry_denied": "当前不可重试退款",
+      "notice_retry_denied": "通知当前不可重排",
+      "protocol_invalid": "渠道协议校验失败",
+      "provider_unavailable": "支付机构暂不可用",
+      "provider_rejected": "支付机构已明确拒绝请求",
+      "fact_mismatch": "资金事实与原记录不符",
+      "member_unavailable": "会员不存在或已停用",
+      "demo_conflict": "示例订单与支付订单关联冲突",
+      "mock_mark_denied": "当前尝试不可标记为模拟已支付"
+    }
+  },
+  "menu": {
+    "group": {
+      "/pay": "支付"
+    },
+    "page": {
+      "PayApp": "应用",
+      "PayChannel": "渠道",
+      "PayOrder": "订单",
+      "PayRefund": "退款",
+      "PayNotice": "通知记录",
+      "PayDemoOrder": "示例订单"
+    },
+    "action": {
+      "pay:app:query": "查询",
+      "pay:app:update": "编辑",
+      "pay:app:update-status": "启停",
+      "pay:channel:query": "查询",
+      "pay:channel:create": "创建",
+      "pay:channel:update": "编辑",
+      "pay:channel:update-status": "启停",
+      "pay:order:query": "查询",
+      "pay:order:sync": "同步",
+      "pay:order:close": "关单",
+      "pay:order:mock-pay": "模拟付款",
+      "pay:refund:query": "查询",
+      "pay:refund:create": "创建",
+      "pay:refund:sync": "同步",
+      "pay:refund:retry": "重试",
+      "pay:notice:query": "查询",
+      "pay:notice:retry": "重试",
+      "pay:demo-order:query": "查询",
+      "pay:demo-order:create": "创建",
+      "pay:demo-order:mock-pay": "标记已支付"
+    }
+  }
+}

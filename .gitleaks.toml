@@ -1,0 +1,84 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Apple OAuth provider P-256 curve class name (ec.SECP256R1), not a credential"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-backend/framework/starter_auth/provider/apple_provider\.py$']
+regexes = ['^ec\.SECP256R1$']
+
+[[allowlists]]
+description = "OpenAPI schema example tokenId placeholder in online device response VO"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-backend/module_system/controller/admin/user/vo/profile/profile_online_device_vo\.py$']
+regexes = ['^abc123xyz456$']
+
+[[allowlists]]
+description = "OpenAPI schema example apiRequestId UUID in SMS log response VO"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-backend/module_system/controller/admin/sms/vo/log/sms_log_resp_vo\.py$']
+regexes = ['^3837C6D3-B96F-428C-BBB2-86135D4B5B99$']
+
+[[allowlists]]
+description = "Unsigned alg=none JWT fixture used to verify opaque token rejection in unit tests"
+targetRules = ["jwt"]
+condition = "AND"
+paths = ['^dushan-test/framework/starter_security/test_authentication\.py$']
+regexes = ['^eyJhbGciOiJub25lIn0\.eyJzdWIiOiJyb290In0\.$']
+
+[[allowlists]]
+description = "Synthetic 16-char hex string used to test DesensitizedApiKey masking behavior"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-test/framework/starter_web/test_upload_and_security\.py$']
+regexes = ['^1234567890abcdef$']
+
+[[allowlists]]
+description = "Invalid password test input for negative password-reset flow verification"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-test/tools/frontend-audit/public-auth-negative\.mjs$']
+regexes = ['^QAInvalidReset123$']
+
+[[allowlists]]
+description = "RFC 6455 handshake example in the WebSocket probe before and after reindentation"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^docker/app/start\.sh$']
+regexTarget = "line"
+regexes = ["(?m)^(?: {4}){1,2}-H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ=='$"]
+
+[[allowlists]]
+description = "Pay demo order requestKey example in the admin contract"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-test/module_pay/contracts/admin\.json$']
+regexTarget = "line"
+regexes = ['(?m)^      "requestKey": "(?:1234567890ABCDEF){2}",\r?$']
+
+[[allowlists]]
+description = "Historical social client cache call with a token loader callback"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-backend/module_system/service/social/social_client_service_impl\.py$']
+regexTarget = "line"
+regexes = ['(?m)^            SystemCacheKeyConstants\.SOCIAL_CLIENT, cache_key, token_loader, ttl_seconds=7200$']
+
+[[allowlists]]
+description = "RFC 6455 handshake sample in the workflow allowlist test"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-test/deployment/test_github_workflows\.py$']
+regexTarget = "line"
+regexes = ["(?m)^        \"        -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ=='\"$"]
+
+[[allowlists]]
+description = "Historical social client cache sample in the workflow allowlist test"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^dushan-test/deployment/test_github_workflows\.py$']
+regexTarget = "line"
+regexes = ['(?m)^        "            SystemCacheKeyConstants\.SOCIAL_CLIENT, cache_key, token_loader, ttl_seconds=7200"$']

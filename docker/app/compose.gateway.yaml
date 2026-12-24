@@ -1,0 +1,66 @@
+# 只与 compose.yaml、compose.https.yaml 顺序合并。
+x-im-mode: &mode ${NATIVE_IM_WS_MODE:?NATIVE_IM_WS_MODE=gateway required}
+services:
+  backend:
+    environment:
+      NATIVE_IM_WS_MODE: *mode
+    secrets: [im-token, im-signing]
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        test "$$NATIVE_IM_WS_MODE" = gateway
+        NATIVE_IM_GATEWAY_TOKEN=$$(cat /run/secrets/im-token)
+        NATIVE_IM_SIGNING_SECRET=$$(cat /run/secrets/im-signing)
+        export NATIVE_IM_GATEWAY_TOKEN NATIVE_IM_SIGNING_SECRET
+        exec python -B -m granian --interface asgi --host 0.0.0.0 --port 48080 --workers 1 --runtime-threads 1 --no-access-log server.asgi:app
+  frontend:
+    environment:
+      NATIVE_IM_WS_MODE: *mode
+  https:
+    environment:
+      NATIVE_IM_WS_MODE: *mode
+    volumes:
+      - ./im-internal.conf:/etc/nginx/conf.d/im-internal.conf:ro
+    secrets: [im-ca, im-server-cert, im-server-key]
+  gateway:
+    build:
+      context: ../../dushan-gateway
+    restart: unless-stopped
+    read_only: true
+    stop_grace_period: 15s
+    environment:
+      NATIVE_IM_WS_MODE: *mode
+      NATIVE_PUBLIC_ORIGIN: ${NATIVE_PUBLIC_ORIGIN:?HTTPS origin required}
+    secrets: [im-ca, im-client-cert, im-client-key, im-token, im-signing, im-redis]
+    depends_on:
+      backend: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      https: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, dushan-gateway, probe]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: local
+      options: { max-size: 10m, max-file: "3" }
+
+secrets:
+  im-token:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-token
+  im-signing:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-signing
+  im-redis:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-redis
+  im-ca:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-ca
+  im-server-cert:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-server-cert
+  im-server-key:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-server-key
+  im-client-cert:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-client-cert
+  im-client-key:
+    file: ${NATIVE_RUNTIME_DIR:-../../Temp/docker-runtime}/secrets/im-client-key

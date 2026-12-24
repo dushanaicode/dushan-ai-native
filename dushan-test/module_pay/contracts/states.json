@@ -1,0 +1,81 @@
+{
+  "Product": [
+    "WX_NATIVE",
+    "ALI_PC",
+    "MOCK"
+  ],
+  "Provider": [
+    "WECHAT",
+    "ALIPAY",
+    "MOCK"
+  ],
+  "Action": [
+    "QR",
+    "URL",
+    "MOCK",
+    "NONE"
+  ],
+  "OrderState": [
+    "OPEN",
+    "CLOSING",
+    "PAID",
+    "CLOSED",
+    "REFUNDING",
+    "REFUNDED"
+  ],
+  "AttemptState": [
+    "PREPARED",
+    "SENDING",
+    "WAITING",
+    "CLOSING",
+    "UNKNOWN",
+    "PAID",
+    "CLOSED",
+    "FAILED"
+  ],
+  "ReceiptDisposition": [
+    "APPLIED",
+    "REVIEW"
+  ],
+  "RefundState": [
+    "PREPARED",
+    "SENDING",
+    "PROCESSING",
+    "UNKNOWN",
+    "SUCCESS",
+    "FAILED"
+  ],
+  "RefundReason": [
+    "CUSTOMER_REQUEST",
+    "ORDER_ERROR"
+  ],
+  "EventType": [
+    "PAID",
+    "REFUNDED"
+  ],
+  "NoticeState": [
+    "PENDING",
+    "RUNNING",
+    "RETRY",
+    "UNKNOWN",
+    "DONE",
+    "DEAD"
+  ],
+  "ChannelResult": [
+    "PROCESSING",
+    "SUCCESS",
+    "REJECTED",
+    "CLOSED",
+    "UNKNOWN"
+  ],
+  "TransactionOutcome": [
+    "not_executed",
+    "rolled_back",
+    "committed",
+    "unknown"
+  ],
+  "Status": [
+    0,
+    1
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "errors": [
+    {
+      "name": "ACCESS_DENIED",
+      "response": {
+        "code": 403,
+        "message": "没有该操作权限",
+        "error": null,
+        "data": null
+      }
+    },
+    {
+      "name": "NOT_FOUND",
+      "response": {
+        "code": 1006001000,
+        "message": "支付记录不存在或不可见",
+        "error": null,
+        "data": null
+      }
+    },
+    {
+      "name": "VERSION_CONFLICT",
+      "response": {
+        "code": 1006001001,
+        "message": "记录已更新，请刷新后再操作",
+        "error": null,
+        "data": null
+      }
+    },
+    {
+      "name": "KEY_CONFLICT",
+      "response": {
+        "code": 1006001002,
+        "message": "同一请求键对应的内容不一致",
+        "error": null,
+        "data": null
+      }
+    },
+    {
+      "name": "RESULT_UNKNOWN",
+      "response": {
+        "code": 1006001003,
+        "message": "处理结果未明，请先查询原单",
+        "error": null,
+        "data": null
+      }
+    }
+  ],
+  "emptyPage": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "items": [],
+      "total": 0
+    },
+    "error": null
+  },
+  "closing": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "id": "9223372036854775805",
+      "subject": "课程报名",
+      "amountFen": 12345,
+      "currency": "CNY",
+      "state": "CLOSING",
+      "expiresAt": "2026-12-20T11:15:00",
+      "paidAt": null,
+      "version": 3,
+      "products": [],
+      "attemptId": "9223372036854775804",
+      "attemptState": "CLOSING",
+      "product": "MOCK",
+      "canSubmit": false,
+      "canClose": false,
+      "reviewRequired": false,
+      "refundId": null
+    },
+    "error": null
+  },
+  "unknown": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "id": "9223372036854775805",
+      "subject": "课程报名",
+      "amountFen": 12345,
+      "currency": "CNY",
+      "state": "OPEN",
+      "expiresAt": "2026-12-20T11:15:00",
+      "paidAt": null,
+      "version": 3,
+      "products": [],
+      "attemptId": "9223372036854775804",
+      "attemptState": "UNKNOWN",
+      "product": "MOCK",
+      "canSubmit": false,
+      "canClose": true,
+      "reviewRequired": false,
+      "refundId": null
+    },
+    "error": null
+  },
+  "refundPending": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "id": "9223372036854775803",
+      "orderId": "9223372036854775805",
+      "amountFen": 12345,
+      "currency": "CNY",
+      "state": "PROCESSING",
+      "refundedAt": null
+    },
+    "error": null
+  },
+  "validAmounts": [
+    1,
+    9999999999
+  ],
+  "invalidAmounts": [
+    true,
+    false,
+    0,
+    -1,
+    1.0,
+    0.01,
+    10000000000,
+    "12345"
+  ],
+  "validIds": [
+    "1",
+    "9223372036854775807"
+  ],
+  "invalidIds": [
+    "0",
+    "01",
+    "-1",
+    "9223372036854775808",
+    true,
+    1
+  ],
+  "validTimes": [
+    "2026-12-20T11:00:00",
+    "2026-12-20T00:00:00.123456"
+  ],
+  "invalidTimes": [
+    "2026-12-20T00:00:00Z",
+    "2026-12-20T12:00:00+08:00",
+    "2026-02-30T00:00:00"
+  ]
+}

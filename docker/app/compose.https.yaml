@@ -1,0 +1,41 @@
+services:
+  https:
+    image: nginx:1.28.3-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    restart: unless-stopped
+    environment:
+      NATIVE_IM_WS_MODE: direct
+      NATIVE_PUBLIC_ORIGIN: ${NATIVE_PUBLIC_ORIGIN:?设置实际 HTTPS 公开源，例如 https://admin.example.com 或 https://admin.example.com:18443}
+      NATIVE_HSTS_MAX_AGE: ${NATIVE_HSTS_MAX_AGE:-15552000}
+      NGINX_ENVSUBST_FILTER: ^(NATIVE_PUBLIC_ORIGIN|NATIVE_SERVER_NAME|NATIVE_HSTS_MAX_AGE|NATIVE_IM_WS_MODE)$
+    entrypoint: ["/bin/sh", "/usr/local/bin/https-entrypoint.sh"]
+    command: ["nginx", "-g", "daemon off;"]
+    ports:
+      - "${NATIVE_HTTPS_BIND:-127.0.0.1}:${NATIVE_HTTP_REDIRECT_PORT:-18081}:80"
+      - "${NATIVE_HTTPS_BIND:-127.0.0.1}:${NATIVE_HTTPS_PORT:-18443}:443"
+    volumes:
+      - ./https.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./https-origin.sh:/usr/local/bin/https-origin.sh:ro
+      - ./https-entrypoint.sh:/usr/local/bin/https-entrypoint.sh:ro
+      - ./https-healthcheck.sh:/usr/local/bin/https-healthcheck.sh:ro
+      - type: bind
+        source: ${NATIVE_TLS_DIR:?设置证书目录}/fullchain.pem
+        target: /etc/nginx/tls/fullchain.pem
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${NATIVE_TLS_DIR:?设置证书目录}/privkey.pem
+        target: /etc/nginx/tls/privkey.pem
+        read_only: true
+        bind: { create_host_path: false }
+    depends_on:
+      backend: { condition: service_healthy }
+      frontend: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, /bin/sh, /usr/local/bin/https-healthcheck.sh]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: local
+      options: { max-size: 10m, max-file: "3" }

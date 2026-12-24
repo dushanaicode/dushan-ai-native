@@ -1,0 +1,12 @@
+name = "crm"
+package = "module_crm"
+scan_roots = ["definitions.constants", "dal", "service"]
+definitions = []
+routers = ["router:routers"]
+requires = ["framework", "system"]
+required_message_keys = []
+
+[[resource_roots]]
+path = "definitions/i18n"
+scope = "crm"
+required = true

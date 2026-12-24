@@ -1,0 +1,28 @@
+[
+  {
+    "eventNo": "N00001",
+    "type": "PAID",
+    "appCode": "DEMO",
+    "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+    "orderId": "9223372036854775805",
+    "memberId": "9223372036854775801",
+    "amountFen": 12345,
+    "currency": "CNY",
+    "occurredAt": "2026-12-20T11:03:00",
+    "refundId": null,
+    "bizRefundNo": null
+  },
+  {
+    "eventNo": "N00002",
+    "type": "REFUNDED",
+    "appCode": "DEMO",
+    "bizNo": "1234567890ABCDEF1234567890ABCDEF",
+    "orderId": "9223372036854775805",
+    "memberId": "9223372036854775801",
+    "amountFen": 12345,
+    "currency": "CNY",
+    "occurredAt": "2026-12-20T11:04:00",
+    "refundId": "9223372036854775803",
+    "bizRefundNo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  }
+]

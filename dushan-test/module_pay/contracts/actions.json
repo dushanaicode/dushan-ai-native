@@ -1,0 +1,270 @@
+{
+  "valid": [
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "MOCK",
+      "payload": "mockpay:9223372036854775804"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "WX_NATIVE",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "QR",
+      "payload": "weixin://wxpay/bizpayurl?pr=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "OPEN",
+      "attemptState": "UNKNOWN",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "NONE",
+      "payload": null
+    }
+  ],
+  "invalid": [
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "QR",
+      "payload": "mockpay:9223372036854775804"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "MOCK",
+      "payload": "mockpay:1"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "MOCK",
+      "payload": null
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "NONE",
+      "payload": "mockpay:9223372036854775804"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "PAID",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "MOCK",
+      "payload": "mockpay:9223372036854775804"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "MOCK",
+      "state": "OPEN",
+      "attemptState": "UNKNOWN",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "MOCK",
+      "payload": "mockpay:9223372036854775804"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "WX_NATIVE",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "QR",
+      "payload": ""
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "QR",
+      "payload": "weixin://wxpay/bizpayurl?pr=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "WX_NATIVE",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "http://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com.evil.invalid/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com:443/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://user@openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE#x"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE&sign=x"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE&return_url=x"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.query&sign_type=RSA2&sign=FIXTURE"
+    },
+    {
+      "orderId": "9223372036854775805",
+      "attemptId": "9223372036854775804",
+      "product": "ALI_PC",
+      "state": "OPEN",
+      "attemptState": "WAITING",
+      "version": 2,
+      "expiresAt": "2026-12-20T11:15:00",
+      "action": "URL",
+      "payload": "https://openapi.alipay.com/gateway.do?method=alipay.trade.page.pay&sign_type=RSA2&sign=FIXTURE\t"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+.docs/
+Temp/
+.env
+.env.*
+!.env.example
+!.env.*.example
+!dushan-frontend/**/.env.analyze
+!dushan-frontend/**/.env.development
+!dushan-frontend/**/.env.production
+!dushan-frontend/apps/*/.env
+!dushan-frontend/playground/.env
+*.pem
+*.key
+*.pfx
+.dushancode/
+.claude/
+.idea/
